@@ -3,9 +3,41 @@
     {
       "name": "Audio",
       "icon": "volume",
-      "plugins": ["gkz.voicemeeter"]
+      "plugins": [
+        "gkz.voicemeeter"
+      ]
+    },
+    {
+      "name": "Production",
+      "icon": "media",
+      "plugins": [
+        "gkz.obsstudio"
+      ]
+    },
+    {
+      "name": "Streaming",
+      "icon": "website",
+      "plugins": [
+        "gkz.twitch",
+        "gkz.youtube",
+        "gkz.kickbot"
+      ]
+    },
+    {
+      "name": "Community",
+      "icon": "text",
+      "plugins": [
+        "gkz.discord"
+      ]
     }
   ],
-  "allPlugins": ["gkz.voicemeeter"],
+  "allPlugins": [
+    "gkz.voicemeeter",
+    "gkz.obsstudio",
+    "gkz.twitch",
+    "gkz.youtube",
+    "gkz.kickbot",
+    "gkz.discord"
+  ],
   "hiddenPlugins": []
 }

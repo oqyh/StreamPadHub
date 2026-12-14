@@ -1,0 +1,353 @@
+{
+  "abi": 1,
+  "id": "gkz.youtube",
+  "name": "YouTube Live",
+  "version": "1.0.1",
+  "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/YouTube",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "description": "See the current audience, manage an existing broadcast and choose ad duration on one pad. Save three quick replies for live chat.",
+  "categoryImage": "images/stream.png",
+  "packageFiles": [
+    "images/chat.png",
+    "images/connect.png",
+    "images/live.png",
+    "images/play.png",
+    "images/stop.png",
+    "images/stream.png",
+    "images/studio.png",
+    "images/view.png",
+    "README.md",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "Third-party.txt"
+  ],
+  "footer": [
+    {
+      "label": "Setup",
+      "value": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+    }
+  ],
+  "actions": [
+    {
+      "id": "desk-live",
+      "name": "Broadcast Controls",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Broadcast ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Broadcast Controls",
+        "text": "Enter an existing broadcast ID. Start the encoder first. Check the live count, open Studio or pick an ad duration. Starting, ending and ad requests need a second tap. Ending the broadcast is final."
+      },
+      "controls": [
+        {
+          "action": "start",
+          "kind": "confirm",
+          "label": "Go live",
+          "icon": "broadcast",
+          "map": {
+            "target": "$target"
+          }
+        },
+        {
+          "action": "stop",
+          "kind": "confirm",
+          "label": "End broadcast",
+          "icon": "stop",
+          "map": {
+            "target": "$target"
+          }
+        },
+        {
+          "action": "studio",
+          "kind": "button",
+          "label": "Open Studio",
+          "icon": "open",
+          "map": {
+            "target": "$target"
+          }
+        },
+        {
+          "action": "ad",
+          "kind": "preset",
+          "label": "Request ad",
+          "icon": "timer",
+          "map": {
+            "value": "@level",
+            "target": "$target"
+          },
+          "choices": [
+            15,
+            30,
+            60,
+            90
+          ],
+          "initial": 30,
+          "unit": "s",
+          "confirm": true
+        }
+      ]
+    },
+    {
+      "id": "desk-replies",
+      "name": "Quick Replies",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Video ID (blank for active)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "welcome",
+          "label": "Welcome message",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "links",
+          "label": "Links message",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "thanks",
+          "label": "Thanks message",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Quick Replies",
+        "text": "Save up to three messages on the PC. Tap a label to post its message. Empty replies are unavailable. The phone receives the labels only."
+      },
+      "controls": [
+        {
+          "action": "chat",
+          "kind": "button",
+          "label": "Welcome",
+          "icon": "chat",
+          "map": {
+            "value": "$welcome",
+            "target": "$target"
+          },
+          "requires": "welcome"
+        },
+        {
+          "action": "chat",
+          "kind": "button",
+          "label": "Links",
+          "icon": "open",
+          "map": {
+            "value": "$links",
+            "target": "$target"
+          },
+          "requires": "links"
+        },
+        {
+          "action": "chat",
+          "kind": "button",
+          "label": "Thanks",
+          "icon": "heart",
+          "map": {
+            "value": "$thanks",
+            "target": "$target"
+          },
+          "requires": "thanks"
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect YouTube",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Connect YouTube",
+        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+      },
+      "singleAction": false,
+      "setup": true
+    },
+    {
+      "id": "viewers",
+      "name": "Live Viewers",
+      "image": "images/view.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Video ID (blank for active)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Live Viewers",
+        "text": "Updates once per minute. Supply an ID to reduce API usage. Counts can be hidden."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "chat",
+      "name": "Send Live Chat",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Video ID (blank for active)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Message",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Send Live Chat",
+        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "ad",
+      "name": "Insert Ad Cue",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Video ID (blank for active)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Seconds",
+          "default": "30",
+          "min": 1,
+          "max": 360,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Insert Ad Cue",
+        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "studio",
+      "name": "Open YouTube Studio",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Video ID (optional)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open YouTube Studio",
+        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "start",
+      "name": "Go Live",
+      "image": "images/play.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Broadcast ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Go Live",
+        "text": "This changes your broadcast immediately. Check the ID first. Your encoder must already be sending video to go live."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "stop",
+      "name": "End Broadcast",
+      "image": "images/stop.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Broadcast ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "End Broadcast",
+        "text": "This changes your broadcast immediately. Check the ID first. Your encoder must already be sending video to go live."
+      },
+      "singleAction": true
+    }
+  ]
+}

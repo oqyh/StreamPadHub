@@ -1,0 +1,19 @@
+{
+  "category": "Streaming",
+  "description": "See the current audience, manage an existing broadcast and choose ad duration on one pad. Save three quick replies for live chat.",
+  "tags": [
+    "youtube",
+    "video",
+    "broadcast",
+    "viewers",
+    "chat"
+  ],
+  "logo": "images/stream.png",
+  "images": [
+    "images/chat.png",
+    "images/connect.png",
+    "images/live.png",
+    "images/play.png",
+    "images/stop.png"
+  ]
+}

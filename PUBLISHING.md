@@ -2,9 +2,17 @@
 
 Open the **Plugins** tab in Stream Pad, choose **Plugin Hub**, and choose a plugin tile to see the author, actions, preview images and source. Install only native plugins you trust. The [VoiceMeeter example](VoiceMeeter/) includes source, a standalone Windows build, its own palette icons, and static and animated artwork for use inside the app.
 
+## Add the five service plugins
+
+Upload the contents of the **StreamPadHub** source folder to the repository root on **main**. Include **Shared**, **OBSStudio**, **Discord**, **YouTube**, **Twitch**, **Kick**, **VoiceMeeter**, **tools**, **layout.json**, the licenses, documentation and the existing workflow. Keep Shared alongside the six plugin folders. The catalog builder compiles six independent Windows DLLs. Shared has no plugin manifest and creates no extra listing.
+
+Publish the matching Stream Pad build for touch panels, live status and press-and-release controls. The five plugins depend on the updated Shared runtime. Upload the publisher script in tools as well to keep the catalog descriptions compact. Windows Volume ships with the app. Never include credentials or local build folders in a commit. Run the offline API checks with **python3 tools/test_services.py** on Linux with GCC and the sanitizer runtimes. Run **python3 tools/publish.py dist** to build a local test catalog without uploading it.
+
+If your repository already contains the previous KickBot project, rename that source folder to **Kick** when uploading this update. Keep only one copy. Both versions use the same internal ID so clients can upgrade in place.
+
 ## Organize the Plugin Hub
 
-**For an existing Hub**, copy `layout.json` to the repository root and replace `tools/publish.py` in the `tools` folder on `main`. Keep the existing workflow. Build Stream Pad once with the two-tab interface. Future category edits only need a change to [layout.json](layout.json).
+**For a layout-only update**, copy `layout.json` to the repository root and replace `tools/publish.py` in the `tools` folder on `main`. Keep the existing workflow. Build Stream Pad once with the two-tab interface. Future category edits only need a change to [layout.json](layout.json).
 
 ```json
 {
@@ -50,13 +58,13 @@ The **Changelog** button reads the file on demand and displays bullet points as 
 
 ## Publish the first catalog
 
-Use a build of Stream Pad that supports `images/` before publishing VoiceMeeter 1.0.3. Earlier builds expect all plugin files at the root.
+VoiceMeeter 1.0.6 includes `images/gain.png` for the Gain action and the Static image library. Release the matching Stream Pad build with gain slider support before publishing the plugin. Include the entire VoiceMeeter project, including `src/vm_gain.h`, the updated SDK header and both GIF guides in `images/`. The app version remains 1.0.0.
 
 1. Create the public repository **oqyh/StreamPadHub**. The Windows app uses this exact owner and repository name.
-2. Extract the starter and commit its contents directly to the root of the main branch. Include the hidden .github/workflows/publish.yml file. The root should show `VoiceMeeter/`, `tools/`, `layout.json` and `README.md`.
+2. Extract the starter and commit its contents directly to the root of the main branch. Include the hidden .github/workflows/publish.yml file. The root should show Shared, the six plugin folders, `tools/`, `layout.json` and `README.md`.
 3. Enable GitHub Actions and allow the publish job to write repository contents. Keep Issues enabled for reports. Review the **Publish Plugin Hub** run in Actions.
 4. Once it succeeds, verify the [generated index](https://raw.githubusercontent.com/oqyh/StreamPadHub/catalog/index.json). Choose **Refresh** in Stream Pad. An empty site or a missing catalog shows an unpublished message. Allow time for GitHub's cache to refresh.
-5. To test the first install on Windows, open VoiceMeeter in the Hub, review its source, then install it. Start the VoiceMeeter application. Open Image to see the two still images in Static → VoiceMeeter and six GIFs in Animated → VoiceMeeter. See the [image category walkthrough](VoiceMeeter/CUSTOM-PLUGINS.md#image-categories-from-github).
+5. To test the first install on Windows, open VoiceMeeter in the Hub, review its source, then install it. Start the VoiceMeeter application. Open Image to see the three still images in Static → VoiceMeeter and six GIFs in Animated → VoiceMeeter. See the [image category walkthrough](VoiceMeeter/CUSTOM-PLUGINS.md#image-categories-from-github).
 
 Only edit main. Each publication replaces the generated catalog branch, including its history. Keep that branch exclusively for generated files. Protect main and review all contributions before merging. Building a native module and checking its digest cannot establish whether the author's code is safe to run.
 

@@ -1,0 +1,20 @@
+{
+  "category": "Streaming",
+  "description": "Mix live stream controls, Twitch chat modes, moderation, giveaways, alerts and quick replies. Includes clips, markers and timed ads.",
+  "tags": [
+    "twitch",
+    "chat",
+    "clips",
+    "giveaway",
+    "alerts",
+    "tools"
+  ],
+  "logo": "images/live.png",
+  "images": [
+    "images/alert.png",
+    "images/ban.png",
+    "images/chat.png",
+    "images/clear.png",
+    "images/clip.png"
+  ]
+}
