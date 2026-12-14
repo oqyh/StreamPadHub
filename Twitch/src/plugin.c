@@ -40,6 +40,7 @@ static int settings(Job *j,Session *s){
         IS("unique")?"unique_chat_mode":IS("emotes")?"emote_mode":IS("delay")?"non_moderator_chat_delay":NULL;
     if(!name)return 0;
     char url[192];snprintf(url,sizeof(url),"/helix/chat/settings?broadcaster_id=%s&moderator_id=%s",s->user,s->user);
+    if(!eq(j->mode,"Toggle")&&!eq(j->mode,"On")&&!eq(j->mode,"Off")){note(j,"Choose a mode");return 1;}
     int on=eq(j->mode,"On");
     if(eq(j->mode,"Toggle")){
         cJSON *r=api(j,s,L"GET",url,NULL);
@@ -126,7 +127,7 @@ static void execute(Job *j,Session *s){
         const cJSON *modes=first(current,"data");
         const char *keys[]={"slow_mode","subscriber_mode","follower_mode","emote_mode","unique_chat_mode","non_moderator_chat_delay"};
         int count=0;
-        if(modes){
+        if(cJSON_IsObject(modes)&&cJSON_IsBool(get(modes,"slow_mode"))){
             j->flags=0;
             for(int i=0;i<6;i++)if(flag(modes,keys[i])){j->flags|=1<<i;count++;}
             snprintf(j->note,sizeof(j->note),"%d active",count);
@@ -149,7 +150,8 @@ static void execute(Job *j,Session *s){
         r=api(j,s,L"GET",path,NULL);
         if(r){
             cJSON *stream=first(r,"data");
-            if(!stream)note(j,"Offline");
+            if(!cJSON_IsArray(get(r,"data"))||(stream&&!cJSON_IsNumber(get(stream,"viewer_count"))))note(j,"Stream status unavailable");
+            else if(!stream)note(j,"Offline");
             else if(IS("desk-stream"))snprintf(j->note,sizeof(j->note),"LIVE / %d watching",num(stream,"viewer_count"));
             else snprintf(j->note,sizeof(j->note),"%s%d",IS("monitor")?"LIVE ":"",num(stream,"viewer_count"));
         }

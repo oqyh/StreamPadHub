@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] YouTube Live (1.0.1)
+# [Stream Pad] YouTube Live (1.0.2)
 
 Check viewers, send chat, request ad cues, open Studio and manage an existing live broadcast.
 
@@ -36,6 +36,10 @@ Drag a panel to a pad in the matching Stream Pad 1.0.0 build. Set it up in **Edi
 | **Broadcast Controls** | Set the broadcast ID. Read the viewer count when available, open Studio, start or end the broadcast, or select a duration and request an ad. Keep the encoder running when starting. Confirm broadcast changes and ad requests with a second tap. |
 | **Quick Replies** | Save up to three messages labelled Welcome, Links and Thanks. Each enabled reply sends immediately. The phone sees only the labels. |
 
+## Hotkeys
+
+In **Edit pad → Hotkeys**, choose **+ Add** beside a control. For a slider or timing preset, pick the value to send. The panel’s own shortcut opens the panel. Standalone actions use the same hotkey recorder.
+
 ## Single actions
 
 Expand **Single actions** for standalone pads. Setup actions stay visible beside the panels.
@@ -55,6 +59,10 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
 
 ## 📜 Changelog
+
+### [1.0.2]
+
+- Added per-control hotkeys, video ID validation for live panels and clearer feedback for unavailable broadcasts.
 
 ### [1.0.1]
 

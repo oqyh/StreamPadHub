@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.youtube",
   "name": "YouTube Live",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/YouTube",
   "restartOnInstall": false,
@@ -59,7 +59,8 @@
           "icon": "broadcast",
           "map": {
             "target": "$target"
-          }
+          },
+          "hotkeyId": "start"
         },
         {
           "action": "stop",
@@ -68,7 +69,8 @@
           "icon": "stop",
           "map": {
             "target": "$target"
-          }
+          },
+          "hotkeyId": "stop"
         },
         {
           "action": "studio",
@@ -77,7 +79,8 @@
           "icon": "open",
           "map": {
             "target": "$target"
-          }
+          },
+          "hotkeyId": "studio"
         },
         {
           "action": "ad",
@@ -96,7 +99,8 @@
           ],
           "initial": 30,
           "unit": "s",
-          "confirm": true
+          "confirm": true,
+          "hotkeyId": "ad"
         }
       ]
     },
@@ -152,7 +156,8 @@
             "value": "$welcome",
             "target": "$target"
           },
-          "requires": "welcome"
+          "requires": "welcome",
+          "hotkeyId": "chat-welcome"
         },
         {
           "action": "chat",
@@ -163,7 +168,8 @@
             "value": "$links",
             "target": "$target"
           },
-          "requires": "links"
+          "requires": "links",
+          "hotkeyId": "chat-links"
         },
         {
           "action": "chat",
@@ -174,7 +180,8 @@
             "value": "$thanks",
             "target": "$target"
           },
-          "requires": "thanks"
+          "requires": "thanks",
+          "hotkeyId": "chat-thanks"
         }
       ]
     },

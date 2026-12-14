@@ -20,10 +20,13 @@ static void run(Job *j){
     char access[SECRET_CAP];if(!readSecret(KEY,access)){note(j,"Connect");return;}
     const WCHAR *host=L"www.googleapis.com";
     cJSON *r=NULL,*out=NULL,*payload=NULL;
-    char video[65];strcpy(video,j->target);
+    char video[65];
+    if(*j->target&&!token(j->target,sizeof(video)-1)){note(j,"Check video ID");goto done;}
+    strcpy(video,j->target);
     if(!*video){
         r=http(j,host,L"GET","/youtube/v3/liveBroadcasts?part=snippet&broadcastStatus=active&broadcastType=all&maxResults=2",access,"",NULL);
         if(!r)goto done;
+        if(!cJSON_IsArray(get(r,"items"))){note(j,"Broadcast list unavailable");goto done;}
         const char *id=str(first(r,"items"),"id");
         if(cJSON_GetArraySize(get(r,"items"))>1){note(j,"Choose video");goto done;}
         if(!token(id,64)){note(j,"Offline");goto done;}
@@ -33,6 +36,7 @@ static void run(Job *j){
         snprintf(path,sizeof(path),"/youtube/v3/videos?part=liveStreamingDetails&id=%s",video);
         r=http(j,host,L"GET",path,access,"",NULL);if(!r)goto done;
         cJSON *details=get(first(r,"items"),"liveStreamingDetails");
+        if(!cJSON_IsObject(details)){note(j,"Check video ID and access");goto done;}
         if(IS("desk-live")){
             const char *v=str(details,"concurrentViewers");
             int live=*str(details,"actualStartTime")&&!*str(details,"actualEndTime");

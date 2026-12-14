@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.twitch",
   "name": "Twitch",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Twitch",
   "restartOnInstall": false,
@@ -63,21 +63,24 @@
           "kind": "button",
           "label": "Create clip",
           "icon": "clip",
-          "map": {}
+          "map": {},
+          "hotkeyId": "clip"
         },
         {
           "action": "clipchat",
           "kind": "button",
           "label": "Clip to chat",
           "icon": "chat",
-          "map": {}
+          "map": {},
+          "hotkeyId": "clipchat"
         },
         {
           "action": "latest",
           "kind": "button",
           "label": "Recent clip",
           "icon": "play",
-          "map": {}
+          "map": {},
+          "hotkeyId": "latest"
         },
         {
           "action": "marker",
@@ -86,14 +89,16 @@
           "icon": "tag",
           "map": {
             "value": "$value"
-          }
+          },
+          "hotkeyId": "marker"
         },
         {
           "action": "dashboard",
           "kind": "button",
           "label": "Dashboard",
           "icon": "open",
-          "map": {}
+          "map": {},
+          "hotkeyId": "dashboard"
         },
         {
           "action": "ad",
@@ -113,7 +118,8 @@
           ],
           "initial": 30,
           "unit": "s",
-          "confirm": true
+          "confirm": true,
+          "hotkeyId": "ad"
         }
       ]
     },
@@ -171,7 +177,8 @@
           "map": {
             "mode": "Toggle",
             "value": "$slow"
-          }
+          },
+          "hotkeyId": "slow"
         },
         {
           "action": "subs",
@@ -180,7 +187,8 @@
           "icon": "heart",
           "map": {
             "mode": "Toggle"
-          }
+          },
+          "hotkeyId": "subs"
         },
         {
           "action": "followers",
@@ -190,7 +198,8 @@
           "map": {
             "mode": "Toggle",
             "value": "$followers"
-          }
+          },
+          "hotkeyId": "followers"
         },
         {
           "action": "emotes",
@@ -199,7 +208,8 @@
           "icon": "smile",
           "map": {
             "mode": "Toggle"
-          }
+          },
+          "hotkeyId": "emotes"
         },
         {
           "action": "unique",
@@ -208,7 +218,8 @@
           "icon": "text",
           "map": {
             "mode": "Toggle"
-          }
+          },
+          "hotkeyId": "unique"
         },
         {
           "action": "delay",
@@ -218,14 +229,16 @@
           "map": {
             "mode": "Toggle",
             "value": "$delay"
-          }
+          },
+          "hotkeyId": "delay"
         },
         {
           "action": "clear",
           "kind": "confirm",
           "label": "Clear chat",
           "icon": "clear",
-          "map": {}
+          "map": {},
+          "hotkeyId": "clear"
         }
       ]
     },
@@ -261,7 +274,8 @@
           "icon": "alert",
           "map": {
             "mode": "$mode"
-          }
+          },
+          "hotkeyId": "pager"
         },
         {
           "action": "giveaway",
@@ -270,7 +284,8 @@
           "icon": "gift",
           "map": {
             "mode": "Open"
-          }
+          },
+          "hotkeyId": "giveaway-open"
         },
         {
           "action": "giveaway",
@@ -279,7 +294,8 @@
           "icon": "stop",
           "map": {
             "mode": "Close"
-          }
+          },
+          "hotkeyId": "giveaway-close"
         },
         {
           "action": "giveaway",
@@ -288,7 +304,8 @@
           "icon": "star",
           "map": {
             "mode": "Draw"
-          }
+          },
+          "hotkeyId": "giveaway-draw"
         }
       ]
     },
@@ -339,7 +356,8 @@
           ],
           "initial": 60,
           "unit": "s",
-          "confirm": true
+          "confirm": true,
+          "hotkeyId": "timeout"
         },
         {
           "action": "ban",
@@ -350,7 +368,8 @@
             "target": "$target",
             "value": "0",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "ban"
         },
         {
           "action": "unban",
@@ -359,7 +378,8 @@
           "icon": "users",
           "map": {
             "target": "$target"
-          }
+          },
+          "hotkeyId": "unban"
         }
       ]
     },
@@ -407,7 +427,8 @@
           "map": {
             "value": "$welcome"
           },
-          "requires": "welcome"
+          "requires": "welcome",
+          "hotkeyId": "chat-welcome"
         },
         {
           "action": "chat",
@@ -417,7 +438,8 @@
           "map": {
             "value": "$links"
           },
-          "requires": "links"
+          "requires": "links",
+          "hotkeyId": "chat-links"
         },
         {
           "action": "chat",
@@ -427,7 +449,8 @@
           "map": {
             "value": "$thanks"
           },
-          "requires": "thanks"
+          "requires": "thanks",
+          "hotkeyId": "chat-thanks"
         }
       ]
     },
