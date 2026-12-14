@@ -1,0 +1,19 @@
+{
+  "category": "Streaming",
+  "description": "Check viewers, send chat, request ad cues, open Studio and manage an existing live broadcast.",
+  "tags": [
+    "youtube",
+    "video",
+    "broadcast",
+    "viewers",
+    "chat"
+  ],
+  "logo": "images/stream.png",
+  "images": [
+    "images/chat.png",
+    "images/connect.png",
+    "images/live.png",
+    "images/play.png",
+    "images/stop.png"
+  ]
+}

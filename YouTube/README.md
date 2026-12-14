@@ -1,0 +1,56 @@
+<hr>
+
+<h2 align="center">.:[ Community | Support ]:.</h2>
+
+<p align="center">
+  <a href="https://discord.com/invite/U7AuQhu"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord"></a>
+  <a href="https://steamcommunity.com/id/oQYh"><img src="https://img.shields.io/badge/Steam-1B2838?style=for-the-badge&amp;logo=steam&amp;logoColor=white" alt="Steam"></a>
+  <a href="https://ko-fi.com/goldkingz"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&amp;logo=kofi&amp;logoColor=white" alt="Support GoldKingZ on Ko-fi"></a>
+</p>
+
+---
+
+# [Stream Pad] YouTube Live (1.0.0)
+
+Check viewers, send chat, request ad cues, open Studio and manage an existing live broadcast.
+
+## 📥 Installation
+
+Install **YouTube Live** in **Plugins → Plugin Hub**. For a local build, keep the sibling **Shared** directory, run **build.bat** inside **YouTube** and import **release\YouTube\plugin.json**. Use the same account and privilege level as your desktop apps.
+
+## ⚙️ Setup
+
+Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields.
+
+1. Enable the [YouTube Data API v3](https://developers.google.com/youtube/v3/getting-started) in your own Google Cloud project. Use a desktop OAuth client and [authorize your channel](https://developers.google.com/youtube/v3/guides/auth/installed-apps) for the **https://www.googleapis.com/auth/youtube.force-ssl** scope.
+2. Run **Connect YouTube** in Stream Pad. Paste the access token only. Use the same pad to replace expired tokens or forget the saved token. This version has no embedded OAuth client or automatic refresh.
+3. Enter the video ID from the watch URL. With a blank ID, chat, ad and count pads look for a single active broadcast. Multiple broadcasts need an explicit ID. Counts use API quota, even on background pages.
+4. Go Live and End Broadcast require a specific broadcast ID. They [transition an existing broadcast](https://developers.google.com/youtube/v3/live/docs/liveBroadcasts/transition). Start your encoder separately. Ending a broadcast is final. Ad delivery depends on channel eligibility.
+
+## 🎛️ Actions
+
+| Pad | Settings |
+| --- | --- |
+| Connect YouTube | Tap to run |
+| Live Viewers | Video ID (blank for active) |
+| Send Live Chat | Video ID (blank for active), Message |
+| Insert Ad Cue | Video ID (blank for active), Seconds |
+| Open YouTube Studio | Video ID (optional) |
+| Go Live | Broadcast ID |
+| End Broadcast | Broadcast ID |
+
+## Troubleshooting
+
+Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
+
+## 📜 Changelog
+
+### [1.0.0]
+
+- First GoldKingZ release for Stream Pad with dedicated action artwork and setup guides.
+
+---
+
+Copyright © 2026 **[GoldKingZ](https://github.com/oqyh)**. [Software license](LICENSE.md) · [Plugin developer license](PLUGIN-LICENSE.md) · [Third-party notices](Third-party.txt)
+
+Independent integration. Product names belong to their respective owners.

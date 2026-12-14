@@ -59,6 +59,7 @@ def plugin(folder):
     names=['plugin.json','StreamPadPlugin.dll',*extras]
     check(len(names)<=64 and len({package_path(s).lower() for s in names})==len(names),names)
     required=[m.get('categoryImage')]+[a.get('image') for a in m['actions']]
+    required.extend(a['help'].get('image') for a in m['actions'] if isinstance(a.get('help'),dict))
     for group in m.get('imageCategories',[]):
         label(group['name'],60)
         for item in group['images']:
@@ -74,8 +75,9 @@ def plugin(folder):
     with tempfile.TemporaryDirectory() as temp:
         dll=Path(temp)/'StreamPadPlugin.dll'
         source(folder/'src/plugin.c',4<<20)
+        extra_libs=['-lwinhttp','-lcrypt32','-lbcrypt','-lgdi32','-luser32','-lshell32'] if folder.name in {'OBSStudio','Discord','YouTube','Twitch','KickBot'} else []
         subprocess.run([os.environ.get('CC','x86_64-w64-mingw32-gcc-posix'),'-std=c11','-O2','-shared','-s',
-                        '-static','-Wl,--no-insert-timestamp',folder/'src/plugin.c','-o',dll.name,'-lshlwapi','-ladvapi32'],
+                        '-static','-Wl,--no-insert-timestamp',folder/'src/plugin.c','-o',dll.name,'-lshlwapi','-ladvapi32',*extra_libs],
                        cwd=temp,check=True,timeout=180)
         exports=subprocess.check_output(['x86_64-w64-mingw32-objdump','-p',dll],timeout=30)
         check(b'pei-x86-64' in exports and re.search(rb'\sStreamPadPlugin\s*$',exports,re.M),'Missing x64 StreamPadPlugin export')

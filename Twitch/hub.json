@@ -1,0 +1,20 @@
+{
+  "category": "Streaming",
+  "description": "One plugin for stream management, chat, clips, alerts, giveaways and live channel monitoring.",
+  "tags": [
+    "twitch",
+    "chat",
+    "clips",
+    "giveaway",
+    "alerts",
+    "tools"
+  ],
+  "logo": "images/live.png",
+  "images": [
+    "images/alert.png",
+    "images/ban.png",
+    "images/chat.png",
+    "images/clear.png",
+    "images/clip.png"
+  ]
+}

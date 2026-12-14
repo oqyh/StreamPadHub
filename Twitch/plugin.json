@@ -1,0 +1,582 @@
+{
+  "abi": 1,
+  "id": "gkz.twitch",
+  "name": "Twitch",
+  "version": "1.0.0",
+  "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/Twitch",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "description": "One plugin for stream management, chat, clips, alerts, giveaways and live channel monitoring.",
+  "categoryImage": "images/live.png",
+  "packageFiles": [
+    "images/alert.png",
+    "images/ban.png",
+    "images/chat.png",
+    "images/clear.png",
+    "images/clip.png",
+    "images/connect.png",
+    "images/gift.png",
+    "images/headset.png",
+    "images/live.png",
+    "images/play.png",
+    "images/settings.png",
+    "images/studio.png",
+    "images/tag.png",
+    "images/view.png",
+    "README.md",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "Third-party.txt"
+  ],
+  "footer": [
+    {
+      "label": "Setup",
+      "value": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+    }
+  ],
+  "actions": [
+    {
+      "id": "connect",
+      "name": "Connect Twitch",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Connect Twitch",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "dashboard",
+      "name": "Creator Dashboard",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Creator Dashboard",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "viewers",
+      "name": "Live Viewers",
+      "image": "images/view.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Live Viewers",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "monitor",
+      "name": "Channel Monitor",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Channel login",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Channel Monitor",
+        "text": "Shows the live viewer count every 30 seconds. Tap to open this channel. Use one pad per streamer."
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Send Chat",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Message",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Send Chat",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "clear",
+      "name": "Clear Chat",
+      "image": "images/clear.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Clear Chat",
+        "text": "Immediately removes the channel’s chat messages. Requires moderator:manage:chat_messages."
+      }
+    },
+    {
+      "id": "emotes",
+      "name": "Emote Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Emote Only",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "followers",
+      "name": "Followers Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Minimum follow (minutes)",
+          "default": "0",
+          "min": 0,
+          "max": 129600,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Followers Only",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "subs",
+      "name": "Subscribers Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Subscribers Only",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "slow",
+      "name": "Slow Mode",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Wait (seconds)",
+          "default": "10",
+          "min": 3,
+          "max": 120,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Slow Mode",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "unique",
+      "name": "Unique Messages",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Unique Messages",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "delay",
+      "name": "Chat Delay",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        },
+        {
+          "key": "value",
+          "type": "select",
+          "label": "Delay (seconds)",
+          "choices": [
+            "2",
+            "4",
+            "6"
+          ],
+          "default": "2"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Chat Delay",
+        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+      }
+    },
+    {
+      "id": "ad",
+      "name": "Run Commercial",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "value",
+          "type": "select",
+          "label": "Seconds",
+          "choices": [
+            "30",
+            "60",
+            "90",
+            "120",
+            "150",
+            "180"
+          ],
+          "default": "30"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Run Commercial",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "details",
+      "name": "Stream Details",
+      "image": "images/tag.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Category name",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "extra",
+          "label": "Tags separated by commas",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Stream Details",
+        "text": "Fill at least one field. Leave others blank to preserve them. Use the exact game name and up to ten tags without spaces."
+      }
+    },
+    {
+      "id": "marker",
+      "name": "Stream Marker",
+      "image": "images/tag.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Description",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Stream Marker",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "clip",
+      "name": "Create Clip",
+      "image": "images/clip.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Create Clip",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "clipchat",
+      "name": "Clip to Chat",
+      "image": "images/clip.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Clip to Chat",
+        "text": "Requests a clip and shares its public URL once Twitch confirms it. If the request is pending after nine seconds, check Twitch."
+      }
+    },
+    {
+      "id": "latest",
+      "name": "Open Recent Clip",
+      "image": "images/play.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open Recent Clip",
+        "text": "Opens the newest clip among up to 100 clips returned for the past day."
+      }
+    },
+    {
+      "id": "ban",
+      "name": "Timeout / Ban",
+      "image": "images/ban.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "User login",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Seconds (0 for permanent ban)",
+          "default": "60",
+          "min": 0,
+          "max": 1209600,
+          "step": 1,
+          "required": true
+        },
+        {
+          "key": "extra",
+          "label": "Reason",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Timeout / Ban",
+        "text": "Use the exact login. The default timeout is one minute. Setting zero immediately bans this user when pressed."
+      }
+    },
+    {
+      "id": "unban",
+      "name": "Unban User",
+      "image": "images/headset.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "User login",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Unban User",
+        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+      }
+    },
+    {
+      "id": "pager",
+      "name": "Stream Alerts",
+      "image": "images/alert.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Subscriptions",
+          "choices": [
+            "Chat only",
+            "All"
+          ],
+          "default": "Chat only"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Stream Alerts",
+        "text": "Tap to start or stop. Chat listens for !page and !join. All adds follows, subscriptions, cheers and rewards. The badge shows how many subscriptions succeeded."
+      }
+    },
+    {
+      "id": "giveaway",
+      "name": "Giveaway",
+      "image": "images/gift.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Open",
+            "Close",
+            "Draw"
+          ],
+          "default": "Open"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Giveaway",
+        "text": "Start Stream Alerts with chat access. Open invites entries via !join. Close stops entries. Draw picks a random winner without replacement and posts it in chat."
+      }
+    },
+    {
+      "id": "entries",
+      "name": "Entry Count",
+      "image": "images/gift.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Entry Count",
+        "text": "Shows unique !join entries still eligible for this giveaway. Entries stay in memory only."
+      }
+    }
+  ]
+}
