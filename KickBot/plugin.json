@@ -1,0 +1,418 @@
+{
+  "abi": 1,
+  "id": "gkz.kickbot",
+  "name": "KickBot",
+  "version": "1.0.0",
+  "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/KickBot",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "description": "Send Kick chat, request clips and control KickBot speech. Opt in to focused browser shortcuts for moderation.",
+  "categoryImage": "images/bolt.png",
+  "packageFiles": [
+    "images/bolt.png",
+    "images/chat.png",
+    "images/clear.png",
+    "images/clip.png",
+    "images/connect.png",
+    "images/mic.png",
+    "images/next.png",
+    "images/settings.png",
+    "images/studio.png",
+    "images/volume.png",
+    "README.md",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "Third-party.txt"
+  ],
+  "footer": [
+    {
+      "label": "Setup",
+      "value": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+    }
+  ],
+  "actions": [
+    {
+      "id": "connect",
+      "name": "Connect KickBot",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Connect KickBot",
+        "text": "Use a read and write API key from KickBot for speech controls."
+      }
+    },
+    {
+      "id": "kick",
+      "name": "Connect Kick",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Connect Kick",
+        "text": "Use a Kick OAuth user token with chat:write for chat and clips."
+      }
+    },
+    {
+      "id": "dashboard",
+      "name": "KickBot Dashboard",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "KickBot Dashboard",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Send Kick Chat",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Kick broadcaster ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Message",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Send Kick Chat",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "clip",
+      "name": "Request Clip",
+      "image": "images/clip.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Kick broadcaster ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Seconds",
+          "default": "30",
+          "min": 1,
+          "max": 120,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Request Clip",
+        "text": "Enable the !clip command in KickBot. This pad posts !clip with the chosen length in your channel."
+      }
+    },
+    {
+      "id": "tts",
+      "name": "Text to Speech",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Action",
+          "choices": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "default": "Toggle"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Text to Speech",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "skip",
+      "name": "Skip Current Speech",
+      "image": "images/next.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Skip Current Speech",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "empty",
+      "name": "Clear Speech Queue",
+      "image": "images/clear.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Clear Speech Queue",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "volume",
+      "name": "Speech Volume",
+      "image": "images/volume.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Volume (%)",
+          "default": "75",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Speech Volume",
+        "text": "Connect Kick for chat and clips. Connect KickBot separately for TTS. Moderation shortcuts require the Kick chat input to have focus."
+      }
+    },
+    {
+      "id": "slow",
+      "name": "Slow Mode",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Mode",
+          "choices": [
+            "On",
+            "Off"
+          ],
+          "default": "On"
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Seconds",
+          "default": "10",
+          "min": 1,
+          "max": 120,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Slow Mode",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    },
+    {
+      "id": "subs",
+      "name": "Subscribers Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Mode",
+          "choices": [
+            "On",
+            "Off"
+          ],
+          "default": "On"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Subscribers Only",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    },
+    {
+      "id": "followers",
+      "name": "Followers Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Mode",
+          "choices": [
+            "On",
+            "Off"
+          ],
+          "default": "On"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Followers Only",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    },
+    {
+      "id": "emotes",
+      "name": "Emote Only",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Mode",
+          "choices": [
+            "On",
+            "Off"
+          ],
+          "default": "On"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Emote Only",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    },
+    {
+      "id": "clear",
+      "name": "Clear Chat",
+      "image": "images/clear.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Clear Chat",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    },
+    {
+      "id": "reset",
+      "name": "Reset Chat Modes",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "extra",
+          "type": "select",
+          "label": "Focused Kick chat shortcut",
+          "choices": [
+            "Disabled",
+            "Enabled"
+          ],
+          "default": "Disabled"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Reset Chat Modes",
+        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+      }
+    }
+  ]
+}
