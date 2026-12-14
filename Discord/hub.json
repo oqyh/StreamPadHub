@@ -1,0 +1,18 @@
+{
+  "category": "Community",
+  "description": "Control Discord playback volume, mute and voice shortcuts on one pad. Hold to talk or jump between text and voice channels.",
+  "tags": [
+    "voice",
+    "discord",
+    "mute",
+    "chat"
+  ],
+  "logo": "images/headset.png",
+  "images": [
+    "images/camera.png",
+    "images/chat.png",
+    "images/live.png",
+    "images/mic.png",
+    "images/stop.png"
+  ]
+}

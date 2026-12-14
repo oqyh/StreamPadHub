@@ -1,0 +1,712 @@
+{
+  "abi": 1,
+  "id": "gkz.discord",
+  "name": "Discord",
+  "version": "1.0.1",
+  "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/Discord",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "description": "Control Discord playback volume, mute and voice shortcuts on one pad. Hold to talk or jump between text and voice channels.",
+  "categoryImage": "images/headset.png",
+  "packageFiles": [
+    "images/camera.png",
+    "images/chat.png",
+    "images/headset.png",
+    "images/live.png",
+    "images/mic.png",
+    "images/stop.png",
+    "images/studio.png",
+    "images/volume.png",
+    "README.md",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "Third-party.txt"
+  ],
+  "footer": [
+    {
+      "label": "Setup",
+      "value": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed."
+    }
+  ],
+  "actions": [
+    {
+      "id": "desk-voice",
+      "name": "Voice Controls",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "orientation",
+          "type": "select",
+          "label": "Slider direction",
+          "choices": [
+            "Horizontal",
+            "Vertical"
+          ],
+          "default": "Horizontal"
+        },
+        {
+          "key": "mute",
+          "type": "select",
+          "label": "Mic mute",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F13",
+          "advanced": true
+        },
+        {
+          "key": "deafen",
+          "type": "select",
+          "label": "Deafen",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F14",
+          "advanced": true
+        },
+        {
+          "key": "talk",
+          "type": "select",
+          "label": "Hold to talk",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F15",
+          "advanced": true
+        },
+        {
+          "key": "silence",
+          "type": "select",
+          "label": "Hold to mute",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F16",
+          "advanced": true
+        },
+        {
+          "key": "camera",
+          "type": "select",
+          "label": "Camera",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F17",
+          "advanced": true
+        },
+        {
+          "key": "share",
+          "type": "select",
+          "label": "Share",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F18",
+          "advanced": true
+        },
+        {
+          "key": "disconnect",
+          "type": "select",
+          "label": "Disconnect",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F19",
+          "advanced": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Voice Controls",
+        "text": "Match the keys to Discord keybinds on this PC. Keep a finger on a hold button to use it. The slider and speaker mute change Discord playback through Windows. The microphone and deafen buttons send shortcuts."
+      },
+      "controls": [
+        {
+          "kind": "appVolume",
+          "label": "Discord volume",
+          "icon": "volume"
+        },
+        {
+          "kind": "appMute",
+          "label": "Speaker mute",
+          "icon": "volume"
+        },
+        {
+          "action": "mute",
+          "kind": "button",
+          "label": "Mic mute",
+          "icon": "mic",
+          "map": {
+            "mode": "$mute"
+          }
+        },
+        {
+          "action": "deafen",
+          "kind": "button",
+          "label": "Deafen",
+          "icon": "headset",
+          "map": {
+            "mode": "$deafen"
+          }
+        },
+        {
+          "action": "talk",
+          "kind": "hold",
+          "label": "Hold to talk",
+          "icon": "broadcast",
+          "map": {
+            "mode": "$talk"
+          }
+        },
+        {
+          "action": "silence",
+          "kind": "hold",
+          "label": "Hold to mute",
+          "icon": "mute",
+          "map": {
+            "mode": "$silence"
+          }
+        },
+        {
+          "action": "camera",
+          "kind": "button",
+          "label": "Camera",
+          "icon": "camera",
+          "map": {
+            "mode": "$camera"
+          }
+        },
+        {
+          "action": "share",
+          "kind": "button",
+          "label": "Share",
+          "icon": "studio",
+          "map": {
+            "mode": "$share"
+          }
+        },
+        {
+          "action": "disconnect",
+          "kind": "confirm",
+          "label": "Disconnect",
+          "icon": "leave",
+          "map": {
+            "mode": "$disconnect"
+          }
+        }
+      ],
+      "mixerApp": "Discord.exe"
+    },
+    {
+      "id": "desk-channels",
+      "name": "Channel Switcher",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Server ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Text channel ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "extra",
+          "label": "Voice channel ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Channel Switcher",
+        "text": "Copy the server, text channel and voice channel IDs using Discord Developer Mode. Discord handles the links and any join prompts."
+      },
+      "controls": [
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Text channel",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$value"
+          }
+        },
+        {
+          "action": "voice",
+          "kind": "button",
+          "label": "Voice channel",
+          "icon": "headset",
+          "map": {
+            "target": "$target",
+            "value": "$extra"
+          }
+        },
+        {
+          "action": "open",
+          "kind": "button",
+          "label": "Open Discord",
+          "icon": "open",
+          "map": {}
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "name": "Open Discord",
+      "image": "images/headset.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open Discord",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "mute",
+      "name": "Toggle Mute",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F13"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Toggle Mute",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "deafen",
+      "name": "Toggle Deafen",
+      "image": "images/headset.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F14"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Toggle Deafen",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "talk",
+      "name": "Push to Talk",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F15"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Push to Talk",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "momentary": true,
+      "singleAction": true
+    },
+    {
+      "id": "silence",
+      "name": "Push to Mute",
+      "image": "images/volume.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F16"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Push to Mute",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "momentary": true,
+      "singleAction": true
+    },
+    {
+      "id": "camera",
+      "name": "Camera Shortcut",
+      "image": "images/camera.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F17"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Camera Shortcut",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "share",
+      "name": "Stream Shortcut",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F18"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Stream Shortcut",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "disconnect",
+      "name": "Disconnect Shortcut",
+      "image": "images/stop.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F19"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Disconnect Shortcut",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "overlay",
+      "name": "Overlay Shortcut",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Discord keybind",
+          "choices": [
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18",
+            "F19",
+            "F20",
+            "F21",
+            "F22",
+            "F23",
+            "F24"
+          ],
+          "default": "F20"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Overlay Shortcut",
+        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "channel",
+      "name": "Open Text Channel",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Server ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Channel ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open Text Channel",
+        "text": "Enable Developer Mode in Discord. Copy the server ID and channel ID. Discord decides whether to join or show the channel."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "voice",
+      "name": "Open Voice Channel",
+      "image": "images/headset.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Server ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Channel ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open Voice Channel",
+        "text": "Enable Developer Mode in Discord. Copy the server ID and channel ID. Discord decides whether to join or show the channel."
+      },
+      "singleAction": true
+    }
+  ]
+}

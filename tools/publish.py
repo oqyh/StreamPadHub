@@ -75,7 +75,7 @@ def plugin(folder):
     with tempfile.TemporaryDirectory() as temp:
         dll=Path(temp)/'StreamPadPlugin.dll'
         source(folder/'src/plugin.c',4<<20)
-        extra_libs=['-lwinhttp','-lcrypt32','-lbcrypt','-lgdi32','-luser32','-lshell32'] if folder.name in {'OBSStudio','Discord','YouTube','Twitch','KickBot'} else []
+        extra_libs=['-lwinhttp','-lcrypt32','-lbcrypt','-lgdi32','-luser32','-lshell32'] if folder.name in {'OBSStudio','Discord','YouTube','Twitch','Kick'} else []
         subprocess.run([os.environ.get('CC','x86_64-w64-mingw32-gcc-posix'),'-std=c11','-O2','-shared','-s',
                         '-static','-Wl,--no-insert-timestamp',folder/'src/plugin.c','-o',dll.name,'-lshlwapi','-ladvapi32',*extra_libs],
                        cwd=temp,check=True,timeout=180)
@@ -110,7 +110,7 @@ def plugin(folder):
                 description=label(cfg.get('description',m.get('description','')),1200),
                 tags=[label(tag,40) for tag in cfg.get('tags',[])],
                 logo=gallery(logo) if logo else '',images=[gallery(f) for f in cfg.get('images',[])],
-                actions=[label(a['name'],160) for a in m['actions']],size=len(data),sha256=bundle[:-4])
+                actions=[label(a['name'],160) for a in m['actions'] if not a.get('singleAction')],size=len(data),sha256=bundle[:-4])
 def catalog_layout(projects, layout):
     """Order and group by stable plugin ID. A missing layout keeps hub.json categories."""
     check(isinstance(layout,dict) and not set(layout)-{'categories','allPlugins','hiddenPlugins'},

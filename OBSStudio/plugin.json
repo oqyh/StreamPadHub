@@ -1,0 +1,801 @@
+{
+  "abi": 1,
+  "id": "gkz.obsstudio",
+  "name": "OBS Studio",
+  "version": "1.0.1",
+  "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/OBSStudio",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "description": "Use a live production panel, switch scenes, mix input audio and control media on screen. Requires OBS WebSocket v5.",
+  "categoryImage": "images/studio.png",
+  "packageFiles": [
+    "images/camera.png",
+    "images/clip.png",
+    "images/connect.png",
+    "images/folder.png",
+    "images/live.png",
+    "images/mic.png",
+    "images/next.png",
+    "images/pause.png",
+    "images/play.png",
+    "images/record.png",
+    "images/replay.png",
+    "images/settings.png",
+    "images/studio.png",
+    "images/tag.png",
+    "images/view.png",
+    "images/volume.png",
+    "README.md",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "Third-party.txt"
+  ],
+  "footer": [
+    {
+      "label": "Setup",
+      "value": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+    }
+  ],
+  "actions": [
+    {
+      "id": "desk-studio",
+      "name": "Production Controls",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Production Controls",
+        "text": "Control the stream, recording and replay from one pad. Live highlights follow OBS. Confirm a stream or recording change with a second tap. A chapter requires a supported recording format."
+      },
+      "controls": [
+        {
+          "action": "stream",
+          "kind": "confirm",
+          "label": "Stream",
+          "icon": "broadcast",
+          "map": {}
+        },
+        {
+          "action": "record",
+          "kind": "confirm",
+          "label": "Record",
+          "icon": "record",
+          "map": {}
+        },
+        {
+          "action": "pause",
+          "kind": "button",
+          "label": "Pause / resume",
+          "icon": "pause",
+          "map": {}
+        },
+        {
+          "action": "replay",
+          "kind": "button",
+          "label": "Replay buffer",
+          "icon": "replay",
+          "map": {}
+        },
+        {
+          "action": "save",
+          "kind": "button",
+          "label": "Save replay",
+          "icon": "save",
+          "map": {}
+        },
+        {
+          "action": "chapter",
+          "kind": "button",
+          "label": "Add chapter",
+          "icon": "tag",
+          "map": {}
+        },
+        {
+          "action": "screenshot",
+          "kind": "button",
+          "label": "Screenshot",
+          "icon": "camera",
+          "map": {}
+        },
+        {
+          "action": "studio",
+          "kind": "button",
+          "label": "Studio mode",
+          "icon": "studio",
+          "map": {}
+        }
+      ]
+    },
+    {
+      "id": "desk-input",
+      "name": "Input Mixer",
+      "image": "images/volume.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Input",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "orientation",
+          "type": "select",
+          "label": "Slider direction",
+          "choices": [
+            "Horizontal",
+            "Vertical"
+          ],
+          "default": "Horizontal"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Input Mixer",
+        "text": "Enter an OBS audio input name exactly. Drag the slider to adjust its volume or tap Mute. The readout follows OBS. Values above unity are shown at the top of the slider."
+      },
+      "controls": [
+        {
+          "action": "mute",
+          "kind": "button",
+          "label": "Mute",
+          "icon": "mic",
+          "map": {
+            "target": "$target"
+          }
+        },
+        {
+          "action": "volume",
+          "kind": "volume",
+          "label": "Input volume",
+          "icon": "volume",
+          "map": {
+            "target": "$target",
+            "value": "@level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "desk-scenes",
+      "name": "Scene Switcher",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "scene1",
+          "label": "Scene 1",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "scene2",
+          "label": "Scene 2",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "scene3",
+          "label": "Scene 3",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "scene4",
+          "label": "Scene 4",
+          "type": "text",
+          "required": false,
+          "default": ""
+        },
+        {
+          "key": "mode",
+          "label": "Scene destination",
+          "type": "select",
+          "choices": [
+            "Program",
+            "Preview"
+          ],
+          "default": "Program"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Scene Switcher",
+        "text": "Enter one to four scene names. Tap to put a scene on air. Select Preview in settings to stage scenes in Studio Mode, then tap Take live. The highlight follows the selected destination in OBS."
+      },
+      "controls": [
+        {
+          "action": "scene",
+          "kind": "button",
+          "label": "Scene 1",
+          "icon": "studio",
+          "map": {
+            "target": "$scene1"
+          },
+          "labelFrom": "scene1",
+          "requires": "scene1",
+          "alternate": "preview"
+        },
+        {
+          "action": "scene",
+          "kind": "button",
+          "label": "Scene 2",
+          "icon": "studio",
+          "map": {
+            "target": "$scene2"
+          },
+          "labelFrom": "scene2",
+          "requires": "scene2",
+          "alternate": "preview"
+        },
+        {
+          "action": "scene",
+          "kind": "button",
+          "label": "Scene 3",
+          "icon": "studio",
+          "map": {
+            "target": "$scene3"
+          },
+          "labelFrom": "scene3",
+          "requires": "scene3",
+          "alternate": "preview"
+        },
+        {
+          "action": "scene",
+          "kind": "button",
+          "label": "Scene 4",
+          "icon": "studio",
+          "map": {
+            "target": "$scene4"
+          },
+          "labelFrom": "scene4",
+          "requires": "scene4",
+          "alternate": "preview"
+        },
+        {
+          "action": "take",
+          "kind": "confirm",
+          "label": "Take live",
+          "icon": "next",
+          "map": {},
+          "requiresMode": "Preview"
+        }
+      ]
+    },
+    {
+      "id": "desk-media",
+      "name": "Media Player",
+      "image": "images/play.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Media input",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Media Player",
+        "text": "Control playback of one OBS media input or playlist. Previous and Next require a playlist."
+      },
+      "controls": [
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Previous",
+          "icon": "previous",
+          "map": {
+            "mode": "PREVIOUS",
+            "target": "$target"
+          }
+        },
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Play",
+          "icon": "play",
+          "map": {
+            "mode": "PLAY",
+            "target": "$target"
+          }
+        },
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Next",
+          "icon": "next",
+          "map": {
+            "mode": "NEXT",
+            "target": "$target"
+          }
+        },
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Restart",
+          "icon": "replay",
+          "map": {
+            "mode": "RESTART",
+            "target": "$target"
+          }
+        },
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Pause",
+          "icon": "pause",
+          "map": {
+            "mode": "PAUSE",
+            "target": "$target"
+          }
+        },
+        {
+          "action": "media",
+          "kind": "button",
+          "label": "Stop",
+          "icon": "stop",
+          "map": {
+            "mode": "STOP",
+            "target": "$target"
+          }
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect OBS",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Connect OBS",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": false,
+      "setup": true
+    },
+    {
+      "id": "status",
+      "name": "OBS Status",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Monitor",
+          "choices": [
+            "Stream",
+            "Record",
+            "Replay"
+          ],
+          "default": "Stream"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "OBS Status",
+        "text": "Updates every five seconds while Stream Pad requests live pad states."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "stream",
+      "name": "Start / Stop Stream",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Start / Stop Stream",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "record",
+      "name": "Record",
+      "image": "images/record.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Record",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "pause",
+      "name": "Pause / Resume Recording",
+      "image": "images/pause.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Pause / Resume Recording",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "replay",
+      "name": "Replay Buffer",
+      "image": "images/replay.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Replay Buffer",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "save",
+      "name": "Save Replay",
+      "image": "images/clip.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Save Replay",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "studio",
+      "name": "Studio Mode",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Studio Mode",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "take",
+      "name": "Transition Preview",
+      "image": "images/next.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Transition Preview",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "collection",
+      "name": "Scene Collection",
+      "image": "images/folder.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Collection",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Scene Collection",
+        "text": "Enter the exact collection name shown in OBS. The preview scene needs Studio Mode."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "scene",
+      "name": "Program Scene",
+      "image": "images/studio.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Scene",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Program Scene",
+        "text": "Enter the exact scene name shown in OBS. The preview scene needs Studio Mode."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "preview",
+      "name": "Preview Scene",
+      "image": "images/view.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Scene",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Preview Scene",
+        "text": "Enter the exact scene name shown in OBS. The preview scene needs Studio Mode."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "transition",
+      "name": "Active Transition",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Transition",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Active Transition",
+        "text": "Enter the exact transition name shown in OBS. The preview scene needs Studio Mode."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "mute",
+      "name": "Mute Input",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Input",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Mute Input",
+        "text": "Enter the exact input name shown in OBS. The preview scene needs Studio Mode."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "source",
+      "name": "Show / Hide Source",
+      "image": "images/view.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Scene",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Source",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Show / Hide Source",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "filter",
+      "name": "Toggle Filter",
+      "image": "images/settings.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Source",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Filter",
+          "type": "text",
+          "required": true,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Toggle Filter",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "media",
+      "name": "Media Control",
+      "image": "images/play.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Media input",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Playback",
+          "choices": [
+            "PLAY",
+            "PAUSE",
+            "STOP",
+            "RESTART",
+            "NEXT",
+            "PREVIOUS"
+          ],
+          "default": "PLAY"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Media Control",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "volume",
+      "name": "Input Volume",
+      "image": "images/volume.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Input",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "value",
+          "type": "number",
+          "label": "Volume (%)",
+          "default": "70",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "required": true
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Input Volume",
+        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "chapter",
+      "name": "Recording Chapter",
+      "image": "images/tag.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Chapter name",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Recording Chapter",
+        "text": "Requires a recording format and OBS version that support chapter markers."
+      },
+      "singleAction": true
+    },
+    {
+      "id": "screenshot",
+      "name": "Save Screenshot",
+      "image": "images/camera.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Source or scene (optional)",
+          "type": "text",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Save Screenshot",
+        "text": "Leave blank to capture the current program scene. Files go to Pictures on this PC."
+      },
+      "singleAction": true
+    }
+  ]
+}
