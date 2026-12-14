@@ -1,0 +1,50 @@
+{
+  "abi": 1,
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "id": "gkz.voicemeeter",
+  "name": "VoiceMeeter",
+  "version": "1.0.3",
+  "author": "GoldKingZ",
+  "description": "Switch between two VoiceMeeter mixer settings with one pad.",
+  "categoryImage": "images/mixer.png",
+  "packageFiles": [
+    "images/mixer.png",
+    "images/toggle.png",
+    "images/active.gif",
+    "images/muted.gif",
+    "images/music-on.gif",
+    "images/music-off.gif",
+    "images/speaker-on.gif",
+    "images/speaker-off.gif",
+    "LICENSE.md",
+    "PLUGIN-LICENSE.md",
+    "README.md"
+  ],
+  "imageCategories": [{
+    "name": "VoiceMeeter",
+    "images": [
+      {"file":"images/mixer.png","name":"Mixer"},
+      {"file":"images/toggle.png","name":"Toggle"},
+      {"file":"images/active.gif","name":"Microphone on"},
+      {"file":"images/muted.gif","name":"Microphone muted"},
+      {"file":"images/music-on.gif","name":"Music on"},
+      {"file":"images/music-off.gif","name":"Music off"},
+      {"file":"images/speaker-on.gif","name":"Speaker on"},
+      {"file":"images/speaker-off.gif","name":"Speaker off"}
+    ]
+  }],
+  "actions": [{
+    "id": "toggle",
+    "name": "VoiceMeeter Toggle",
+    "image": "images/toggle.png",
+    "icon": "sliders",
+    "toggle": true,
+    "holdHotkey": false,
+    "fields": [
+      {"key":"check","label":"Mode 1 Check","default":"Strip[3].A2 = 1;Strip[4].A2 = 1"},
+      {"key":"on","label":"Mode 1 Key Press","default":"Strip[3].A2 = 1;Strip[4].A2 = 1"},
+      {"key":"off","label":"Mode 2 Key Press","default":"Strip[3].A2 = 0;Strip[4].A2 = 0"}
+    ]
+  }]
+}

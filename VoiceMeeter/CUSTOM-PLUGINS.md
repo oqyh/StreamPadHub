@@ -1,0 +1,187 @@
+# Making a custom Stream Pad plugin
+
+Use the [Plugin Developer License](PLUGIN-LICENSE.md) for the SDK, build templates, snippets and Studio controls starter. Keep the license with your source and package. Write your own plugin implementation and supply your own artwork. The starter needs no mixer.
+
+> [!IMPORTANT]
+> Keep `StreamPadPlugin.dll` and `plugin.json` in the plugin root. Put every icon and animation directly in `images/`. [See the JSON example](#image-categories-from-github) to choose where each image appears in Stream Pad.
+
+## 1. Try the example
+
+Run `build.bat --example`. Copy `release\StudioControls` into `%LOCALAPPDATA%\StreamPad\Plugins`. Choose **Plugins → Studio controls → Studio shortcut** and drag it onto a pad. The **On press** dropdown chooses between toggling Virtual pad and stopping audio. Holding the pad runs the other choice.
+
+Compare [Example/plugin.json](Example/plugin.json) with [Example/plugin.c](Example/plugin.c). The manifest defines the category, action and editor controls. The C function handles what happens when the user presses the pad.
+
+## 2. Create a new project
+
+From this project's root, run the following once in Command Prompt. Use a new directory for your project.
+
+```bat
+mkdir ..\MyFirstPlugin
+mkdir ..\MyFirstPlugin\src
+mkdir ..\MyFirstPlugin\SDK
+copy build.bat ..\MyFirstPlugin\
+copy PLUGIN-LICENSE.md ..\MyFirstPlugin\
+xcopy "SDK" "..\MyFirstPlugin\SDK" /E /I /Y
+mkdir ..\MyFirstPlugin\images
+copy Example\plugin.c ..\MyFirstPlugin\src\
+copy Example\plugin.json ..\MyFirstPlugin\
+```
+
+Copy the entire `SDK` directory. The build uses `Package.c`, `PackagePaths.h` and the bundled cJSON sources to read the manifest. The helper stays in the temporary build directory.
+
+In your new `build.bat` change `set "folder=VoiceMeeter"` to `set "folder=MyFirstPlugin"`. The normal build uses `src\plugin.c` and `plugin.json`. Use `build.bat` without `--example` in this new directory. The example flag is only for repositories with the optional Example directory.
+
+## 3. Make it yours
+
+Replace the new project's `plugin.json` with this working manifest. It keeps the action and field names used by the copied C code.
+
+```json
+{
+  "abi": 1,
+  "packageFiles": ["PLUGIN-LICENSE.md"],
+  "id": "myname.firstplugin",
+  "name": "My controls",
+  "author": "Your name",
+  "version": "1.0.0",
+  "description": "A shortcut for the virtual pad or audio.",
+  "restartOnInstall": false,
+  "restartOnUpdate": false,
+  "actions": [
+    {
+      "id": "control",
+      "name": "My shortcut",
+      "icon": "virtual",
+      "fields": [
+        {
+          "type": "select",
+          "key": "tap",
+          "label": "On press",
+          "choices": ["Toggle virtual pad", "Stop audio"],
+          "default": "Toggle virtual pad"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Run `build.bat` and install `release\MyFirstPlugin`. Both plugins can coexist because they use different IDs. Each plugin has one category and can list several actions. Keep the DLL name `StreamPadPlugin.dll` and export `StreamPadPlugin` exactly as declared in [the SDK](SDK/StreamPad.h).
+
+Use a unique lowercase plugin ID, such as `myname.firstplugin`. Keep IDs and keys within 64 ASCII characters using letters, digits, hyphens, dots or underscores. Avoid leading dots and consecutive dots. Keep the plugin ID, action IDs and field keys stable after publication.
+
+## 4. Handle events
+
+Check `e->abi` and `e->size` before reading other fields. Check `e->action` for action events. Use `e->value(e->context, "tap")` to read the current setting. Values are UTF-8 strings. The editor also supports text, multiline, number and checkbox fields.
+
+| Callback | Expected behavior |
+| --- | --- |
+| `SP_LOAD` | Initialize any lightweight state on first use. |
+| `SP_VALIDATE` | Validate settings without performing the action. |
+| `SP_PRESS` and `SP_HOLD` | Perform the chosen action. Use `e->remote` if a function must be restricted to the desktop. |
+| `SP_STATE` | Report 1 for ON, 0 for OFF or -1 for unknown when your action declares `"toggle": true`. Keep this read-only. |
+| `SP_IDLE` and `SP_UNLOAD` | Stop workers, close handles, unsubscribe callbacks and release memory. Unload may occur without a preceding idle event. |
+
+Return zero on success. On error, write a short message into `e->message` and return a nonzero result. Never retain borrowed strings or callbacks after returning. Keep calls short, since other device actions share the same worker.
+
+During press or hold, `e->post` can queue allowed host actions. The example sends `{"op":"toggleVirtual"}` and `{"op":"stop"}`. A successful post means the request entered the queue. The host still validates the operation. Other useful requests include `{"op":"play","slot":0}` and `{"op":"volume","slot":0,"level":65}`.
+
+For a two-state control, see [VoiceMeeter's entry point](src/plugin.c). The host manages hotkeys, ON/OFF artwork and profile storage. Set `"holdHotkey": false` when holding and tapping do the same thing. The host then hides the redundant long-press choice for new shortcuts.
+
+## 5. Update and share
+
+- Raise `version` with each release. If you rename a field, use a declaration like `{"key":"level","previousKeys":["gain"],"label":"Level","type":"number","default":"50"}`. Existing matching values transfer and new keys receive defaults.
+- Live install and update are the default. Set `restartOnInstall` or `restartOnUpdate` to true only if needed. Stream Pad offers the user a restart choice.
+- Keep runtime dependencies in the project root and list them in `packageFiles`. The build copies them automatically. Put artwork in `images/` and use the [image guide](#image-categories-from-github) below. For example, use `"packageFiles": ["PLUGIN-LICENSE.md", "presets.json"]`. The host stages a private runtime copy. Keep mutable data outside that copy.
+- Test new installs, settings, tap, hold, invalid values, export and import. Remove the plugin folder and verify the pad stays in place with a missing-plugin warning. Reinstall it and verify that the saved values return.
+- Distribute the complete release folder. Avoid secrets in settings, since a saved profile can contain both settings and plugin files.
+
+## Image categories from GitHub
+
+### 1. Put all artwork in one folder
+
+Keep your original files in the project. Run `build.bat` to generate a fresh release. For VoiceMeeter, the output folder is `release\VoiceMeeter`. Install the entire folder, preserving the `images` directory.
+
+| Path under the plugin folder | Purpose |
+| --- | --- |
+| `StreamPadPlugin.dll` | Windows x64 plugin, generated by the compiler |
+| `plugin.json` | Installed manifest with actions, dependencies and image placement |
+| `images/mixer.png` and `images/toggle.png` | Heading and action icons |
+| `images/*.gif` | The six Audio On-Off animations |
+| `README.md`, `LICENSE.md` and `PLUGIN-LICENSE.md` | Setup instructions and required notices |
+
+Keep `hub.json` in the source project. It controls the Hub listing. The compiler and packaging helper stay out of the installed folder.
+
+### 2. Choose where images appear
+
+In [plugin.json](plugin.json), list each installed image once in `packageFiles`. Reference the exact same path wherever you want that image to appear. Use forward slashes and match the case of each filename. This excerpt shows the placement fields for two icons and a pair of animations. Keep your existing action IDs, settings and other manifest fields.
+
+```json
+{
+  "packageFiles": [
+    "images/mixer.png", "images/toggle.png",
+    "images/active.gif", "images/muted.gif",
+    "README.md", "LICENSE.md", "PLUGIN-LICENSE.md"
+  ],
+  "categoryImage": "images/mixer.png",
+  "actions": [
+    {
+      "id": "toggle",
+      "name": "VoiceMeeter Toggle",
+      "icon": "sliders",
+      "image": "images/toggle.png"
+    }
+  ],
+  "imageCategories": [
+    {
+      "name": "VoiceMeeter",
+      "images": [
+        {"file": "images/mixer.png", "name": "Mixer"},
+        {"file": "images/toggle.png", "name": "Toggle"},
+        {"file": "images/active.gif", "name": "Microphone on"},
+        {"file": "images/muted.gif", "name": "Microphone muted"}
+      ]
+    }
+  ]
+}
+```
+
+| JSON field | Where the user sees it |
+| --- | --- |
+| `categoryImage` | The plugin heading in **Plugins** |
+| `actions[].image` | One action in the list. `icon` supplies a fallback |
+| `imageCategories[].name` | Category name in **Choose Image** |
+| `imageCategories[].images[]` | Pickable images with display names. GIFs appear in **Animated** and still images in **Static** |
+
+For example, to add a **Live** animation, save your own `images/live.gif`, append `"images/live.gif"` to `packageFiles`, then append `{"file":"images/live.gif","name":"Live"}` to the chosen group's `images` array. To create another category, add a new group to `imageCategories`. Keep the artwork in the same folder. Rebuild without editing any copy commands.
+
+Use PNG, JPEG, WebP or GIF up to 12 MiB each. Keep names unique ignoring case. Use only letters A–Z, digits, spaces, underscores, periods and hyphens in filenames. Only one directory level is supported. The build rejects loose artwork, deeper paths, missing files and references absent from `packageFiles`. Unlisted artwork stays out of the release.
+
+The complete [VoiceMeeter example](images/) supplies two still icons and these three animation pairs. Use your own artwork when starting an independent plugin.
+
+| Audio On-Off | 🟢 On | 🔴 Off |
+| --- | :---: | :---: |
+| **Microphone** | <img src="images/active.gif" width="100" alt="Microphone on"> | <img src="images/muted.gif" width="100" alt="Microphone off"> |
+| **Music** | <img src="images/music-on.gif" width="100" alt="Music on"> | <img src="images/music-off.gif" width="100" alt="Music off"> |
+| **Speaker** | <img src="images/speaker-on.gif" width="100" alt="Speaker on"> | <img src="images/speaker-off.gif" width="100" alt="Speaker off"> |
+
+### 3. Set up the Hub preview
+
+The [hub.json](hub.json) listing uses the same paths. Add a logo and up to eight gallery images. A preview used only in this file stays in the gallery. Add it to `plugin.json` if users should receive it too.
+
+```json
+{
+  "logo": "images/mixer.png",
+  "images": [
+    "images/active.gif", "images/muted.gif",
+    "images/music-on.gif", "images/music-off.gif",
+    "images/speaker-on.gif", "images/speaker-off.gif"
+  ]
+}
+```
+
+### 4. Test and release
+
+1. Run `build.bat`. Check the release folder against `packageFiles`. The build replaces this folder on success, so keep your sources and original images in the project directory.
+2. Install the folder under `%LOCALAPPDATA%\StreamPad\Plugins`. Check the icons in **Plugins**, then check **Choose Image → Static** and **Animated**. Save and reload a profile containing a plugin pad.
+3. Keep plugin IDs, action IDs and category names stable. Increase the three-part version for every release, including artwork updates. The picker imports new assets the first time it opens for that version and respects previously renamed groups.
+4. Submit the project in its own top-level folder under [StreamPadHub](https://github.com/oqyh/StreamPadHub). Include your source, licenses and permission to publish. The [catalog builder](https://github.com/oqyh/StreamPadHub/blob/main/tools/publish.py) compiles reviewed code and packages the declared paths on the `catalog` branch. Test the **Plugin Hub → Refresh → Install** or **Update** flow.

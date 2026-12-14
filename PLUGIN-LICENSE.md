@@ -4,7 +4,7 @@ Copyright © 2026 GoldKingZ (oqyh). All rights reserved.
 
 ## What you may reuse
 
-This is the written permission for creating independent plugins that work with Stream Pad. It covers the StreamPad.h SDK header, the Studio controls starter code and sample manifest in Example, the example snippets in the plugin guides and the standalone plugin build.bat and build.sh templates. It applies to the copies in the Stream Pad SDK and in the VoiceMeeter plugin project.
+This is the written permission for creating independent plugins that work with Stream Pad. It covers the StreamPad.h and PackagePaths.h SDK headers, the Package.c build helper, the Studio controls starter code and sample manifest in Example, the example snippets in the plugin guides and the standalone plugin build.bat and build.sh templates. It applies to the copies in the Stream Pad SDK and in the VoiceMeeter plugin project. The cJSON sources under SDK/vendor retain their own MIT license and copyright notices.
 
 GoldKingZ grants a worldwide, non-exclusive, royalty-free license for the copyright term to copy, adapt, compile and distribute those materials solely as part of developing, documenting, testing and distributing your own compatible plugins. You may include the necessary starter material in your plugin source and binaries. Your own code and original artwork remain yours. You choose the terms for your original work, subject to the conditions below.
 
