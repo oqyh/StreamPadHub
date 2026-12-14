@@ -1,7 +1,0 @@
-{
-  "category": "Audio",
-  "description": "Switch between two mixer settings with one tap. Includes six animated microphone, music and speaker icons in Animated → VoiceMeeter. Requires VoiceMeeter on this PC.",
-  "tags": ["microphone", "routing", "mixer", "toggle", "speaker", "music", "animated"],
-  "logo": "mixer.png",
-  "images": ["active.gif", "muted.gif", "music-on.gif", "music-off.gif", "speaker-on.gif", "speaker-off.gif"]
-}
