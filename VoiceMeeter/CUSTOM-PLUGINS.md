@@ -69,6 +69,76 @@ Run `build.bat` and install `release\MyFirstPlugin`. Both plugins can coexist be
 
 Use a unique lowercase plugin ID, such as `myname.firstplugin`. Keep IDs and keys within 64 ASCII characters using letters, digits, hyphens, dots or underscores. Avoid leading dots and consecutive dots. Keep the plugin ID, action IDs and field keys stable after publication.
 
+### Add information below the command result
+
+When a user selects a plugin pad, the plugin name, version, author and GitHub button stay below the command result. Presses, hotkey messages and errors update only the result.
+
+Set `github` in `plugin.json` to the HTTPS address of your project on GitHub. Stream Pad can also use a known Hub folder if you omit this field. Add an optional `footer` for information shared by every pad. Put another `footer` inside an action to add a tip for just that action.
+
+The [Studio controls example](Example/plugin.json) uses these top-level fields.
+
+```json
+{
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/VoiceMeeter/Example",
+  "footer": [
+    {"label": "Platform", "value": "Windows x64"},
+    {"label": "Plugin guide", "url": "https://github.com/oqyh/StreamPadHub/blob/main/VoiceMeeter/CUSTOM-PLUGINS.md"}
+  ]
+}
+```
+
+Inside the existing action object, add `"footer": "Hold the pad to run the other action."`
+
+Both locations accept a plain string, a labeled value, a link or an array mixing all three. Stream Pad displays the shared entries first, followed by the selected action’s entries. Text is literal, including line breaks written as `\n`. HTML and scripts do not run. Use HTTPS links without embedded credentials. They open in the default browser only when clicked. Long notes scroll within the board. Omit `footer` to keep just the standard details.
+
+### Add a Help button
+
+Add an optional `help` object inside an action in `plugin.json`. The editor places **Help** in the **Edit pad** header. Use `title` and `text` for a text guide. To show an image, include the exact `images/...` path in the plugin's `packageFiles` and set `help.image` to it. Leave the guide out of `imageCategories` to keep it separate from pad icons.
+
+The VoiceMeeter action uses this pattern.
+
+```json
+{
+  "help": {
+    "title": "Find a VoiceMeeter API value",
+    "image": "images/api-guide.gif",
+    "text": "Hover over a switch and read the API line at the top.",
+    "parameter": {"sample": "Strip[2].A2", "roots": ["Strip", "Bus"]},
+    "example": {
+      "check": "{parameter} = 1",
+      "on": "{parameter} = 1",
+      "off": "{parameter} = 0"
+    }
+  }
+}
+```
+
+Both `parameter` and `example` are optional. For fixed examples, map editable text field keys to strings in `example`. For an indexed switch, add `parameter` and use `{parameter}` where the name belongs. The input accepts a single indexed name or an API line with a state of 0 or 1. `roots` lists the allowed prefixes. Only declared text and multiline fields are filled. The user must choose **Apply settings** to save. Validate the values again in the plugin.
+
+Use `help.translations` to supply localized `title` and `text` under `ar`, `ru` or `zh-Hans`. The default strings are the fallback. Help text is displayed literally. Images load locally when the guide opens.
+
+Set `"multiple": true` inside `help.parameter` to accept semicolon-separated entries. The editor expands each `{parameter}` separately and joins the results. Add `"gain": true` for indexed `.Gain` names and optional decimal readouts. For example, `API: Strip[2].Gain = 0.00;` fills `Strip[2].Gain`. The readout is discarded.
+
+### Add a gain slider
+
+Use a Stream Pad build with gain support. Declare the following properties on an action in `plugin.json` and add any target fields your plugin needs.
+
+```json
+{
+  "dbFader": true,
+  "holdHotkey": false,
+  "fields": [
+    {"key":"orientation","label":"Slider direction","type":"select","choices":["Vertical","Horizontal"],"default":"Vertical"}
+  ]
+}
+```
+
+The editor, Virtual pad and paired phones use the same slider. Only the slider direction needs to travel with the pad layout. The plugin reads its target settings on the host. Check the event type before using `e->state`.
+
+- On `SP_DB_READ`, return the current level in `e->state` as signed hundredths of a dB, for example `-625` for −6.25 dB. Never write to the mixer on open.
+- On `SP_DB_WRITE`, apply the requested `e->state` in the range `-6000` through `1200`. The UI may combine intermediate changes during a drag. Treat each value as an absolute level.
+- Validate every target before writing. Return zero on success. On error, return a nonzero result and set `e->message`. These events extend ABI 1 without changing the event structure.
+
 ## 4. Handle events
 
 Check `e->abi` and `e->size` before reading other fields. Check `e->action` for action events. Use `e->value(e->context, "tap")` to read the current setting. Values are UTF-8 strings. The editor also supports text, multiline, number and checkbox fields.
@@ -105,20 +175,20 @@ Keep your original files in the project. Run `build.bat` to generate a fresh rel
 | --- | --- |
 | `StreamPadPlugin.dll` | Windows x64 plugin, generated by the compiler |
 | `plugin.json` | Installed manifest with actions, dependencies and image placement |
-| `images/mixer.png` and `images/toggle.png` | Heading and action icons |
-| `images/*.gif` | The six Audio On-Off animations |
+| `images/mixer.png`, `images/toggle.png` and `images/gain.png` | Heading and action icons |
+| `images/*.gif` | The six Audio On-Off animations and two Help guides |
 | `README.md`, `LICENSE.md` and `PLUGIN-LICENSE.md` | Setup instructions and required notices |
 
 Keep `hub.json` in the source project. It controls the Hub listing. The compiler and packaging helper stay out of the installed folder.
 
 ### 2. Choose where images appear
 
-In [plugin.json](plugin.json), list each installed image once in `packageFiles`. Reference the exact same path wherever you want that image to appear. Use forward slashes and match the case of each filename. This excerpt shows the placement fields for two icons and a pair of animations. Keep your existing action IDs, settings and other manifest fields.
+In [plugin.json](plugin.json), list each installed image once in `packageFiles`. Reference the exact same path wherever you want that image to appear. Use forward slashes and match the case of each filename. This excerpt shows the placement fields for three icons and a pair of animations. Keep your existing action IDs, settings and other manifest fields.
 
 ```json
 {
   "packageFiles": [
-    "images/mixer.png", "images/toggle.png",
+    "images/mixer.png", "images/toggle.png", "images/gain.png",
     "images/active.gif", "images/muted.gif",
     "README.md", "LICENSE.md", "PLUGIN-LICENSE.md"
   ],
@@ -129,6 +199,13 @@ In [plugin.json](plugin.json), list each installed image once in `packageFiles`.
       "name": "VoiceMeeter Toggle",
       "icon": "sliders",
       "image": "images/toggle.png"
+    },
+    {
+      "id": "gain",
+      "name": "VoiceMeeter Gain",
+      "icon": "volume",
+      "image": "images/gain.png",
+      "useImageOnPad": true
     }
   ],
   "imageCategories": [
@@ -137,6 +214,7 @@ In [plugin.json](plugin.json), list each installed image once in `packageFiles`.
       "images": [
         {"file": "images/mixer.png", "name": "Mixer"},
         {"file": "images/toggle.png", "name": "Toggle"},
+        {"file": "images/gain.png", "name": "Gain"},
         {"file": "images/active.gif", "name": "Microphone on"},
         {"file": "images/muted.gif", "name": "Microphone muted"}
       ]
@@ -149,6 +227,7 @@ In [plugin.json](plugin.json), list each installed image once in `packageFiles`.
 | --- | --- |
 | `categoryImage` | The plugin heading in **Plugins** |
 | `actions[].image` | One action in the list. `icon` supplies a fallback |
+| `actions[].useImageOnPad` | Set to `true` to copy the action image onto new non-toggle pads. Existing pads keep their artwork. |
 | `imageCategories[].name` | Category name in **Choose Image** |
 | `imageCategories[].images[]` | Pickable images with display names. GIFs appear in **Animated** and still images in **Static** |
 
@@ -156,7 +235,7 @@ For example, to add a **Live** animation, save your own `images/live.gif`, appen
 
 Use PNG, JPEG, WebP or GIF up to 12 MiB each. Keep names unique ignoring case. Use only letters A–Z, digits, spaces, underscores, periods and hyphens in filenames. Only one directory level is supported. The build rejects loose artwork, deeper paths, missing files and references absent from `packageFiles`. Unlisted artwork stays out of the release.
 
-The complete [VoiceMeeter example](images/) supplies two still icons and these three animation pairs. Use your own artwork when starting an independent plugin.
+The complete [VoiceMeeter example](images/) supplies three still icons and these three animation pairs. Use your own artwork when starting an independent plugin.
 
 | Audio On-Off | 🟢 On | 🔴 Off |
 | --- | :---: | :---: |

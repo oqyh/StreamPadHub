@@ -35,9 +35,20 @@ for s in [doc.get('categoryImage'),*(a.get('image') for a in doc['actions'])]:
 for category in doc.get('imageCategories',[]):
     assert all(it['file'] in pictures for it in category['images'])
 if doc['id']=='gkz.voicemeeter':
-    assert sum(s.endswith('.png') for s in pictures)==2
-    assert sum(s.endswith('.gif') for s in pictures)==6
-    assert len(pictures)==8
+    assert sum(s.endswith('.png') for s in pictures)==3
+    assert actions=={'toggle','gain'} and doc['actions'][1]['dbFader']
+    assert doc['actions'][1]['useImageOnPad'] is True
+    for a in doc['actions']:
+        assert a['image']=='images/'+a['id']+'.png'
+        icon=(folder/a['image']).read_bytes()
+        assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack_from('>II',icon,16)==(160,160)
+    guides={a['help']['image'] for a in doc['actions']}
+    assert len(guides)==2
+    for guide in guides:
+        assert guide in pictures and (folder/guide).read_bytes().startswith(b'GIF89a')
+    assert {it['file'] for cat in doc['imageCategories'] for it in cat['images']}==pictures-guides
+    assert sum(s.endswith('.gif') for s in pictures-guides)==6
+    assert len(pictures)==11
 data = (folder/'StreamPadPlugin.dll').read_bytes()
 def read(fmt, start):
     return struct.unpack_from('<'+fmt, data, start)

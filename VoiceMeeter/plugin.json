@@ -4,13 +4,17 @@
   "restartOnUpdate": false,
   "id": "gkz.voicemeeter",
   "name": "VoiceMeeter",
-  "version": "1.0.3",
+  "version": "1.0.6",
   "author": "GoldKingZ",
-  "description": "Switch between two VoiceMeeter mixer settings with one pad.",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/VoiceMeeter",
+  "description": "Toggle mixer settings or adjust gain with a vertical or horizontal slider.",
   "categoryImage": "images/mixer.png",
   "packageFiles": [
     "images/mixer.png",
     "images/toggle.png",
+    "images/gain.png",
+    "images/api-guide.gif",
+    "images/gain-guide.gif",
     "images/active.gif",
     "images/muted.gif",
     "images/music-on.gif",
@@ -21,30 +25,72 @@
     "PLUGIN-LICENSE.md",
     "README.md"
   ],
-  "imageCategories": [{
-    "name": "VoiceMeeter",
-    "images": [
-      {"file":"images/mixer.png","name":"Mixer"},
-      {"file":"images/toggle.png","name":"Toggle"},
-      {"file":"images/active.gif","name":"Microphone on"},
-      {"file":"images/muted.gif","name":"Microphone muted"},
-      {"file":"images/music-on.gif","name":"Music on"},
-      {"file":"images/music-off.gif","name":"Music off"},
-      {"file":"images/speaker-on.gif","name":"Speaker on"},
-      {"file":"images/speaker-off.gif","name":"Speaker off"}
-    ]
-  }],
-  "actions": [{
-    "id": "toggle",
-    "name": "VoiceMeeter Toggle",
-    "image": "images/toggle.png",
-    "icon": "sliders",
-    "toggle": true,
-    "holdHotkey": false,
-    "fields": [
-      {"key":"check","label":"Mode 1 Check","default":"Strip[3].A2 = 1;Strip[4].A2 = 1"},
-      {"key":"on","label":"Mode 1 Key Press","default":"Strip[3].A2 = 1;Strip[4].A2 = 1"},
-      {"key":"off","label":"Mode 2 Key Press","default":"Strip[3].A2 = 0;Strip[4].A2 = 0"}
-    ]
-  }]
+  "imageCategories": [
+    {
+      "name": "VoiceMeeter",
+      "images": [
+        {"file": "images/mixer.png", "name": "Mixer"},
+        {"file": "images/toggle.png", "name": "Toggle"},
+        {"file": "images/gain.png", "name": "Gain"},
+        {"file": "images/active.gif", "name": "Microphone on"},
+        {"file": "images/muted.gif", "name": "Microphone muted"},
+        {"file": "images/music-on.gif", "name": "Music on"},
+        {"file": "images/music-off.gif", "name": "Music off"},
+        {"file": "images/speaker-on.gif", "name": "Speaker on"},
+        {"file": "images/speaker-off.gif", "name": "Speaker off"}
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "toggle",
+      "name": "VoiceMeeter Toggle",
+      "image": "images/toggle.png",
+      "icon": "sliders",
+      "toggle": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Find a VoiceMeeter API value",
+        "image": "images/api-guide.gif",
+        "text": "Hover over a switch and enter its API line. To link strips, separate them with a semicolon.\nStrip[3].A2 = 1;Strip[4].A2 = 1",
+        "parameter": {"sample": "Strip[2].A2", "roots": ["Strip", "Bus"], "multiple": true},
+        "example": {"check": "{parameter} = 1", "on": "{parameter} = 1", "off": "{parameter} = 0"},
+        "translations": {
+          "ar": {"title": "العثور على قيمة API في VoiceMeeter", "text": "مرّر المؤشر فوق زر التبديل وأدخل سطر API. للتحكم في عدة قنوات، افصل بينها بفاصلة منقوطة.\nStrip[3].A2 = 1;Strip[4].A2 = 1"},
+          "ru": {"title": "Как найти значение API в VoiceMeeter", "text": "Наведите указатель на переключатель и введите строку API. Для нескольких каналов разделяйте команды точкой с запятой.\nStrip[3].A2 = 1;Strip[4].A2 = 1"},
+          "zh-Hans": {"title": "如何查找 VoiceMeeter API 参数", "text": "将鼠标悬停在开关上，输入 API 行。要同时控制多个通道，请用英文分号分隔。\nStrip[3].A2 = 1;Strip[4].A2 = 1"}
+        }
+      },
+      "fields": [
+        {"key": "check", "label": "Mode 1 Check", "default": "Strip[3].A2 = 1;Strip[4].A2 = 1"},
+        {"key": "on", "label": "Mode 1 Key Press", "default": "Strip[3].A2 = 1;Strip[4].A2 = 1"},
+        {"key": "off", "label": "Mode 2 Key Press", "default": "Strip[3].A2 = 0;Strip[4].A2 = 0"}
+      ]
+    },
+    {
+      "id": "gain",
+      "name": "VoiceMeeter Gain",
+      "image": "images/gain.png",
+      "useImageOnPad": true,
+      "icon": "volume",
+      "dbFader": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Control VoiceMeeter gain in dB",
+        "image": "images/gain-guide.gif",
+        "text": "Hover over a fader. Enter its API line or just the name. Separate strips with a semicolon. The first level is shown until you move the slider, then all linked strips follow.\nStrip[2].Gain;Strip[3].Gain",
+        "parameter": {"sample": "API: Strip[2].Gain = 0.00;", "roots": ["Strip", "Bus"], "multiple": true, "gain": true},
+        "example": {"targets": "{parameter}"},
+        "translations": {
+          "ar": {"title": "التحكم في مستوى الصوت بالديسيبل في VoiceMeeter", "text": "مرّر المؤشر فوق شريط الصوت وأدخل سطر API أو الاسم فقط. افصل القنوات بفاصلة منقوطة. يظهر مستوى القناة الأولى، وعند تحريك الشريط يتغيّر مستوى كل القنوات المرتبطة.\nStrip[2].Gain;Strip[3].Gain"},
+          "ru": {"title": "Уровень VoiceMeeter в дБ", "text": "Наведите указатель на фейдер и введите строку API или имя. Разделите каналы точкой с запятой. Сначала виден уровень первого канала. При перемещении ползунка изменятся все связанные каналы.\nStrip[2].Gain;Strip[3].Gain"},
+          "zh-Hans": {"title": "调节 VoiceMeeter 增益（dB）", "text": "将鼠标悬停在推子上，输入 API 行或参数名。用英文分号分隔多个通道。初始显示第一个通道的电平，移动滑块会同步调节所有关联通道。\nStrip[2].Gain;Strip[3].Gain"}
+        }
+      },
+      "fields": [
+        {"key": "targets", "label": "Gain targets", "default": "Strip[2].Gain", "required": true},
+        {"key": "orientation", "type": "select", "label": "Slider direction", "choices": ["Vertical", "Horizontal"], "default": "Vertical"}
+      ]
+    }
+  ]
 }

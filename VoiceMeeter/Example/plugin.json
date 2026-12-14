@@ -7,11 +7,17 @@
   "name": "Studio controls",
   "version": "1.0.0",
   "author": "GoldKingZ",
+  "github": "https://github.com/oqyh/StreamPadHub/tree/main/VoiceMeeter/Example",
+  "footer": [
+    {"label": "Platform", "value": "Windows x64"},
+    {"label": "Plugin guide", "url": "https://github.com/oqyh/StreamPadHub/blob/main/VoiceMeeter/CUSTOM-PLUGINS.md"}
+  ],
   "description": "Add a configurable shortcut to your board.",
   "actions": [
     {
       "id": "control",
       "name": "Studio shortcut",
+      "footer": "Hold the pad to run the other action.",
       "icon": "virtual",
       "fields": [
         {"type":"select","key":"tap","label":"On press","choices":["Toggle virtual pad","Stop audio"],"default":"Toggle virtual pad"}

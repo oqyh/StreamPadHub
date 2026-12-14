@@ -3,7 +3,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-enum { SP_LOAD=1, SP_VALIDATE, SP_PRESS, SP_HOLD, SP_STATE, SP_IDLE, SP_UNLOAD };
+enum { SP_LOAD=1, SP_VALIDATE, SP_PRESS, SP_HOLD, SP_STATE, SP_IDLE, SP_UNLOAD, SP_DB_READ, SP_DB_WRITE };
 typedef struct StreamPadEvent {
     unsigned abi, size, event, revision;
     int slot, remote;
@@ -12,7 +12,7 @@ typedef struct StreamPadEvent {
     const char *(*value)(const void *context,const char *field);
     const char *(*snapshot)(const void *context); /* lazy, read-only board JSON */
     int (*post)(const char *json);       /* asynchronous editor command, press/hold only */
-    int state;                           /* -1 unknown, 0 off, 1 on */
+    int state;                           /* Toggles: -1 unknown, 0 off, 1 on. SP_DB_READ output / SP_DB_WRITE input: hundredths of a dB. */
     char message[256];                   /* optional success or validation/error details */
 } StreamPadEvent;
 typedef int (*StreamPadHandler)(StreamPadEvent *event);

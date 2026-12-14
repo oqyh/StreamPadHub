@@ -10,9 +10,9 @@
 
 ---
 
-# [Stream Pad] VoiceMeeter (1.0.3)
+# [Stream Pad] VoiceMeeter (1.0.6)
 
-### Switch VoiceMeeter Mixer Settings With A Pad Or Hotkey
+### Adjust Gain And Switch VoiceMeeter Routes From Your Pads
 
 <details>
 <summary>🖼️ VoiceMeeter Previews (Click to expand 🔽)</summary>
@@ -46,11 +46,11 @@
 
 ### Plugin Installation
 
-Use the Stream Pad build that supports plugin image folders. For manual installation, copy the whole `release\VoiceMeeter` folder. Keep `StreamPadPlugin.dll` and `plugin.json` at the top level and all artwork inside `images`.
+Use a Stream Pad build with gain slider support. Update the application as well as the plugin if your build predates the slider. For manual installation, copy the whole `release\VoiceMeeter` folder. Keep `StreamPadPlugin.dll` and `plugin.json` at the top level and all artwork inside `images`.
 
 1. Open **Stream Pad → Plugins → Plugin Hub**.
 2. Select **VoiceMeeter → Details** and review the source. Choose **Install** or **Update**.
-3. Start VoiceMeeter. Drag **Plugins → VoiceMeeter → VoiceMeeter Toggle** onto a pad.
+3. Start VoiceMeeter. Under **Plugins → VoiceMeeter**, drag **VoiceMeeter Gain** or **VoiceMeeter Toggle** onto a pad.
 4. Choose the strips and bus you use, select **Apply settings** and press the pad.
 
 ---
@@ -61,9 +61,52 @@ Use the Stream Pad build that supports plugin image folders. For manual installa
 > **Plugin Folder**  
 > `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter`  
 > **Mixer Settings**  
-> Select the pad and edit the three fields below. The defaults switch the A2 output on strips 3 and 4. Check that those routes exist in your mixer.
+> Choose strips and buses that exist in your mixer. Gain starts with `Strip[2].Gain`. Toggle starts with the A2 output on strips 3 and 4.
+
+## 🛠️ `VoiceMeeter Gain`
+
+<img src="images/gain.png" width="80" alt="Mint speaker and gain slider">
+
+New Gain pads use this icon automatically in the updated app. To use it on an existing pad, choose **Image → Static → VoiceMeeter → Gain**. You can move, resize or replace it like any other pad image.
+
+<details>
+<summary>Find A Fader And Adjust Its Level (Click to expand 🔽)</summary>
+
+![Hover over the third input fader and read its API line at the top of VoiceMeeter.](images/gain-guide.gif)
+
+1. Select a **VoiceMeeter Gain** pad and open **Edit pad → Help**. In VoiceMeeter, hover over the fader you want to control.
+2. Paste the whole line, such as `API: Strip[2].Gain = 0.00;`, or type `Strip[2].Gain`. The number after `=` is the current level. The pad saves only the parameter name.
+3. Choose **Fill fields**. Under **Slider direction**, choose **Vertical** (up increases gain) or **Horizontal** (right increases gain). Select **Apply settings**.
+4. Tap the pad on your Virtual pad or paired phone. Enable the pairing code when sharing with a phone. In the desktop editor, double-click the pad or choose **Gain**. Opening the slider reads the current level without changing it.
+5. Drag to adjust the level or use **−** and **+** to change it by 1 dB at a time. The mark on the track is 0 dB. Tap the same pad again or tap outside the slider to close it. The last level stays in effect.
+
+**Link multiple strips** by separating names with a semicolon, for example `Strip[2].Gain;Strip[3].Gain`. You can also include a bus such as `Bus[0].Gain`. The slider starts at the first target's level. Moving it sets all linked targets to the same dB value. If the plugin cannot read a target, it skips the change.
+
+</details>
 
 ## 🛠️ `VoiceMeeter Toggle`
+
+<details>
+<summary>Find Your API Value (Click to expand 🔽)</summary>
+
+Select a **VoiceMeeter Toggle** pad and click **Help** in the **Edit pad** header. The guide works offline in a Stream Pad build with plugin help support.
+
+![Hover over A2 on Stereo Input 3. Read Strip[2].A2 at the top, then use 1 for Mode 1 and 0 for Mode 2.](images/api-guide.gif)
+
+1. In VoiceMeeter, hover over the on/off button you want to control. Read the **API** line at the top of the mixer.
+2. For `API: Strip[2].A2 = 0;`, the parameter is `Strip[2].A2` and its current value is `0`. Type the parameter in **API parameter** or paste the entire line. Keep the index exactly as shown. Stereo Input 3 uses `[2]` here.
+3. Check the three values, then click **Fill fields**. This replaces the three fields in the editor. Review them and click **Apply settings** to save.
+4. Press **Toggle** to try the button. For this example, the first press turns A2 on and the next turns it off if it started off.
+
+| Field | Example | Purpose |
+| --- | --- | --- |
+| Mode 1 Check | `Strip[2].A2 = 1` | Show ON when A2 is enabled |
+| Mode 1 Key Press | `Strip[2].A2 = 1` | Enable A2 |
+| Mode 2 Key Press | `Strip[2].A2 = 0` | Disable A2 |
+
+**Link multiple strips** by separating entries with a semicolon. Paste `Strip[3].A2 = 1;Strip[4].A2 = 1` into Help. Check and Mode 1 will use both routes with `1`. Mode 2 will use both with `0`.
+
+</details>
 
 <details>
 <summary>Audio On-Off Images (Click to expand 🔽)</summary>
@@ -156,6 +199,23 @@ Independent plugin authors may reuse the SDK header, starter example, guide snip
 
 <details>
 <summary>📋 View Version History (Click to expand 🔽)</summary>
+
+### [1.0.6]
+
+- Added a matching speaker and slider icon for VoiceMeeter Gain in Plugins and the Static image library.
+- New Gain pads use the icon automatically on supported builds. Existing pad images stay unchanged.
+
+### [1.0.5]
+
+- Added VoiceMeeter Gain with a vertical or horizontal dB slider on desktop, Virtual pad and phone. Tap the same pad or tap outside to dismiss it. Use a Stream Pad build with slider support.
+- Added an animated guide that shows where to read a fader's API line.
+- Both Help guides now accept multiple strips separated by semicolons. Existing Toggle pads keep their settings.
+
+### [1.0.4]
+
+- Added an offline Help guide that points from the hovered button to the API line in VoiceMeeter.
+- Enter a switch name or the full API line to preview and fill all three fields. Select Apply settings to save.
+- Kept the same action, existing pad settings, defaults and eight library icons.
 
 ### [1.0.3]
 

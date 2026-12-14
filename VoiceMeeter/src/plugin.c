@@ -7,6 +7,8 @@
 #include "vm_remote.h"
 #endif
 
+#include "vm_gain.h"
+
 // Ignore a repeat while the mixer still reports the state before the last write.
 static struct {
     uint64_t lastWrite;
@@ -38,7 +40,13 @@ SP_EXPORT int StreamPadPlugin(StreamPadEvent *e){
         vmShutdown();memset(&pending,0,sizeof(pending));return 0;
     }
     if(e->event==SP_LOAD)return 0;
-    if(!e->action||strcmp(e->action,"toggle")||!e->value)return 1;
+    if(!e->action||!e->value)return 1;
+    if(!strcmp(e->action,"gain")){
+        const char *issue=gainEvent(e);
+        if(issue)snprintf(e->message,sizeof(e->message),"%s",issue);
+        return issue!=NULL;
+    }
+    if(strcmp(e->action,"toggle"))return 1;
     const char *error=NULL;
     if(e->event==SP_VALIDATE){
         const char *keys[]={"check","on","off"};

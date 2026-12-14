@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 /* All Remote API calls run on Stream Pad's serialized device worker. The SDK DLL
-   ships with VoiceMeeter. Connect only when a board contains a toggle. */
+   ships with VoiceMeeter. Connect only when a pad needs a mixer value. */
 typedef LONG (WINAPI *VmCall)(void);
 typedef LONG (WINAPI *VmGet)(char *,float *);
 typedef LONG (WINAPI *VmSet)(char *);

@@ -37,6 +37,8 @@ static int validImages(const cJSON *m,const cJSON *extras){
     if(cJSON_HasObjectItem(m,"categoryImage")&&!listed(extras,field(m,"categoryImage")))return 0;
     cJSON_ArrayForEach(action,cJSON_GetObjectItemCaseSensitive(m,"actions")){
         if(cJSON_HasObjectItem(action,"image")&&!listed(extras,field(action,"image")))return 0;
+        const cJSON *help=cJSON_GetObjectItemCaseSensitive(action,"help");
+        if(cJSON_IsObject(help)&&cJSON_HasObjectItem(help,"image")&&!listed(extras,field(help,"image")))return 0;
     }
     const cJSON *groups=cJSON_GetObjectItemCaseSensitive(m,"imageCategories");
     if(groups&&(!cJSON_IsArray(groups)||cJSON_GetArraySize(groups)>64))return 0;
@@ -101,7 +103,7 @@ static int package(const cJSON *m,const char *dir){
             if(sameLeaf(previous->valuestring,name))return 0;
     }
     if(!validImages(m,extras)){
-        fprintf(stderr,"Check categoryImage, action images and imageCategories against packageFiles.\n");return 0;
+        fprintf(stderr,"Check categoryImage, action images, help images and imageCategories against packageFiles.\n");return 0;
     }
     if(images){
         char path[1024];int n=snprintf(path,sizeof path,"%s/images",dir);

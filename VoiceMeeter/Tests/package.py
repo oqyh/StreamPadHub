@@ -46,6 +46,13 @@ with TemporaryDirectory(prefix='plugin package ') as directory:
     assert 'images/preview.gif' not in saved and 'active.gif' not in saved
 
     # Failures must preserve every byte of the last successful package.
+    help_info = doc['actions'][0]['help']
+    guide = help_info['image']
+    assert saved[guide] == (work / guide).read_bytes()
+    help_info['image'] = 'images/preview.gif'
+    build(doc, False)
+    assert snapshot() == saved
+    help_info['image'] = guide
     (work / extra).unlink()
     build(doc, False)
     assert snapshot() == saved
