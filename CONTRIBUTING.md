@@ -4,7 +4,8 @@
 2. Include your source, manifest, setup instructions, license, supported Windows requirements and the artwork you have permission to distribute. Describe any network, device, file or system access.
 3. Put icons and animations directly in `images/`. Keep the DLL and manifest at the plugin root. Declare each installed path in `packageFiles` and use [the placement fields](VoiceMeeter/CUSTOM-PLUGINS.md#image-categories-from-github) to organize the picker. Build and inspect the generated folder before submitting.
 4. Include the [Plugin Developer License](PLUGIN-LICENSE.md) with any covered starter material. List required notices in `packageFiles`. Follow the [publishing guide](PUBLISHING.md) to test the package.
-5. Open a pull request against `main`. Include test steps, a summary of changes and the license covering your contribution. Omit credentials, user profiles, private data, generated catalogs and compiled binaries.
+5. Keep a `## Changelog` section in the plugin README. Use version headings such as `### [1.0.3]` and one bullet per change. [See the example](PUBLISHING.md#show-release-notes-in-stream-pad).
+6. Open a pull request against `main`. Include test steps, a summary of changes and the license covering your contribution. Omit credentials, user profiles, private data, generated catalogs and compiled binaries.
 
 Please include a statement granting the permissions needed to publish your plugin. For example, if accurate for your submission, use the following wording.
 

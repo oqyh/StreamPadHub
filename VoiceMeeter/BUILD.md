@@ -12,7 +12,9 @@ Choose **Plugins → Plugin Hub → VoiceMeeter**. Review the source and choose 
 
 ## Install the ready-made plugin
 
-1. Extract the plugin package. If the ZIP contains the DLL directly, extract it into a folder named `VoiceMeeter`. In Stream Pad, go to **Action library → Plugins → Open Plugins folder**.
+In **Plugins → Plugin Hub**, select **Import local plugin**. Choose a compiled ZIP or `release\VoiceMeeter\plugin.json`. If the installed copy differs, you can install alongside it, replace with a backup, or cancel. To install by hand, follow the steps below.
+
+1. Extract the plugin package. If the ZIP contains the DLL directly, extract it into a folder named `VoiceMeeter`. In Stream Pad, go to **Action library → Plugins → Plugin Hub → Open Plugins folder**.
 2. Copy the **VoiceMeeter** folder there. The final folder `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter` should directly contain `StreamPadPlugin.dll` and `plugin.json` alongside the README, both license files and an `images` folder containing two PNGs and six GIFs. Avoid an extra nested folder.
 3. Start VoiceMeeter. In Stream Pad, open **Plugins → VoiceMeeter** and drag **VoiceMeeter Toggle** onto an empty pad.
 4. Choose the mixer assignments below, select **Apply settings** and press the pad.

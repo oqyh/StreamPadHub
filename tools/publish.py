@@ -94,19 +94,74 @@ def plugin(folder):
                 package.writestr(zipfile.ZipInfo(name),data,compress_type=zipfile.ZIP_DEFLATED)
     data=stream.getvalue()
     check(len(data)<=32<<20,'Package exceeds 32 MiB')
+    # ZIP compression and timestamps differ between tools. Compare the exact
+    # installed bytes in manifest order, including the path and length per file.
+    fingerprint=hashlib.sha256()
+    for name,body in files.items():
+        fingerprint.update(f'{name}\n{len(body)}\n'.encode('ascii'))
+        fingerprint.update(body)
     bundle=publish(data,'packages','.zip')
     print(pid,version,len(data),bundle)
-    return dict(id=pid,version=version,name=label(m['name'],120),author=label(m.get('author','Community'),120),
+    return dict(contentSize=sum(map(len,files.values())),contentSha256=fingerprint.hexdigest(),
+                id=pid,version=version,name=label(m['name'],120),author=label(m.get('author','Community'),120),
                 folder=folder.name,category=label(cfg.get('category','Other'),60),
                 description=label(cfg.get('description',m.get('description','')),1200),
                 tags=[label(tag,40) for tag in cfg.get('tags',[])],
                 logo=gallery(logo) if logo else '',images=[gallery(f) for f in cfg.get('images',[])],
                 actions=[label(a['name'],160) for a in m['actions']],size=len(data),sha256=bundle[:-4])
+def catalog_layout(projects, layout):
+    """Order and group by stable plugin ID. A missing layout keeps hub.json categories."""
+    check(isinstance(layout,dict) and not set(layout)-{'categories','allPlugins','hiddenPlugins'},
+          'Unknown layout.json setting')
+    def ids(values):
+        check(isinstance(values,list),'Plugin IDs must be an array')
+        seen=set()
+        for pid in values:
+            check(token(pid) in projects, f'Unknown plugin ID in layout.json: {pid}')
+            check(pid not in seen, f'Duplicate plugin ID: {pid}')
+            seen.add(pid)
+        return values
+    hidden=set(ids(layout.get('hiddenPlugins',[])))
+    pinned=ids(layout.get('allPlugins',[]))
+    ranks={pid:rank for rank,pid in enumerate(pinned)}
+    groups=layout.get('categories',[])
+    check(isinstance(groups,list),'Expected categories array in layout.json')
+    assigned,order,icons={},{},{}
+    for group in groups:
+        check(isinstance(group,dict) and not set(group)-{'name','icon','plugins'},'Invalid category in layout.json')
+        name=label(group.get('name'),60)
+        check(name.casefold() not in order, f'Duplicate category: {name}')
+        order[name.casefold()]=len(order)
+        icon=group.get('icon','folder')
+        check(icon in ('volume','folder','system','application','hotkey','virtual','media','website',
+                       'extension','timer','text','settings','phone','audioLink','brightness','sleep'),
+              f'Unsupported category icon: {icon}')
+        icons[name]=icon
+        for index,pid in enumerate(ids(group.get('plugins',[]))):
+            check(pid not in assigned, f'Plugin assigned to two categories: {pid}')
+            assigned[pid]=(name,index)
+    visible=[]
+    for pid,folder in projects.items():
+        if pid in hidden:continue
+        row=plugin(folder)
+        name,index=assigned.get(pid,(row['category'],len(projects)))
+        row['category']=name
+        row['categoryIcon']=icons.get(name,'folder')
+        if pid in ranks:row['allOrder']=ranks[pid]
+        visible.append(((order.get(name.casefold(),len(order)),name.casefold(),index,row['name'].casefold()),row))
+    return [row for _,row in sorted(visible,key=lambda pair:pair[0])]
+
 if __name__=='__main__':
     for path in ['packages','images']:
         (OUT/path).mkdir(parents=True,exist_ok=True)
-    items=[plugin(path.parent) for path in sorted(ROOT.glob('*/plugin.json'))]
-    check(0<len(items)<=512 and len({p['id'] for p in items})==len(items),'Empty, duplicate or oversized catalog')
+    projects={}
+    for path in sorted(ROOT.glob('*/plugin.json')):
+        pid=token(json.loads(source(path,65535))['id'])
+        check(pid not in projects, f'Duplicate plugin: {pid}')
+        projects[pid]=path.parent
+    check(0<len(projects)<=512,'Empty or oversized plugin repository')
+    layout=ROOT/'layout.json'
+    items=catalog_layout(projects,json.loads(source(layout,262144)) if layout.exists() else {})
     data=json.dumps(dict(schema=1,plugins=items),ensure_ascii=False,indent=2).encode()
     check(len(data)<=2<<20,'Catalog exceeds 2 MiB')
     for name in ('LICENSE.md','PLUGIN-LICENSE.md'):

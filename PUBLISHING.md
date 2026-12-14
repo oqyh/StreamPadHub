@@ -1,13 +1,59 @@
 # Publishing StreamPadHub
 
-Open the **Plugins** tab in Stream Pad, choose **Plugin Hub**, and select **Details** to see the author, actions, preview images and source. Install only native plugins you trust. The [VoiceMeeter example](VoiceMeeter/) includes source, a standalone Windows build, its own palette icons, and static and animated artwork for use inside the app.
+Open the **Plugins** tab in Stream Pad, choose **Plugin Hub**, and choose a plugin tile to see the author, actions, preview images and source. Install only native plugins you trust. The [VoiceMeeter example](VoiceMeeter/) includes source, a standalone Windows build, its own palette icons, and static and animated artwork for use inside the app.
+
+## Organize the Plugin Hub
+
+**For an existing Hub**, copy `layout.json` to the repository root and replace `tools/publish.py` in the `tools` folder on `main`. Keep the existing workflow. Build Stream Pad once with the two-tab interface. Future category edits only need a change to [layout.json](layout.json).
+
+```json
+{
+  "categories": [
+    {
+      "name": "Audio",
+      "icon": "volume",
+      "plugins": ["gkz.voicemeeter"]
+    }
+  ],
+  "allPlugins": ["gkz.voicemeeter"],
+  "hiddenPlugins": []
+}
+```
+
+| Setting | Effect after publication |
+| --- | --- |
+| `categories` | The order of the categories in the public sidebar. Empty categories stay hidden. |
+| `name` and `icon` | The public label and the sidebar symbol. Change `Audio` to `Mixers` to rename the example group. |
+| `plugins` | An ordered list of plugin IDs from `plugin.json`. Move an ID between groups to move the tile. Each ID belongs to at most one group. |
+| `allPlugins` | An independent order for the first tiles in **All plugins**. Remaining tiles follow the category order. |
+| `hiddenPlugins` | Omit these IDs from the published catalog and its packages. Existing installations remain available in **Local**. |
+
+The publisher uses the category in `hub.json` for any plugin you leave out of the groups. To hide VoiceMeeter temporarily, set `"hiddenPlugins": ["gkz.voicemeeter"]`. If you delete a plugin folder, remove all references to its ID. The publisher rejects unknown IDs, duplicate entries and unrecognized settings.
+
+Available symbols are `volume`, `folder`, `system`, `application`, `hotkey`, `virtual`, `media`, `website`, `extension`, `timer`, `text`, `settings`, `phone`, `audioLink`, `brightness` and `sleep`. The default is `folder`.
+
+Push to `main`, wait for **Publish Plugin Hub** to succeed, then select **Refresh** in Stream Pad. The workflow generates `catalog/index.json`. Edit `layout.json` on `main` for future changes. In the app, only the **Local** tab supports category editing. Each user's local organization stays on their PC.
+
+## Show release notes in Stream Pad
+
+Add a section like this to the plugin folder's `README.md` on `main`. Put the newest release first.
+
+```markdown
+## Changelog
+
+### [1.0.3]
+- Moved the plugin artwork into the images folder.
+- Kept existing pad assignments.
+```
+
+The **Changelog** button reads the file on demand and displays bullet points as plain text. With an update available, it initially shows changes since the installed version. **All versions** opens the full published history. Use a three-part version and keep the README under 256 KiB. If you include the README in `packageFiles`, ship edits to it with the next plugin version.
 
 ## Publish the first catalog
 
 Use a build of Stream Pad that supports `images/` before publishing VoiceMeeter 1.0.3. Earlier builds expect all plugin files at the root.
 
 1. Create the public repository **oqyh/StreamPadHub**. The Windows app uses this exact owner and repository name.
-2. Extract the starter and commit its contents directly to the root of the main branch. Include the hidden .github/workflows/publish.yml file. The root should show VoiceMeeter, tools and README.md.
+2. Extract the starter and commit its contents directly to the root of the main branch. Include the hidden .github/workflows/publish.yml file. The root should show `VoiceMeeter/`, `tools/`, `layout.json` and `README.md`.
 3. Enable GitHub Actions and allow the publish job to write repository contents. Keep Issues enabled for reports. Review the **Publish Plugin Hub** run in Actions.
 4. Once it succeeds, verify the [generated index](https://raw.githubusercontent.com/oqyh/StreamPadHub/catalog/index.json). Choose **Refresh** in Stream Pad. An empty site or a missing catalog shows an unpublished message. Allow time for GitHub's cache to refresh.
 5. To test the first install on Windows, open VoiceMeeter in the Hub, review its source, then install it. Start the VoiceMeeter application. Open Image to see the two still images in Static → VoiceMeeter and six GIFs in Animated → VoiceMeeter. See the [image category walkthrough](VoiceMeeter/CUSTOM-PLUGINS.md#image-categories-from-github).
@@ -40,10 +86,13 @@ Keep plugin, action and field identifiers stable. Increase the version in plugin
 
 Catalog images and ZIPs are named by SHA-256. Stream Pad verifies the downloaded ZIP against the index before installing it. A failed build leaves the previous catalog published. After a broken release, correct the source and publish a higher version.
 
+A green **Up to date** check means the installed version, total byte size and SHA-256 of all declared files match the latest catalog. The app compares `plugin.json`, the DLL and each `packageFiles` entry in manifest order. Matching files alone cannot identify the original download source. With a legacy catalog, use **Verify** to compare a downloaded package without replacing the installed files.
+
 ## Local build on Linux
 
 Install Python 3.10 or later, gcc-mingw-w64-x86-64-posix and binutils-mingw-w64-x86-64. From the repository root run the following command.
 
+    python3 tools/test_layout.py
     python3 tools/publish.py dist
 
 The generated dist folder contains index.json, images and packages. Use a clean output directory when checking a release. Windows users can build each example independently with its own build.bat.
