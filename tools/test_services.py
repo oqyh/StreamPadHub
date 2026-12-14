@@ -31,7 +31,8 @@ typedef struct {unsigned wYear,wMonth,wDay,wHour,wMinute,wSecond,wMilliseconds;}
 static int active(Job *j){return 1;}
 static int browser(const char *url){assert(!strncmp(url,"https://",8));return 1;}
 static void account(Job *j,const WCHAR *k,const WCHAR *title,const WCHAR *hint){assert(0);}
-static int readSecret(const WCHAR *key,char *out){strcpy(out,"test");return 1;}
+static int hasCredential=1;
+static int readSecret(const WCHAR *key,char *out){if(!hasCredential)return 0;strcpy(out,"test");return 1;}
 static const char *paths[10],*answers[10],*verbs[10];
 static int indexNext;
 static char *sent;
@@ -69,6 +70,10 @@ strcpy(j.target,"abc&other=1");assert(check(&j));
 j=(Job){.action="viewers"};
 test("broadcastStatus=active","{\"items\":[{\"id\":\"one\"},{\"id\":\"two\"}]}","GET");run(&j);assert(eq(j.note,"Choose video"));
 test("broadcastStatus=active",NULL,"GET");run(&j);assert(eq(j.note,"Renew token"));
+j=(Job){.action="desk-live",.target="live123",.flags=-1};
+test("liveStreamingDetails","{\"items\":[]}","GET");run(&j);assert(j.flags==-1&&strstr(j.note,"access"));
+memset(j.target,'x',65);assert(check(&j));test("never",NULL,"GET");run(&j);assert(!indexNext);
+hasCredential=0;run(&j);assert(!indexNext&&eq(j.note,"Connect"));
 ''')
 kick=source('Kick')
 kick=kick[:kick.index('static int sendCommand')]+'static void moderation(Job *j){assert(0);}\n'+kick[kick.index('static cJSON *ttsEnabled'):]
@@ -83,6 +88,15 @@ j=(Job){.action="clip",.target="12345",.value="45"};
 test("/public/v1/chat","{\"data\":{\"is_sent\":true}}","POST");run(&j);
 assert(strstr(sent,"!clip 45")&&strstr(sent,"12345")&&eq(j.note,"Sent"));
 strcpy(j.value,"-1");assert(check(&j));
+j=(Job){.action="tts",.mode="Toggle"};
+test("/tts/settings",NULL,"GET");run(&j);assert(indexNext==1&&eq(j.note,"Renew token"));
+test("/tts/settings","{}","GET");run(&j);assert(indexNext==1&&eq(j.note,"Use On or Off"));
+j=(Job){.action="tts",.mode="On"};
+test("/tts/settings","{\"tts_enabled\":false}","PATCH");run(&j);assert(eq(j.note,"Check speech settings"));
+j=(Job){.action="volume",.value="43"};
+test("/tts/settings","{}","PATCH");run(&j);assert(strstr(sent,"0.43"));
+hasCredential=0;test("never",NULL,"GET");run(&j);assert(!indexNext&&eq(j.note,"Connect bot"));
+strcpy(j.action,"chat");run(&j);assert(!indexNext&&eq(j.note,"Connect Kick"));
 ''')
 tw=source('Twitch').replace('#include "Events.h"',r'''
 #define AcquireSRWLockShared(x) ((void)0)
@@ -98,7 +112,7 @@ Job j={.action="slow",.mode="Toggle",.value="11"};
 test("/helix/chat/settings?broadcaster_id=42&moderator_id=42","{\"data\":[{\"slow_mode\":false}]}","GET");
 also("/helix/chat/settings","{}","PATCH");execute(&j,&s);assert(indexNext==2&&strstr(sent,"slow_mode_wait_time\":11")&&eq(j.note,"On"));
 j=(Job){.action="desk-chat",.flags=-1};
-test("/helix/chat/settings","{\"data\":[{\"unique_chat_mode\":true,\"subscriber_mode\":true,\"non_moderator_chat_delay\":true}]}","GET");
+test("/helix/chat/settings","{\"data\":[{\"slow_mode\":false,\"unique_chat_mode\":true,\"subscriber_mode\":true,\"non_moderator_chat_delay\":true}]}","GET");
 execute(&j,&s);assert(j.flags==50&&eq(j.note,"3 active"));
 events.live=events.open=1;events.count=42;j=(Job){.action="desk-events"};run(&j);
 assert(j.flags==3&&strstr(j.note,"42 entries"));
@@ -110,6 +124,14 @@ also("clips?id=Found-Clip","{\"data\":[{\"id\":\"Found-Clip\"}]}","GET");also("c
 execute(&j,&s);assert(strstr(sent,"https://clips.twitch.tv/Found-Clip")&&eq(j.note,"Shared"));
 j=(Job){.action="monitor",.target="test",.poll=1};
 test("streams?user_login=test","{\"data\":[{\"viewer_count\":210}]}","GET");execute(&j,&s);assert(eq(j.note,"LIVE 210"));
+test("streams?user_login=test","{}","GET");execute(&j,&s);assert(strstr(j.note,"unavailable"));
+j=(Job){.action="slow",.mode="Toggle",.value="10"};
+test("chat/settings","{\"data\":[{}]}","GET");execute(&j,&s);assert(indexNext==1&&eq(j.note,"Check access"));
+test("chat/settings",NULL,"GET");execute(&j,&s);assert(indexNext==1&&eq(j.note,"Renew token"));
+j=(Job){.action="chat",.value="hello"};
+test("chat/messages","{\"data\":[{\"is_sent\":false}]}","POST");execute(&j,&s);assert(eq(j.note,"Chat blocked"));
+test("oauth2/validate","{}","GET");run(&j);assert(indexNext==1&&eq(j.note,"Use user token"));
+hasCredential=0;test("never",NULL,"GET");run(&j);assert(!indexNext&&eq(j.note,"Connect"));
 ''')
 obs=source('OBSStudio')
 obs=r'''
@@ -139,6 +161,15 @@ j=(Job){.action="media",.mode="RESTART",.target="Intro"};test("TriggerMediaInput
 assert(strstr(sent,"OBS_WEBSOCKET_MEDIA_INPUT_ACTION_RESTART"));
 j=(Job){.action="status",.mode="Record"};test("GetRecordStatus","{\"outputActive\":true,\"outputPaused\":true}","");
 execute(&j,1);assert(eq(j.note,"Paused"));
+j=(Job){.action="studio"};
+test("GetStudioModeEnabled","{}","");execute(&j,1);assert(indexNext==1&&strstr(j.note,"unavailable"));
+j=(Job){.action="source",.target="Main",.value="Camera"};
+test("GetSceneItemId","{\"sceneItemId\":4}","");also("GetSceneItemEnabled","{}","");
+execute(&j,1);assert(indexNext==2&&strstr(j.note,"unavailable"));
+test("GetSceneItemId","{}","");execute(&j,1);assert(indexNext==1&&strstr(j.note,"unavailable"));
+j=(Job){.action="desk-input",.target="Mic",.flags=-1};
+test("GetInputVolume","{\"inputVolumeMul\":0.6}","");also("GetInputMute","{}","");
+execute(&j,1);assert(j.flags==-1&&strstr(j.note,"unavailable"));
 ''')
 for name in ('YouTube','Kick','Discord','OBSStudio','Twitch'):
     m=json.loads((root/name/'plugin.json').read_text())

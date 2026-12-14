@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.obsstudio",
   "name": "OBS Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/OBSStudio",
   "restartOnInstall": false,
@@ -57,56 +57,64 @@
           "kind": "confirm",
           "label": "Stream",
           "icon": "broadcast",
-          "map": {}
+          "map": {},
+          "hotkeyId": "stream"
         },
         {
           "action": "record",
           "kind": "confirm",
           "label": "Record",
           "icon": "record",
-          "map": {}
+          "map": {},
+          "hotkeyId": "record"
         },
         {
           "action": "pause",
           "kind": "button",
           "label": "Pause / resume",
           "icon": "pause",
-          "map": {}
+          "map": {},
+          "hotkeyId": "pause"
         },
         {
           "action": "replay",
           "kind": "button",
           "label": "Replay buffer",
           "icon": "replay",
-          "map": {}
+          "map": {},
+          "hotkeyId": "replay"
         },
         {
           "action": "save",
           "kind": "button",
           "label": "Save replay",
           "icon": "save",
-          "map": {}
+          "map": {},
+          "hotkeyId": "save"
         },
         {
           "action": "chapter",
           "kind": "button",
           "label": "Add chapter",
           "icon": "tag",
-          "map": {}
+          "map": {},
+          "hotkeyId": "chapter"
         },
         {
           "action": "screenshot",
           "kind": "button",
           "label": "Screenshot",
           "icon": "camera",
-          "map": {}
+          "map": {},
+          "hotkeyId": "screenshot"
         },
         {
           "action": "studio",
           "kind": "button",
           "label": "Studio mode",
           "icon": "studio",
-          "map": {}
+          "map": {},
+          "hotkeyId": "studio"
         }
       ]
     },
@@ -149,7 +157,8 @@
           "icon": "mic",
           "map": {
             "target": "$target"
-          }
+          },
+          "hotkeyId": "mute"
         },
         {
           "action": "volume",
@@ -159,7 +168,8 @@
           "map": {
             "target": "$target",
             "value": "@level"
-          }
+          },
+          "hotkeyId": "volume"
         }
       ]
     },
@@ -226,7 +236,8 @@
           },
           "labelFrom": "scene1",
           "requires": "scene1",
-          "alternate": "preview"
+          "alternate": "preview",
+          "hotkeyId": "scene-scene1"
         },
         {
           "action": "scene",
@@ -238,7 +249,8 @@
           },
           "labelFrom": "scene2",
           "requires": "scene2",
-          "alternate": "preview"
+          "alternate": "preview",
+          "hotkeyId": "scene-scene2"
         },
         {
           "action": "scene",
@@ -250,7 +262,8 @@
           },
           "labelFrom": "scene3",
           "requires": "scene3",
-          "alternate": "preview"
+          "alternate": "preview",
+          "hotkeyId": "scene-scene3"
         },
         {
           "action": "scene",
@@ -262,7 +275,8 @@
           },
           "labelFrom": "scene4",
           "requires": "scene4",
-          "alternate": "preview"
+          "alternate": "preview",
+          "hotkeyId": "scene-scene4"
         },
         {
           "action": "take",
@@ -270,7 +284,8 @@
           "label": "Take live",
           "icon": "next",
           "map": {},
-          "requiresMode": "Preview"
+          "requiresMode": "Preview",
+          "hotkeyId": "take"
         }
       ]
     },
@@ -304,7 +319,8 @@
           "map": {
             "mode": "PREVIOUS",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-previous"
         },
         {
           "action": "media",
@@ -314,7 +330,8 @@
           "map": {
             "mode": "PLAY",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-play"
         },
         {
           "action": "media",
@@ -324,7 +341,8 @@
           "map": {
             "mode": "NEXT",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-next"
         },
         {
           "action": "media",
@@ -334,7 +352,8 @@
           "map": {
             "mode": "RESTART",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-restart"
         },
         {
           "action": "media",
@@ -344,7 +363,8 @@
           "map": {
             "mode": "PAUSE",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-pause"
         },
         {
           "action": "media",
@@ -354,7 +374,8 @@
           "map": {
             "mode": "STOP",
             "target": "$target"
-          }
+          },
+          "hotkeyId": "media-stop"
         }
       ]
     },

@@ -23,12 +23,12 @@ static int headerSafe(const char *s){
     for(;*s;s++)if((unsigned char)*s<33||(unsigned char)*s>126)return 0;
     return 1;
 }
-static cJSON *http(Job *j,const WCHAR *host,const WCHAR *verb,const char *path,const char *access,const char *client,cJSON *payload){
+static cJSON *httpAuth(const char *scheme,Job *j,const WCHAR *host,const WCHAR *verb,const char *path,const char *access,const char *client,cJSON *payload){
     HINTERNET h=NULL,c=NULL,r=NULL;
     WCHAR wpath[4096],headers[3200];char header[3200];char *body=NULL,*buffer=NULL;DWORD code=0;
     cJSON *out=NULL;
     if(!active(j)||!headerSafe(access)||!headerSafe(client)||!wideText(path,wpath,countof(wpath))){note(j,"Check settings");return NULL;}
-    int n=snprintf(header,sizeof(header),"Content-Type: application/json\r\nAuthorization: Bearer %s\r\n%s%s%s",access,
+    int n=snprintf(header,sizeof(header),"Content-Type: application/json\r\nAuthorization: %s %s\r\n%s%s%s",scheme,access,
                    *client?"Client-Id: ":"",client,*client?"\r\n":"");
     if(n<0||n>=(int)sizeof(header)||!wideText(header,headers,countof(headers)))goto finish;
     c=connection(host,443,&h);r=request(c,verb,wpath,1);if(!r)goto finish;
@@ -45,7 +45,13 @@ static cJSON *http(Job *j,const WCHAR *host,const WCHAR *verb,const char *path,c
             char *more=realloc(buffer,(cap*=2)+1);if(!more)break;buffer=more;
         }
         if(!WinHttpReadData(r,buffer+total,cap-total,&got))break;
-        if(!got){buffer[total]=0;out=total?cJSON_Parse(buffer):cJSON_CreateObject();break;}
+        if(!got){
+            buffer[total]=0;
+            if(total)out=cJSON_ParseWithOpts(buffer,NULL,1);
+            else if(wcscmp(verb,L"GET"))out=cJSON_CreateObject();
+            if(out&&!cJSON_IsObject(out)&&!cJSON_IsArray(out)){cJSON_Delete(out);out=NULL;}
+            break;
+        }
         total+=got;
     }
 finish:
@@ -53,12 +59,16 @@ finish:
     free(buffer);cJSON_free(body);closeHttp(r);closeHttp(c);closeHttp(h);
     if(!out){
         if(!code)note(j,"Offline");
+        else if(code>=200&&code<300)note(j,"Incomplete reply");
         else if(code==401)note(j,"Renew token");
         else if(code==403)note(j,"No access");
         else if(code==429)note(j,"Rate limited");
         else snprintf(j->note,sizeof(j->note),"HTTP %lu",(unsigned long)code);
     }
     return out;
+}
+static cJSON *http(Job *j,const WCHAR *host,const WCHAR *verb,const char *path,const char *access,const char *client,cJSON *payload){
+    return httpAuth("Bearer",j,host,verb,path,access,client,payload);
 }
 static int urlpart(const char *in,char *dest,size_t size){
     const char hex[]="0123456789ABCDEF";size_t n=0;

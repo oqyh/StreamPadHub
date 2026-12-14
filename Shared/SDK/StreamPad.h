@@ -15,6 +15,10 @@ typedef struct StreamPadEvent {
     int state;                           /* Toggles: -1 unknown, 0 off, 1 on. SP_DB_READ output / SP_DB_WRITE input: hundredths of a dB. */
     char message[256];                   /* optional success or validation/error details */
 } StreamPadEvent;
+/* Optional member panel extension. Only access after checking event.size.
+   The UTF-8 result belongs to the host and is valid only for this callback. */
+enum { SP_PANEL_CAPACITY=65536 };
+typedef struct {StreamPadEvent base;char *payload;unsigned capacity;} StreamPadPanelEvent;
 typedef int (*StreamPadHandler)(StreamPadEvent *event);
 #ifdef _WIN32
 #define SP_EXPORT __declspec(dllexport)

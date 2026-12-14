@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] OBS Studio (1.0.1)
+# [Stream Pad] OBS Studio (1.0.2)
 
 Run scenes, recording, streaming, replay, source, media and studio controls with OBS WebSocket v5.
 
@@ -38,6 +38,10 @@ Drag a panel to a pad in the matching Stream Pad 1.0.0 build. Set it up in **Edi
 | **Input Mixer** | Set the input name once. The volume slider and mute button read the current input state. Choose horizontal or vertical in Edit pad. The slider covers 0–100%. |
 | **Scene Switcher** | Enter up to four scene names. Program switches directly. Preview stages the scene and shows **Take live** for Studio Mode. The current scene is highlighted. |
 | **Media Player** | Play, pause, stop, restart or step through a playlist on one OBS media source. |
+
+## Hotkeys
+
+In **Edit pad → Hotkeys**, choose **+ Add** beside a control. For a slider or timing preset, pick the value to send. The panel’s own shortcut opens the panel. Standalone actions use the same hotkey recorder.
 
 ## Single actions
 
@@ -71,6 +75,10 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
 
 ## 📜 Changelog
+
+### [1.0.2]
+
+- Added per-control hotkeys. Incomplete state replies now stop source, filter and Studio Mode toggles.
 
 ### [1.0.1]
 

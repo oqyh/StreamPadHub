@@ -1,6 +1,6 @@
 {
   "category": "Community",
-  "description": "Control Discord playback volume, mute and voice shortcuts on one pad. Hold to talk or jump between text and voice channels.",
+  "description": "See your current room, adjust individual volume and mute, or disconnect a member with permission. Voice controls support desktop shortcuts and Windows playback. Room Control requires authorized Discord RPC access.",
   "tags": [
     "voice",
     "discord",

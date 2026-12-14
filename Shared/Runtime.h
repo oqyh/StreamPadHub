@@ -120,6 +120,9 @@ static int startWorker(void){
     if(!thread){FreeLibrary(self);return 0;}
     CloseHandle(thread);return running=1;
 }
+#ifdef MEMBER_PANEL
+static void memberSnapshot(StreamPadPanelEvent *event);
+#endif
 #ifdef IMMEDIATE_ACTIONS
 static int immediate(Job *j,unsigned event);
 #endif
@@ -171,7 +174,12 @@ SP_EXPORT int StreamPadPlugin(StreamPadEvent *e){
     }
     j.key=h?h:1;
     int parent=j.panel&&eq(panel,j.action);
-    const char *error=parent?NULL:check(&j);
+#ifdef MEMBER_PANEL
+    if(parent&&eq(panel,"desk-room")&&j.poll&&*e->value(e->context,"@open")&&e->size>=sizeof(StreamPadPanelEvent))
+        memberSnapshot((StreamPadPanelEvent*)e);
+    if(!parent&&eq(panel,"desk-room"))snprintf(j.value,sizeof(j.value),"%s",e->value(e->context,"@level"));
+#endif
+    const char *error=check(&j);
     if(error){snprintf(e->message,sizeof(e->message),"%s",error);return 1;}
     if(e->event==SP_VALIDATE)return 0;
     if(e->event!=SP_PRESS&&e->event!=SP_HOLD&&!j.poll)return 1;

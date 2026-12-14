@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.kickbot",
   "name": "Kick",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Kick",
   "restartOnInstall": false,
@@ -64,21 +64,24 @@
           "icon": "mic",
           "map": {
             "mode": "Toggle"
-          }
+          },
+          "hotkeyId": "tts"
         },
         {
           "action": "skip",
           "kind": "button",
           "label": "Skip",
           "icon": "next",
-          "map": {}
+          "map": {},
+          "hotkeyId": "skip"
         },
         {
           "action": "empty",
           "kind": "confirm",
           "label": "Clear queue",
           "icon": "clear",
-          "map": {}
+          "map": {},
+          "hotkeyId": "empty"
         },
         {
           "action": "volume",
@@ -87,7 +90,8 @@
           "icon": "volume",
           "map": {
             "value": "@level"
-          }
+          },
+          "hotkeyId": "volume"
         }
       ]
     },
@@ -132,14 +136,16 @@
           ],
           "initial": 30,
           "unit": "s",
-          "confirm": false
+          "confirm": false,
+          "hotkeyId": "clip"
         },
         {
           "action": "dashboard",
           "kind": "button",
           "label": "Bot dashboard",
           "icon": "open",
-          "map": {}
+          "map": {},
+          "hotkeyId": "dashboard"
         }
       ]
     },
@@ -187,7 +193,8 @@
             "mode": "On",
             "extra": "$extra",
             "value": "$value"
-          }
+          },
+          "hotkeyId": "slow-on"
         },
         {
           "action": "slow",
@@ -198,7 +205,8 @@
             "mode": "Off",
             "extra": "$extra",
             "value": "$value"
-          }
+          },
+          "hotkeyId": "slow-off"
         },
         {
           "action": "followers",
@@ -208,7 +216,8 @@
           "map": {
             "mode": "On",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "followers-on"
         },
         {
           "action": "followers",
@@ -218,7 +227,8 @@
           "map": {
             "mode": "Off",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "followers-off"
         },
         {
           "action": "subs",
@@ -228,7 +238,8 @@
           "map": {
             "mode": "On",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "subs-on"
         },
         {
           "action": "subs",
@@ -238,7 +249,8 @@
           "map": {
             "mode": "Off",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "subs-off"
         },
         {
           "action": "emotes",
@@ -248,7 +260,8 @@
           "map": {
             "mode": "On",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "emotes-on"
         },
         {
           "action": "emotes",
@@ -258,7 +271,8 @@
           "map": {
             "mode": "Off",
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "emotes-off"
         },
         {
           "action": "reset",
@@ -267,7 +281,8 @@
           "icon": "replay",
           "map": {
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "reset"
         },
         {
           "action": "clear",
@@ -276,7 +291,8 @@
           "icon": "clear",
           "map": {
             "extra": "$extra"
-          }
+          },
+          "hotkeyId": "clear"
         }
       ]
     },
@@ -332,7 +348,8 @@
             "value": "$welcome",
             "target": "$target"
           },
-          "requires": "welcome"
+          "requires": "welcome",
+          "hotkeyId": "chat-welcome"
         },
         {
           "action": "chat",
@@ -343,7 +360,8 @@
             "value": "$links",
             "target": "$target"
           },
-          "requires": "links"
+          "requires": "links",
+          "hotkeyId": "chat-links"
         },
         {
           "action": "chat",
@@ -354,7 +372,8 @@
             "value": "$thanks",
             "target": "$target"
           },
-          "requires": "thanks"
+          "requires": "thanks",
+          "hotkeyId": "chat-thanks"
         }
       ]
     },

@@ -75,15 +75,19 @@ static void execute(Job *j,HINTERNET ws){
         double volume=v->valuedouble;drop(r);
         r=call(j,ws,"GetInputMute",cJSON_Duplicate(d,1));if(!r)goto done;
         j->level=volume>=1.0?100:volume<=0?0:(int)(volume*100+.5);
+        if(!cJSON_IsBool(get(r,"inputMuted"))){note(j,"Mute state unavailable");goto done;}
         j->flags=flag(r,"inputMuted")?1:0;
         note(j,j->flags?"Muted":volume>1?"Above 100%":"Sound on");goto done;
     }else if(IS("desk-studio")){
         r=call(j,ws,"GetStreamStatus",NULL);if(!r)goto done;
+        if(!cJSON_IsBool(get(r,"outputActive"))){note(j,"Status unavailable");goto done;}
         int flags=flag(r,"outputActive");drop(r);
         r=call(j,ws,"GetRecordStatus",NULL);if(!r)goto done;
+        if(!cJSON_IsBool(get(r,"outputActive"))){note(j,"Status unavailable");goto done;}
         if(flag(r,"outputActive"))flags|=2;
         if(flag(r,"outputPaused"))flags|=4;
         drop(r);r=call(j,ws,"GetReplayBufferStatus",NULL);if(!r)goto done;
+        if(!cJSON_IsBool(get(r,"outputActive"))){note(j,"Status unavailable");goto done;}
         if(flag(r,"outputActive"))flags|=8;
         j->flags=flags;
         snprintf(j->note,sizeof(j->note),"%s%s",flags&1?"LIVE":"Offline",flags&4?" / Paused":flags&2?" / REC":"");
@@ -110,16 +114,19 @@ static void execute(Job *j,HINTERNET ws){
         }
     }else if(IS("studio")){
         r=call(j,ws,"GetStudioModeEnabled",NULL);if(!r)goto done;
+        if(!cJSON_IsBool(get(r,"studioModeEnabled"))){note(j,"Studio state unavailable");goto done;}
         type="SetStudioModeEnabled";putB(d,"studioModeEnabled",!flag(r,"studioModeEnabled"));
     }else if(IS("source")||IS("filter")){
         if(IS("source")){
             cJSON *q=cJSON_CreateObject();putS(q,"sceneName",j->target);putS(q,"sourceName",j->value);
-            r=call(j,ws,"GetSceneItemId",q);if(!r||!get(r,"sceneItemId"))goto done;
+            r=call(j,ws,"GetSceneItemId",q);if(!r)goto done;
+            if(!cJSON_IsNumber(get(r,"sceneItemId"))||num(r,"sceneItemId")<0){note(j,"Scene item unavailable");goto done;}
             putS(d,"sceneName",j->target);putN(d,"sceneItemId",num(r,"sceneItemId"));drop(r);
         }else{putS(d,"sourceName",j->target);putS(d,"filterName",j->value);}
         r=call(j,ws,IS("source")?"GetSceneItemEnabled":"GetSourceFilter",cJSON_Duplicate(d,1));
         if(!r)goto done;
         const char *field=IS("source")?"sceneItemEnabled":"filterEnabled";
+        if(!cJSON_IsBool(get(r,field))){note(j,"State unavailable");goto done;}
         type=IS("source")?"SetSceneItemEnabled":"SetSourceFilterEnabled";
         putB(d,field,!flag(r,field));
     }else if(IS("screenshot")){
@@ -132,7 +139,8 @@ static void execute(Job *j,HINTERNET ws){
         putS(d,"imageFormat","png");putS(d,"imageFilePath",path);
     }else if(IS("status")){
         r=call(j,ws,eq(j->mode,"Record")?"GetRecordStatus":eq(j->mode,"Replay")?"GetReplayBufferStatus":"GetStreamStatus",NULL);
-        if(r)note(j,flag(r,"outputPaused")?"Paused":!flag(r,"outputActive")?"Off":eq(j->mode,"Stream")?"LIVE":"On");
+        if(r&&!cJSON_IsBool(get(r,"outputActive")))note(j,"Status unavailable");
+        else if(r)note(j,flag(r,"outputPaused")?"Paused":!flag(r,"outputActive")?"Off":eq(j->mode,"Stream")?"LIVE":"On");
         goto done;
     }
     if(!type){note(j,"Check settings");goto done;}

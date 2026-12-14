@@ -10,6 +10,7 @@ static const char *check(Job *j){
         if(IS("chat")&&(!*j->value||strlen(j->value)>2000||j->value[0]=='/'))return "Enter a chat message without slash commands.";
         if(IS("clip")&&!range(j->value,1,120))return "Choose 1 to 120 seconds.";
     }
+    if(IS("tts")&&!eq(j->mode,"Toggle")&&!eq(j->mode,"On")&&!eq(j->mode,"Off"))return "Choose a speech mode.";
     if(IS("volume")&&!range(j->value,0,100))return "Choose 0 to 100 percent.";
     if(IS("slow")&&!range(j->value,1,120))return "Choose 1 to 120 seconds.";
     return NULL;
@@ -106,7 +107,10 @@ static void run(Job *j){
             putB(body,"tts_enabled",on);
         }else putN(body,"global_tts_volume",atoi(j->value)/100.0);
         r=http(j,L"kickbot.com",L"PATCH","/api/v1/tts/settings",access,"",body);
-        if(r&&IS("tts"))note(j,on?"TTS on":"TTS off");
+        if(r&&IS("tts")){
+            cJSON *actual=ttsEnabled(r,4);
+            note(j,actual&&cJSON_IsTrue(actual)!=on?"Check speech settings":on?"TTS on":"TTS off");
+        }
     }else note(j,"Unknown action");
 done:
     drop(r);drop(body);SecureZeroMemory(access,sizeof(access));

@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] Kick (1.0.2)
+# [Stream Pad] Kick (1.0.3)
 
 Send chat messages, request clips and control text-to-speech on Kick. Opt in to focused browser shortcuts for moderation.
 
@@ -39,6 +39,10 @@ Drag a panel to a pad in the matching Stream Pad 1.0.0 build. Set it up in **Edi
 | **Chat Modes** | Use separate on and off controls for focused chat shortcuts. Enable the shortcut in Edit pad and focus an empty Kick chat box. Check chat for the actual state. |
 | **Quick Replies** | Save up to three messages for the configured broadcaster. Each enabled reply posts immediately. |
 
+## Hotkeys
+
+In **Edit pad → Hotkeys**, choose **+ Add** beside a control. For a slider or timing preset, pick the value to send. The panel’s own shortcut opens the panel. Standalone actions use the same hotkey recorder.
+
 ## Single actions
 
 Expand **Single actions** for standalone pads. Setup actions stay visible beside the panels.
@@ -66,6 +70,10 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
 
 ## 📜 Changelog
+
+### [1.0.3]
+
+- Added per-control hotkeys, separate setup messages for speech and chat, and checks for conflicting speech state.
 
 ### [1.0.2]
 

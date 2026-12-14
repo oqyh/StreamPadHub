@@ -2,12 +2,12 @@
   "abi": 1,
   "id": "gkz.discord",
   "name": "Discord",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Discord",
   "restartOnInstall": false,
   "restartOnUpdate": false,
-  "description": "Control Discord playback volume, mute and voice shortcuts on one pad. Hold to talk or jump between text and voice channels.",
+  "description": "See your current room, adjust individual volume and mute, or disconnect a member with permission. Voice controls support desktop shortcuts and Windows playback.",
   "categoryImage": "images/headset.png",
   "packageFiles": [
     "images/camera.png",
@@ -26,7 +26,7 @@
   "footer": [
     {
       "label": "Setup",
-      "value": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed."
+      "value": "In Hotkeys, use + Add to match Discord desktop → User Settings → Keybinds. Leave the Keybinds page before testing."
     }
   ],
   "actions": [
@@ -49,168 +49,74 @@
         },
         {
           "key": "mute",
-          "type": "select",
-          "label": "Mic mute",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F13",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true,
+          "focused": "Ctrl+Shift+M"
         },
         {
           "key": "deafen",
-          "type": "select",
-          "label": "Deafen",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F14",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true,
+          "focused": "Ctrl+Shift+D"
         },
         {
           "key": "talk",
-          "type": "select",
-          "label": "Hold to talk",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F15",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true
         },
         {
           "key": "silence",
-          "type": "select",
-          "label": "Hold to mute",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F16",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true
         },
         {
           "key": "camera",
-          "type": "select",
-          "label": "Camera",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F17",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true
         },
         {
           "key": "share",
-          "type": "select",
-          "label": "Share",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F18",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true
         },
         {
           "key": "disconnect",
-          "type": "select",
-          "label": "Disconnect",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F19",
-          "advanced": true
+          "label": "Discord keybind",
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Voice Controls",
-        "text": "Match the keys to Discord keybinds on this PC. Keep a finger on a hold button to use it. The slider and speaker mute change Discord playback through Windows. The microphone and deafen buttons send shortcuts."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. Speaker mute and playback volume use Windows audio. Hold to talk or mute, then release."
       },
       "controls": [
         {
           "kind": "appVolume",
           "label": "Discord volume",
-          "icon": "volume"
+          "icon": "volume",
+          "hotkeyId": "playback"
         },
         {
           "kind": "appMute",
           "label": "Speaker mute",
-          "icon": "volume"
+          "icon": "volume",
+          "hotkeyId": "speaker"
         },
         {
           "action": "mute",
@@ -219,7 +125,9 @@
           "icon": "mic",
           "map": {
             "mode": "$mute"
-          }
+          },
+          "hotkeyId": "mute",
+          "keyField": "mute"
         },
         {
           "action": "deafen",
@@ -228,7 +136,9 @@
           "icon": "headset",
           "map": {
             "mode": "$deafen"
-          }
+          },
+          "hotkeyId": "deafen",
+          "keyField": "deafen"
         },
         {
           "action": "talk",
@@ -237,7 +147,9 @@
           "icon": "broadcast",
           "map": {
             "mode": "$talk"
-          }
+          },
+          "hotkeyId": "talk",
+          "keyField": "talk"
         },
         {
           "action": "silence",
@@ -246,7 +158,9 @@
           "icon": "mute",
           "map": {
             "mode": "$silence"
-          }
+          },
+          "hotkeyId": "silence",
+          "keyField": "silence"
         },
         {
           "action": "camera",
@@ -255,7 +169,9 @@
           "icon": "camera",
           "map": {
             "mode": "$camera"
-          }
+          },
+          "hotkeyId": "camera",
+          "keyField": "camera"
         },
         {
           "action": "share",
@@ -264,7 +180,9 @@
           "icon": "studio",
           "map": {
             "mode": "$share"
-          }
+          },
+          "hotkeyId": "share",
+          "keyField": "share"
         },
         {
           "action": "disconnect",
@@ -273,10 +191,74 @@
           "icon": "leave",
           "map": {
             "mode": "$disconnect"
-          }
+          },
+          "hotkeyId": "disconnect",
+          "keyField": "disconnect"
         }
       ],
       "mixerApp": "Discord.exe"
+    },
+    {
+      "id": "desk-room",
+      "name": "Room Control",
+      "icon": "extension",
+      "image": "images/headset.png",
+      "fields": [],
+      "help": {
+        "title": "Room Control",
+        "text": "Connect Discord on this PC using an authorized Discord RPC application. Join a voice room, select a member, then adjust personal volume or mute. Disconnect removes someone from voice only. It needs moderator access and confirmation."
+      },
+      "useImageOnPad": true,
+      "liveStatus": true,
+      "holdHotkey": false,
+      "controls": [
+        {
+          "kind": "memberVolume",
+          "label": "Volume",
+          "icon": "volume"
+        },
+        {
+          "kind": "memberMute",
+          "label": "Mute for me",
+          "icon": "mute"
+        },
+        {
+          "kind": "memberDisconnect",
+          "label": "Disconnect",
+          "icon": "leave",
+          "confirm": true
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect Discord",
+      "icon": "extension",
+      "image": "images/live.png",
+      "fields": [],
+      "help": {
+        "title": "Connect Discord",
+        "text": "On the PC, save an authorized Discord application ID and RPC OAuth access token. See the README for Discord access and required scopes."
+      },
+      "useImageOnPad": true,
+      "liveStatus": true,
+      "holdHotkey": false,
+      "setup": true
+    },
+    {
+      "id": "moderator",
+      "name": "Connect moderation",
+      "icon": "extension",
+      "image": "images/stop.png",
+      "fields": [],
+      "help": {
+        "title": "Connect moderation",
+        "text": "Optional. Use a dedicated bot installed in the server, with Move Members. Only its operator should configure the bot token on this PC. Never distribute a bot token."
+      },
+      "useImageOnPad": true,
+      "liveStatus": true,
+      "holdHotkey": false,
+      "setup": true
     },
     {
       "id": "desk-channels",
@@ -322,7 +304,8 @@
           "map": {
             "target": "$target",
             "value": "$value"
-          }
+          },
+          "hotkeyId": "channel"
         },
         {
           "action": "voice",
@@ -332,14 +315,16 @@
           "map": {
             "target": "$target",
             "value": "$extra"
-          }
+          },
+          "hotkeyId": "voice"
         },
         {
           "action": "open",
           "kind": "button",
           "label": "Open Discord",
           "icon": "open",
-          "map": {}
+          "map": {},
+          "hotkeyId": "open"
         }
       ]
     },
@@ -354,7 +339,7 @@
       "holdHotkey": false,
       "help": {
         "title": "Open Discord",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed."
+        "text": "Opens the installed Discord desktop client using its registered link."
       },
       "singleAction": true
     },
@@ -367,32 +352,21 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F13"
+          "type": "text",
+          "default": "",
+          "shortcut": true,
+          "focused": "Ctrl+Shift+M"
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Toggle Mute",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "deafen",
@@ -403,32 +377,21 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F14"
+          "type": "text",
+          "default": "",
+          "shortcut": true,
+          "focused": "Ctrl+Shift+D"
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Toggle Deafen",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "talk",
@@ -439,33 +402,21 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F15"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Push to Talk",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
       "momentary": true,
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "silence",
@@ -476,33 +427,21 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F16"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Push to Mute",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
       "momentary": true,
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "camera",
@@ -513,32 +452,20 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F17"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Camera Shortcut",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "share",
@@ -549,32 +476,20 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F18"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Stream Shortcut",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "disconnect",
@@ -585,32 +500,20 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F19"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Disconnect Shortcut",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "overlay",
@@ -621,32 +524,20 @@
       "fields": [
         {
           "key": "mode",
-          "type": "select",
           "label": "Discord keybind",
-          "choices": [
-            "F13",
-            "F14",
-            "F15",
-            "F16",
-            "F17",
-            "F18",
-            "F19",
-            "F20",
-            "F21",
-            "F22",
-            "F23",
-            "F24"
-          ],
-          "default": "F20"
+          "type": "text",
+          "default": "",
+          "shortcut": true
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
         "title": "Overlay Shortcut",
-        "text": "Match each pad’s function key in Discord → User Settings → Keybinds. No account token is needed. Use the pad when recording the keybind. Only actions available in your client can be assigned."
+        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
       },
-      "singleAction": true
+      "singleAction": true,
+      "keyField": "mode"
     },
     {
       "id": "channel",
