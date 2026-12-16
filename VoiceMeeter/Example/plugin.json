@@ -5,7 +5,7 @@
   "restartOnUpdate": false,
   "id": "example.controls",
   "name": "Studio controls",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/VoiceMeeter/Example",
   "footer": [

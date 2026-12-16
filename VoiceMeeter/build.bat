@@ -1,6 +1,5 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-rem This project is self-contained. Change these three lines for your own plugin.
 set "folder=VoiceMeeter"
 set "source=src\plugin.c"
 set "manifest=plugin.json"
@@ -42,6 +41,7 @@ goto parse
 pushd "%~dp0" || exit /b 1
 echo Building %folder% for Stream Pad, Windows x64...
 if not exist "SDK\StreamPad.h" goto incomplete
+if not exist "SDK\StreamPadKit.h" goto incomplete
 if not exist "%source%" goto incomplete
 if not exist "%manifest%" goto incomplete
 if not exist "obj\" mkdir "obj"
@@ -127,12 +127,10 @@ exit /b 0
 :publish
 if not exist "%dll%" goto failed
 if not exist "%packer%" goto failed
-rem Keep compiler-generated import libraries and symbols out of the package.
 move /y "%dll%" "%stage%\StreamPadPlugin.dll" >nul || goto write_error
 echo Packaging files from plugin.json...
 "%packer%" "%stage%\plugin.json" "%stage%"
 if errorlevel 1 goto package_error
-rem Promote only a complete package. A clean rebuild removes obsolete loose icons.
 if not exist "%target%\" goto promote
 if not exist "%target%\plugin.json" goto write_error
 if not exist "%target%\StreamPadPlugin.dll" goto write_error

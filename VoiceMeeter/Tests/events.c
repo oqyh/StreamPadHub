@@ -1,4 +1,3 @@
-// Exercise the real plugin entry point without Windows or a running mixer.
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -40,17 +39,23 @@ int main(void){
     assert(StreamPadPlugin(NULL)!=0);
     e.abi=2;assert(sendEvent(&e,SP_LOAD));e.abi=1;
     assert(!sendEvent(&e,SP_LOAD));
+    e.action="toggle";assert(sendEvent(&e,SP_VALIDATE));
+    e.action="missing";e.value=field;assert(sendEvent(&e,SP_PRESS)&&!writes);
     e.action="toggle";e.value=field;
+    assert(sendEvent(&e,SP_DB_WRITE)&&!writes);
     e.context="invalid";assert(sendEvent(&e,SP_VALIDATE)&&*e.message&&!writes);
     e.context=NULL;assert(!sendEvent(&e,SP_VALIDATE));
     assert(!sendEvent(&e,SP_STATE)&&e.state==0&&!writes);
-    assert(!sendEvent(&e,SP_PRESS)&&e.state==1&&!strcmp(lastScript,VM_ON_EXAMPLE));
+    assert(!sendEvent(&e,SP_PRESS)&&e.state==SP_ON&&!strcmp(lastScript,VM_ON_EXAMPLE));
+    assert(!strcmp(e.message,"ON command sent"));
+    assert(!sendEvent(&e,SP_STATE)&&e.state==SP_OFF&&writes==1);
     assert(sendEvent(&e,SP_PRESS)&&writes==1);
     mixerOn=1;
     assert(!sendEvent(&e,SP_STATE)&&e.state==1);
-    assert(!sendEvent(&e,SP_HOLD)&&e.state==0&&!strcmp(lastScript,VM_OFF_EXAMPLE));
+    assert(!sendEvent(&e,SP_HOLD)&&e.state==SP_OFF&&!strcmp(lastScript,VM_OFF_EXAMPLE));
+    assert(!strcmp(e.message,"OFF command sent"));
     assert(writes==2);
-    online=0;assert(!sendEvent(&e,SP_STATE)&&e.state==-1);
+    online=0;assert(!sendEvent(&e,SP_STATE)&&e.state==SP_UNAVAILABLE);
     assert(sendEvent(&e,SP_PRESS)&&*e.message&&writes==2);
     online=1;assert(!sendEvent(&e,SP_IDLE));
     assert(!sendEvent(&e,SP_PRESS)&&writes==3);
@@ -64,12 +69,13 @@ int main(void){
     int base=writes;
     e.action="gain";e.value=gainField;e.context="API: Strip[2].Gain = 0.00;Strip[3].Gain;Bus[1].Gain;Strip[2].Gain";
     assert(!sendEvent(&e,SP_LOAD)&&!sendEvent(&e,SP_VALIDATE));
-    assert(!sendEvent(&e,SP_PRESS)&&!sendEvent(&e,SP_DB_READ)&&e.state==-725&&writes==base);
+    assert(!sendEvent(&e,SP_PRESS)&&!sendEvent(&e,SP_HOLD)&&writes==base);
+    assert(!sendEvent(&e,SP_DB_READ)&&e.state==-725&&writes==base);
     e.state=-125;assert(!sendEvent(&e,SP_DB_WRITE)&&writes==base+1);
     assert(!strcmp(lastScript,"Strip[2].Gain = -1.25;Strip[3].Gain = -1.25;Bus[1].Gain = -1.25"));
     e.context="Strip[2].Gain";
     for(int i=-6000;i<=1200;i++){
-        e.state=i;assert(!sendEvent(&e,SP_DB_WRITE));
+        e.state=i;assert(!sendEvent(&e,SP_DB_WRITE)&&e.state==i);
         char expected[80];snprintf(expected,sizeof(expected),"Strip[2].Gain = %.2f",i/100.0);
         assert(!strcmp(lastScript,expected));
     }
@@ -81,7 +87,7 @@ int main(void){
         e.context=bad[i];e.state=0;assert(sendEvent(&e,SP_VALIDATE)&&sendEvent(&e,SP_DB_WRITE));
     }
     e.context="Strip[2].Gain;Strip[8].Gain";e.state=0;
-    assert(sendEvent(&e,SP_DB_READ)&&sendEvent(&e,SP_DB_WRITE));
+    assert(sendEvent(&e,SP_DB_READ)&&e.state==0&&sendEvent(&e,SP_DB_WRITE));
     online=0;e.context="Strip[2].Gain";
     assert(sendEvent(&e,SP_DB_READ)&&sendEvent(&e,SP_DB_WRITE)&&writes==base);
     assert(!sendEvent(&e,SP_UNLOAD));

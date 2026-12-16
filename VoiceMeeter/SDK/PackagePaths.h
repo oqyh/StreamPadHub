@@ -1,5 +1,4 @@
 #pragma once
-// GoldKingZ · Stream Pad plugin SDK. See LICENSE.md in the SDK folder.
 #include <string.h>
 #include <ctype.h>
 static int sameLeaf(const char *a,const char *b){
@@ -24,8 +23,6 @@ static int pluginImageName(const char *name){
     return ext&&(sameLeaf(ext,".png")||sameLeaf(ext,".gif")||sameLeaf(ext,".webp")||
                  sameLeaf(ext,".jpg")||sameLeaf(ext,".jpeg"));
 }
-// Legacy files at the root remain valid. Only a single images/ component
-// and an image filename are accepted below the package root.
 static int pluginPackagePath(const char *s){
     if(!s||!*s)return 0;
     if(!strncmp(s,"images/",7))return pluginLeaf(s+7)&&pluginImageName(s+7);

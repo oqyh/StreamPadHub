@@ -7,8 +7,6 @@
 #include <string.h>
 #include <stdint.h>
 
-/* All Remote API calls run on Stream Pad's serialized device worker. The SDK DLL
-   ships with VoiceMeeter. Connect only when a pad needs a mixer value. */
 typedef LONG (WINAPI *VmCall)(void);
 typedef LONG (WINAPI *VmGet)(char *,float *);
 typedef LONG (WINAPI *VmSet)(char *);
@@ -64,7 +62,7 @@ static int connectVm(ULONGLONG now){
 static int pollVm(ULONGLONG now){
     if(!connectVm(now))return -1;
     LONG dirty=vm.dirty();
-    if(dirty==-2)return -1; /* Keep the client while the mixer is closed. */
+    if(dirty==-2)return -1;
     if(dirty<0){disconnect();vm.retryAfter=now+1500;return -1;}
     return (int)dirty;
 }

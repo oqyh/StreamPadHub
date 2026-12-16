@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Linux cross-build of the same Windows x64 packages as build.bat.
 set -euo pipefail
 cd "$(dirname "$0")"
 folder=VoiceMeeter
@@ -29,6 +28,7 @@ mkdir "$stage"
 if [[ $compiler == zig ]]; then
     cc=(zig cc -target x86_64-windows-gnu)
 else
+    if [[ -z "${CC:-}" ]] && ! command -v x86_64-w64-mingw32-gcc >/dev/null; then CC=x86_64-w64-mingw32-gcc-posix; fi
     cc=("${CC:-x86_64-w64-mingw32-gcc}" -static)
     [[ $("${cc[0]}" -dumpmachine) == x86_64-w64-mingw32 ]] || { echo 'Use MinGW-w64 x64.' >&2; exit 1; }
 fi

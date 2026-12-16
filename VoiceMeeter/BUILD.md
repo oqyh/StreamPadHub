@@ -15,7 +15,7 @@ Choose **Plugins → Plugin Hub → VoiceMeeter**. Review the source and choose 
 In **Plugins → Plugin Hub**, select **Import local plugin**. Choose a compiled ZIP or `release\VoiceMeeter\plugin.json`. If the installed copy differs, you can install alongside it, replace with a backup, or cancel. To install by hand, follow the steps below.
 
 1. Extract the plugin package. If the ZIP contains the DLL directly, extract it into a folder named `VoiceMeeter`. In Stream Pad, go to **Action library → Plugins → Plugin Hub → Open Plugins folder**.
-2. Copy the **VoiceMeeter** folder there. The final folder `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter` should directly contain `StreamPadPlugin.dll` and `plugin.json` alongside the README, both license files and an `images` folder containing three PNGs, six animated icons and two API guide GIFs. Avoid an extra nested folder.
+2. Copy the **VoiceMeeter** folder there. The final folder `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter` should directly contain `StreamPadPlugin.dll` and `plugin.json` alongside the README, both license files and an `images` folder containing three PNGs, six animated icons and two complete guides and twelve individual step GIFs. Avoid an extra nested folder.
 3. Start VoiceMeeter. In Stream Pad, open **Plugins → VoiceMeeter** and drag **VoiceMeeter Gain** or **VoiceMeeter Toggle** onto an empty pad.
 4. Choose the mixer assignments below, select **Apply settings** and press the pad.
 
@@ -25,14 +25,14 @@ Use a Stream Pad build that supports the gain slider. For manual updates replace
 
 Open **Help** in the **Edit pad** header. Enter API names or complete lines, select **Fill fields** and review the result before choosing **Apply settings**.
 
-- **[Gain](images/gain-guide.gif)** accepts `API: Strip[2].Gain = 0.00;` or multiple names such as `Strip[2].Gain;Strip[3].Gain`. Choose Vertical or Horizontal. The slider reads the first level when opened. Moving it sets all linked targets to the same level.
+- **[Gain](images/gain-guide.gif)** accepts `Strip[2].Gain = 0.00;` or multiple names such as `Strip[2].Gain;Strip[3].Gain`. Choose Vertical or Horizontal. The slider reads the first level when opened. Moving it sets all linked targets to the same level.
 - **[Toggle](images/api-guide.gif)** accepts one switch or multiple switches separated by semicolons. The defaults below control two strips.
 
 | Field | Default value | What it does |
 | --- | --- | --- |
-| Mode 1 Check | `Strip[3].A2 = 1;Strip[4].A2 = 1` | Reports ON when both strips route to A2. A mixed state reports OFF. |
-| Mode 1 Key Press | `Strip[3].A2 = 1;Strip[4].A2 = 1` | Enables the two routes when the check reports OFF. |
-| Mode 2 Key Press | `Strip[3].A2 = 0;Strip[4].A2 = 0` | Disables the two routes when the check reports ON. |
+| Mode 1 Check | `Strip[3].A2 = 1;Strip[4].A2 = 1;` | Reports ON when both strips route to A2. A mixed state reports OFF. |
+| Mode 1 Key Press | `Strip[3].A2 = 1;Strip[4].A2 = 1;` | Enables the two routes when the check reports OFF. |
+| Mode 2 Key Press | `Strip[3].A2 = 0;Strip[4].A2 = 0;` | Disables the two routes when the check reports ON. |
 
 Choose strips and buses that exist in your mixer. For a single mute button, set the check and Mode 1 to `Strip[0].Mute = 1` and Mode 2 to `Strip[0].Mute = 0`. Only numeric Strip or Bus assignments are accepted. Separate multiple assignments with a semicolon.
 

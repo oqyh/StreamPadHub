@@ -5,11 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* The same grammar validates a saved field and reads back its numeric mixer
-   parameters. A blank field is editable but cannot be triggered. */
 #define VM_FIELD_LIMIT 1024
-#define VM_ON_EXAMPLE "Strip[3].A2 = 1;Strip[4].A2 = 1"
-#define VM_OFF_EXAMPLE "Strip[3].A2 = 0;Strip[4].A2 = 0"
+#define VM_ON_EXAMPLE "Strip[3].A2 = 1;Strip[4].A2 = 1;"
+#define VM_OFF_EXAMPLE "Strip[3].A2 = 0;Strip[4].A2 = 0;"
 typedef int (*VmReadValue)(const char *name,float *actual);
 static inline const char *vmSpace(const char *s){
     while(*s==' '||*s=='\t'||*s=='\r'||*s=='\n')++s;
@@ -26,7 +24,6 @@ static inline int vmPrefix(const char *s,const char *lower){
     for(;*lower;++s,++lower)if(tolower((unsigned char)*s)!=*lower)return 0;
     return 1;
 }
-/* 1 = all match, 0 = mixed/off, -1 = invalid or unreadable. */
 static inline int vmEvaluate(const char *script,VmReadValue readValue){
     if(!script||strlen(script)>VM_FIELD_LIMIT)return -1;
     const char *s=vmSpace(script);int matches=1;

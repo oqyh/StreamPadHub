@@ -44,11 +44,17 @@ if doc['id']=='gkz.voicemeeter':
         assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack_from('>II',icon,16)==(160,160)
     guides={a['help']['image'] for a in doc['actions']}
     assert len(guides)==2
-    for guide in guides:
+    # The two overview GIFs and their individual steps are help resources.
+    # The image picker should show only the icons and six pad animations.
+    steps={step['image'] for a in doc['actions'] for step in a['help']['steps']}
+    assert all(len(a['help']['steps'])==6 for a in doc['actions'])
+    assert len(steps)==12 and guides.isdisjoint(steps)
+    for guide in guides | steps:
         assert guide in pictures and (folder/guide).read_bytes().startswith(b'GIF89a')
-    assert {it['file'] for cat in doc['imageCategories'] for it in cat['images']}==pictures-guides
-    assert sum(s.endswith('.gif') for s in pictures-guides)==6
-    assert len(pictures)==11
+    pad_art=pictures-guides-steps
+    assert {it['file'] for cat in doc['imageCategories'] for it in cat['images']}==pad_art
+    assert sum(s.endswith('.gif') for s in pad_art)==6
+    assert len(pad_art)==9
 data = (folder/'StreamPadPlugin.dll').read_bytes()
 def read(fmt, start):
     return struct.unpack_from('<'+fmt, data, start)

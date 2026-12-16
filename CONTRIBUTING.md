@@ -1,5 +1,7 @@
 # Submit a Stream Pad plugin
 
+**GoldKingZ releases** use the [public SDK](Shared/SDK/README.md). Every plugin update includes a readable `src/plugin.c` entry point using `SP_PLUGIN` or `SP_PLUGIN_ALL`, a source link in its README and the implementation of its actions. Run `python tools/check_sdk.py` before publishing. Independent ABI 1 plugins remain compatible.
+
 1. Start with the [plugin guide](VoiceMeeter/CUSTOM-PLUGINS.md). Give your plugin a unique ID and its own top-level folder.
 2. Include your source, manifest, setup instructions, license, supported Windows requirements and the artwork you have permission to distribute. Describe any network, device, file or system access.
 3. Put icons and animations directly in `images/`. Keep the DLL and manifest at the plugin root. Declare each installed path in `packageFiles` and use [the placement fields](VoiceMeeter/CUSTOM-PLUGINS.md#image-categories-from-github) to organize the picker. Build and inspect the generated folder before submitting.

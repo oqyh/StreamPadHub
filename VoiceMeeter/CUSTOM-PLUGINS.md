@@ -91,6 +91,10 @@ Inside the existing action object, add `"footer": "Hold the pad to run the other
 
 Both locations accept a plain string, a labeled value, a link or an array mixing all three. Stream Pad displays the shared entries first, followed by the selected action’s entries. Text is literal, including line breaks written as `\n`. HTML and scripts do not run. Use HTTPS links without embedded credentials. They open in the default browser only when clicked. Long notes scroll within the board. Omit `footer` to keep just the standard details.
 
+### Custom images and touch controls
+
+The complete source includes `StreamPad/SDK/TOUCH.md` with the SDK 1.2.0 image format, live display functions and touch panel assignments. The existing ON, OFF and optional unavailable format still works.
+
 ### Add a Help button
 
 Add an optional `help` object inside an action in `plugin.json`. The editor places **Help** in the **Edit pad** header. Use `title` and `text` for a text guide. To show an image, include the exact `images/...` path in the plugin's `packageFiles` and set `help.image` to it. Leave the guide out of `imageCategories` to keep it separate from pad icons.
@@ -115,9 +119,29 @@ The VoiceMeeter action uses this pattern.
 
 Both `parameter` and `example` are optional. For fixed examples, map editable text field keys to strings in `example`. For an indexed switch, add `parameter` and use `{parameter}` where the name belongs. The input accepts a single indexed name or an API line with a state of 0 or 1. `roots` lists the allowed prefixes. Only declared text and multiline fields are filled. The user must choose **Apply settings** to save. Validate the values again in the plugin.
 
-Use `help.translations` to supply localized `title` and `text` under `ar`, `ru` or `zh-Hans`. The default strings are the fallback. Help text is displayed literally. Images load locally when the guide opens.
+#### Translated steps and Copy
 
-Set `"multiple": true` inside `help.parameter` to accept semicolon-separated entries. The editor expands each `{parameter}` separately and joins the results. Add `"gain": true` for indexed `.Gain` names and optional decimal readouts. For example, `API: Strip[2].Gain = 0.00;` fills `Strip[2].Gain`. The readout is discarded.
+Use `help.translations` for `ar`, `ru` and `zh-Hans`. A translation can override `title`, `text` and individual `fieldLabels` keyed by the same field names as `example`. Missing entries fall back to the default strings. Use plain text and a newline (`\n`) between instructions.
+
+For a walkthrough add 2–16 entries to `help.steps` and declare each GIF in `packageFiles`. Keep the controls and cursor in the GIF. Put the instructions in `note` and the exact value to copy in `copy` (up to 1,024 characters). Stream Pad displays the value and button on separate lines. For a step without a sample, omit `copy`. Here is one entry from a two-step guide.
+
+```json
+{
+  "image": "images/step-1.gif",
+  "title": "Find the switch",
+  "note": "Hover over A2.\nRead the API line.",
+  "copy": "Strip[2].A2",
+  "translations": {
+    "ar": {"title": "تحديد زر التبديل", "note": "مرّر المؤشر فوق A2.\nاقرأ سطر API."},
+    "ru": {"title": "Найдите переключатель", "note": "Наведите курсор на A2.\nПрочитайте строку API."},
+    "zh-Hans": {"title": "找到开关", "note": "将鼠标悬停在 A2 上。\n查看 API 行。"}
+  }
+}
+```
+
+A language change keeps the current step and the user's input. The example commands and copy values always keep their original characters and order. The updated editor reads this metadata directly from the manifest. The plugin ABI stays at 1. Keep `help.image` and `help.text` as a fallback for earlier hosts.
+
+Set `"multiple": true` inside `help.parameter` to accept semicolon-separated entries. The editor expands each `{parameter}` separately and joins the results. Set `"trailingSemicolon": true` in `help.parameter` to end each generated command with one semicolon, including the last. Omit it for plain name lists. Add `"gain": true` for indexed `.Gain` names and optional decimal readouts. For example, `Strip[2].Gain = 0.00;` fills `Strip[2].Gain`. The readout is discarded.
 
 ### Add a gain slider
 
@@ -140,6 +164,10 @@ The editor, Virtual pad and paired phones use the same slider. Only the slider d
 - Validate every target before writing. Return zero on success. On error, return a nonzero result and set `e->message`. These events extend ABI 1 without changing the event structure.
 
 ## 4. Handle events
+
+The [shortcut starter](Example/plugin.c) uses [StreamPadKit](SDK/StreamPadKit.h). `SP_PLUGIN_ALL(shortcut)` checks ABI compatibility and sends a borrowed pad object to your handler. Use `sp_field(pad, "tap")` for the setting, `sp_held(pad)` for a hold and `sp_post` to queue an allowed command. The [VoiceMeeter handler](src/plugin.c) uses the same entry point to check settings and read the mixer. The [gain example](src/vm_gain.h) uses `sp_gain_input` and `sp_set_gain` to handle slider changes.
+
+### Underlying ABI 1
 
 Check `e->abi` and `e->size` before reading other fields. Check `e->action` for action events. Use `e->value(e->context, "tap")` to read the current setting. Values are UTF-8 strings. The editor also supports text, multiline, number and checkbox fields.
 
@@ -264,3 +292,7 @@ The [hub.json](hub.json) listing uses the same paths. Add a logo and up to eight
 2. Install the folder under `%LOCALAPPDATA%\StreamPad\Plugins`. Check the icons in **Plugins**, then check **Choose Image → Static** and **Animated**. Save and reload a profile containing a plugin pad.
 3. Keep plugin IDs, action IDs and category names stable. Increase the three-part version for every release, including artwork updates. The picker imports new assets the first time it opens for that version and respects previously renamed groups.
 4. Submit the project in its own top-level folder under [StreamPadHub](https://github.com/oqyh/StreamPadHub). Include your source, licenses and permission to publish. The [catalog builder](https://github.com/oqyh/StreamPadHub/blob/main/tools/publish.py) compiles reviewed code and packages the declared paths on the `catalog` branch. Test the **Plugin Hub → Refresh → Install** or **Update** flow.
+
+## Attribution
+
+Copyright © 2026 GoldKingZ. The Stream Pad SDK headers, starter code and packaging helpers use the GoldKingZ Plugin Developer License. Preserve this notice and the included license in derived projects.

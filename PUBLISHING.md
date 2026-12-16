@@ -70,14 +70,14 @@ Only edit main. Each publication replaces the generated catalog branch, includin
 
 ## Add a plugin
 
-Create a new top-level folder for your own plugin. The [starter guide](VoiceMeeter/CUSTOM-PLUGINS.md) explains how to use the SDK and the Studio controls example under the [developer license](PLUGIN-LICENSE.md). Write your own implementation and provide authorized artwork. The VoiceMeeter implementation and branding are reserved. See [Contributing](CONTRIBUTING.md) for publication permissions.
+Create a new top-level folder for your own plugin. The [starter guide](VoiceMeeter/CUSTOM-PLUGINS.md) explains how to use the SDK and the Studio controls example under the [developer license](PLUGIN-LICENSE.md). Write your own implementation and provide authorized artwork. The developer license covers the listed SDK and starter materials. The software license covers official GoldKingZ plugin implementations and branding. See [Contributing](CONTRIBUTING.md) for publication permissions.
 
 Use letters, digits, hyphens and underscores for the folder name. The catalog builder discovers every top-level folder containing `plugin.json`.
 
 | File | Purpose |
 | --- | --- |
 | plugin.json | ABI 1 manifest with a unique lowercase ID, name, author, three-part version, actions and optional artwork |
-| hub.json | Optional listing with category, description, tags, logo and images |
+| hub.json | Optional listing with category, description, tags, logo and images. Set `includeSingleActions` to `true` to include individual actions in Hub details and searches. |
 | src/plugin.c | Windows x64 C entry point. Include any additional source from here |
 | SDK/StreamPad.h | Native API for the plugin |
 | `images/` | All plugin icons, animation files and Hub gallery images |
@@ -96,6 +96,12 @@ Catalog images and ZIPs are named by SHA-256. Stream Pad verifies the downloaded
 
 A green **Up to date** check means the installed version, total byte size and SHA-256 of all declared files match the latest catalog. The app compares `plugin.json`, the DLL and each `packageFiles` entry in manifest order. Matching files alone cannot identify the original download source. With a legacy catalog, use **Verify** to compare a downloaded package without replacing the installed files.
 
+## Local build on Windows
+
+Double-click the root [build.bat](build.bat) to build all Windows x64 plugin packages locally. The launcher collects the finished packages in `StreamPadHub\release\<Project>\`. It replaces each successful package as a whole so removed images disappear on rebuild. A failed compilation leaves the last successful package in place. Review the summary before distributing files. The launcher leaves Stream Pad and the online catalog unchanged.
+
+For unattended builds, run `build.bat --no-pause` in Command Prompt. Optionally select a compiler with `--msvc`, `--mingw` or `--zig`. Each top-level folder containing a `plugin.json` needs its own `build.bat`. Follow the SDK convention and write the package to `<Project>\release\<Project>\` with `plugin.json` and `StreamPadPlugin.dll` at its top level. The root build moves that folder into the shared output after the script succeeds. Running an individual build directly keeps its output local. A failed or missing script is reported in the summary, and the remaining projects still run. Exit codes are 0 for success, 1 for failed or missing builds and 2 for invalid options.
+
 ## Local build on Linux
 
 Install Python 3.10 or later, gcc-mingw-w64-x86-64-posix and binutils-mingw-w64-x86-64. From the repository root run the following command.
@@ -103,4 +109,4 @@ Install Python 3.10 or later, gcc-mingw-w64-x86-64-posix and binutils-mingw-w64-
     python3 tools/test_layout.py
     python3 tools/publish.py dist
 
-The generated dist folder contains index.json, images and packages. Use a clean output directory when checking a release. Windows users can build each example independently with its own build.bat.
+The generated dist folder contains index.json, images and packages. Use a clean output directory when checking a release.

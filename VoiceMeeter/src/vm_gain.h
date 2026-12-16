@@ -1,6 +1,4 @@
 #pragma once
-// The text after '=' describes the level when the user hovered. Never send it.
-// Only reconstructed Strip[n].Gain and Bus[n].Gain names reach the mixer.
 typedef struct {char names[16][24];int count;} GainTargets;
 static int gainTargets(const char *s,GainTargets *targets){
     targets->count=0;
@@ -36,37 +34,46 @@ static int gainTargets(const char *s,GainTargets *targets){
     }
     return targets->count>0;
 }
-static const char *gainEvent(StreamPadEvent *e){
+
+static const char *gainEvent(SpPad *pad) {
     GainTargets targets;
-    if(!gainTargets(e->value(e->context,"targets"),&targets))
+    if (!gainTargets(sp_field(pad, "targets"), &targets))
         return "Use Strip[2].Gain or Bus[0].Gain. Separate multiple targets with a semicolon.";
-    const char *direction=e->value(e->context,"orientation");
-    if(*direction&&strcmp(direction,"Vertical")&&strcmp(direction,"Horizontal"))return "Choose Vertical or Horizontal.";
-    if(e->event==SP_VALIDATE)return NULL;
-    if(e->event==SP_PRESS||e->event==SP_HOLD){
-        snprintf(e->message,sizeof(e->message),"Open the gain slider in Stream Pad.");
+    const char *direction = sp_field(pad, "orientation");
+    if (*direction && strcmp(direction, "Vertical") && strcmp(direction, "Horizontal"))
+        return "Choose Vertical or Horizontal.";
+
+    unsigned event = sp_event(pad);
+    if (event == SP_VALIDATE) return NULL;
+    if (sp_pressed(pad, NULL) || sp_held(pad)) {
+        sp_message(pad, "Open the gain slider in Stream Pad.");
         return NULL;
     }
-    if(e->event!=SP_DB_READ&&e->event!=SP_DB_WRITE)return "Unsupported gain event.";
-    int write=e->event==SP_DB_WRITE,level=e->state;
-    if(write&&(level< -6000||level>1200))return "Gain is outside the mixer range.";
-    if(pollVm(vmTime())<0)return "Open VoiceMeeter on the Stream Pad PC, then try again.";
-    // Validate every route before committing a single script, including linked strips.
-    char script[768];size_t used=0;
-    for(int i=0;i<targets.count;i++){
+    if (event != SP_DB_READ && event != SP_DB_WRITE) return "Unsupported gain event.";
+
+    int write = event == SP_DB_WRITE;
+    int level = sp_gain_input(pad, 0);
+    if (write && (level < -6000 || level > 1200)) return "Gain is outside the mixer range.";
+    if (pollVm(vmTime()) < 0) return "Open VoiceMeeter on the Stream Pad PC, then try again.";
+
+    char script[768];
+    size_t used = 0;
+    for (int i = 0; i < targets.count; i++) {
         float actual;
-        if(!readValue(targets.names[i],&actual)||!isfinite(actual)||actual< -60.01f||actual>12.01f)
+        if (!readValue(targets.names[i], &actual) || !isfinite(actual) || actual < -60.01f || actual > 12.01f)
             return "VoiceMeeter could not read a gain target. Check all strip and bus numbers.";
-        if(!write){
-            if(!i)e->state=(int)roundf(actual*100.0f);
+        if (!write) {
+            if (!i) level = (int)roundf(actual * 100.0f);
             continue;
         }
-        int magnitude=level<0?-level:level;
-        int len=snprintf(script+used,sizeof(script)-used,"%s%s = %s%d.%02d",i?";":"",targets.names[i],
-                         level<0?"-":"",magnitude/100,magnitude%100);
-        if(len<0||(size_t)len>=sizeof(script)-used)return "Too many gain targets.";
-        used+=(size_t)len;
+        int magnitude = level < 0 ? -level : level;
+        int len = snprintf(script + used, sizeof(script) - used, "%s%s = %s%d.%02d",
+                           i ? ";" : "", targets.names[i], level < 0 ? "-" : "",
+                           magnitude / 100, magnitude % 100);
+        if (len < 0 || (size_t)len >= sizeof(script) - used) return "Too many gain targets.";
+        used += (size_t)len;
     }
-    if(write&&!writeValues(script))return "VoiceMeeter could not apply the gain.";
+    if (write && !writeValues(script)) return "VoiceMeeter could not apply the gain.";
+    if (!sp_set_gain(pad, level)) return "Gain is outside the mixer range.";
     return NULL;
 }

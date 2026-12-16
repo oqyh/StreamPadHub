@@ -1,24 +1,22 @@
-#include "../SDK/StreamPad.h"
-#include <stdio.h>
-#include <string.h>
+#include "../SDK/StreamPadKit.h"
 
-/* No threads, timers, allocations or third-party dependencies. */
-SP_EXPORT int StreamPadPlugin(StreamPadEvent *e){
-    if(!e||e->abi!=1||e->size<sizeof(*e))return 1;
-    if(e->event==SP_LOAD||e->event==SP_IDLE||e->event==SP_UNLOAD)return 0;
-    if(!e->action||strcmp(e->action,"control")||!e->value)return 1;
-    const char *tap=e->value(e->context,"tap");
+static void shortcut(SpPad *pad){
+    unsigned event=sp_event(pad);
+    if(event==SP_LOAD||event==SP_IDLE||event==SP_UNLOAD)return;
+    if(!sp_is_action(pad,"control")){
+        sp_error(pad,"Unknown shortcut.");
+        return;
+    }
+    const char *tap=sp_field(pad,"tap");
     int stop=!strcmp(tap,"Stop audio");
     if(!stop&&strcmp(tap,"Toggle virtual pad")){
-        snprintf(e->message,sizeof(e->message),"Choose a shortcut first.");
-        return 1;
+        sp_error(pad,"Choose a shortcut first.");
+        return;
     }
-    if(e->event==SP_VALIDATE)return 0;
-    if(e->event!=SP_HOLD&&e->event!=SP_PRESS)return 1;
-    if(e->event==SP_HOLD)stop=!stop;
-    if(!e->post||!e->post(stop?"{\"op\":\"stop\"}":"{\"op\":\"toggleVirtual\"}")){
-        snprintf(e->message,sizeof(e->message),"The host could not queue the command.");
-        return 1;
-    }
-    return 0;
+    if(event==SP_VALIDATE)return;
+    if(sp_held(pad))stop=!stop;
+    const char *command=stop?"{\"op\":\"stop\"}":"{\"op\":\"toggleVirtual\"}";
+    if(!sp_post(pad,command))sp_error(pad,"The host could not queue the command.");
 }
+
+SP_PLUGIN_ALL(shortcut)

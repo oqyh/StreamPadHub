@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] VoiceMeeter (1.0.6)
+# [Stream Pad] VoiceMeeter (1.0.10)
 
 ### Adjust Gain And Switch VoiceMeeter Routes From Your Pads
 
@@ -46,7 +46,7 @@
 
 ### Plugin Installation
 
-Use a Stream Pad build with gain slider support. Update the application as well as the plugin if your build predates the slider. For manual installation, copy the whole `release\VoiceMeeter` folder. Keep `StreamPadPlugin.dll` and `plugin.json` at the top level and all artwork inside `images`.
+Update Stream Pad and the plugin together to see the translated steps and separate copy rows. For manual installation, copy the whole `release\VoiceMeeter` folder. Keep `StreamPadPlugin.dll` and `plugin.json` at the top level and all artwork inside `images`.
 
 1. Open **Stream Pad → Plugins → Plugin Hub**.
 2. Select **VoiceMeeter → Details** and review the source. Choose **Install** or **Update**.
@@ -57,11 +57,18 @@ Use a Stream Pad build with gain slider support. Update the application as well 
 
 ## ⚙️ Configuration
 
+1. Select a Toggle or Gain pad and open **Help**.
+2. Use the arrows or dots to review a step. **Auto** resumes the loop.
+3. Read the instructions below the animation. They follow the app language.
+4. Enter your API line or use **Copy** on an example row and paste it into **API parameter**.
+5. Check the preview and select **Fill fields**.
+6. In the pad editor, select **Apply settings** to save.
+
 > [!IMPORTANT]
 > **Plugin Folder**  
 > `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter`  
 > **Mixer Settings**  
-> Choose strips and buses that exist in your mixer. Gain starts with `Strip[2].Gain`. Toggle starts with the A2 output on strips 3 and 4.
+> Choose strips and buses that exist in your mixer. Gain defaults to `Strip[2].Gain`. Toggle defaults to A2 on `Strip[3]` and `Strip[4]`. The API counts from zero.
 
 ## 🛠️ `VoiceMeeter Gain`
 
@@ -75,12 +82,12 @@ New Gain pads use this icon automatically in the updated app. To use it on an ex
 ![Hover over the third input fader and read its API line at the top of VoiceMeeter.](images/gain-guide.gif)
 
 1. Select a **VoiceMeeter Gain** pad and open **Edit pad → Help**. In VoiceMeeter, hover over the fader you want to control.
-2. Paste the whole line, such as `API: Strip[2].Gain = 0.00;`, or type `Strip[2].Gain`. The number after `=` is the current level. The pad saves only the parameter name.
+2. Paste the whole line, such as `Strip[2].Gain = 0.00;`, or type `Strip[2].Gain`. The number after `=` is the current level. The pad saves only the parameter name.
 3. Choose **Fill fields**. Under **Slider direction**, choose **Vertical** (up increases gain) or **Horizontal** (right increases gain). Select **Apply settings**.
 4. Tap the pad on your Virtual pad or paired phone. Enable the pairing code when sharing with a phone. In the desktop editor, double-click the pad or choose **Gain**. Opening the slider reads the current level without changing it.
 5. Drag to adjust the level or use **−** and **+** to change it by 1 dB at a time. The mark on the track is 0 dB. Tap the same pad again or tap outside the slider to close it. The last level stays in effect.
 
-**Link multiple strips** by separating names with a semicolon, for example `Strip[2].Gain;Strip[3].Gain`. You can also include a bus such as `Bus[0].Gain`. The slider starts at the first target's level. Moving it sets all linked targets to the same dB value. If the plugin cannot read a target, it skips the change.
+**Multiple parameters** let you control several strips. Separate the names with a semicolon, for example `Strip[2].Gain;Strip[3].Gain`. You can also include a bus such as `Bus[0].Gain`. The slider starts at the first target's level. Moving it sets all linked targets to the same dB value. If the plugin cannot read a target, it skips the change.
 
 </details>
 
@@ -94,17 +101,23 @@ Select a **VoiceMeeter Toggle** pad and click **Help** in the **Edit pad** heade
 ![Hover over A2 on Stereo Input 3. Read Strip[2].A2 at the top, then use 1 for Mode 1 and 0 for Mode 2.](images/api-guide.gif)
 
 1. In VoiceMeeter, hover over the on/off button you want to control. Read the **API** line at the top of the mixer.
-2. For `API: Strip[2].A2 = 0;`, the parameter is `Strip[2].A2` and its current value is `0`. Type the parameter in **API parameter** or paste the entire line. Keep the index exactly as shown. Stereo Input 3 uses `[2]` here.
+2. For `Strip[2].A2 = 0;`, the parameter is `Strip[2].A2` and its current value is `0`. Type the parameter in **API parameter** or paste the entire line. Keep the index exactly as shown. Stereo Input 3 uses `[2]` here.
 3. Check the three values, then click **Fill fields**. This replaces the three fields in the editor. Review them and click **Apply settings** to save.
 4. Press **Toggle** to try the button. For this example, the first press turns A2 on and the next turns it off if it started off.
 
 | Field | Example | Purpose |
 | --- | --- | --- |
-| Mode 1 Check | `Strip[2].A2 = 1` | Show ON when A2 is enabled |
-| Mode 1 Key Press | `Strip[2].A2 = 1` | Enable A2 |
-| Mode 2 Key Press | `Strip[2].A2 = 0` | Disable A2 |
+| Mode 1 Check | `Strip[2].A2 = 1;` | Show ON when A2 is enabled |
+| Mode 1 Key Press | `Strip[2].A2 = 1;` | Enable A2 |
+| Mode 2 Key Press | `Strip[2].A2 = 0;` | Disable A2 |
 
-**Link multiple strips** by separating entries with a semicolon. Paste `Strip[3].A2 = 1;Strip[4].A2 = 1` into Help. Check and Mode 1 will use both routes with `1`. Mode 2 will use both with `0`.
+**Multiple parameters** let you control two inputs with one pad. Paste the following Mode 1 example into **API parameter** to enable A2 on inputs 3 and 4.
+
+```text
+Strip[2].A2 = 1;Strip[3].A2 = 1;
+```
+
+The preview uses `1` for the Mode 1 condition and command, and `0` for the Mode 2 command.
 
 </details>
 
@@ -125,9 +138,9 @@ Plugin authors can follow the [image category example](https://github.com/oqyh/S
 
 | Property | Description | Values | Required |
 | --- | --- | --- | --- |
-| `Mode 1 Check` | Shows ON when both routes are enabled | `Strip[3].A2 = 1;Strip[4].A2 = 1` | Yes |
-| `Mode 1 Key Press` | Enables both routes | `Strip[3].A2 = 1;Strip[4].A2 = 1` | Yes |
-| `Mode 2 Key Press` | Disables both routes | `Strip[3].A2 = 0;Strip[4].A2 = 0` | Yes |
+| `Mode 1 Check` | Shows ON when both routes are enabled | `Strip[3].A2 = 1;Strip[4].A2 = 1;` | Yes |
+| `Mode 1 Key Press` | Enables both routes | `Strip[3].A2 = 1;Strip[4].A2 = 1;` | Yes |
+| `Mode 2 Key Press` | Disables both routes | `Strip[3].A2 = 0;Strip[4].A2 = 0;` | Yes |
 
 </details>
 
@@ -191,7 +204,13 @@ In this table, “your” refers to GoldKingZ (oqyh), the creator of Stream Pad.
 
 [GoldKingZ Software License](LICENSE.md) · [Plugin Developer License](PLUGIN-LICENSE.md)
 
-Independent plugin authors may reuse the SDK header, starter example, guide snippets and plugin build templates under the Plugin Developer License. The VoiceMeeter implementation and original artwork remain protected.
+The Plugin Developer License lets you reuse the listed SDK files, starter code, sample manifests, guide snippets and build templates. The Software License covers official GoldKingZ plugin code and original artwork. Independent plugins keep their own licenses.
+
+---
+
+## 🛠️ For developers
+
+Open [src/plugin.c](src/plugin.c) to see how `SP_PLUGIN_ALL(voiceMeeter)` handles pad presses, validation and mixer connection cleanup. Follow the `toggle` and `gain` IDs from [plugin.json](plugin.json) into the handler. The [SDK header](SDK/StreamPadKit.h) ships with this project.
 
 ---
 
@@ -199,6 +218,25 @@ Independent plugin authors may reuse the SDK header, starter example, guide snip
 
 <details>
 <summary>📋 View Version History (Click to expand 🔽)</summary>
+
+### [1.0.10]
+
+- Clarified which SDK files you can reuse and how the software license covers official GoldKingZ plugins. Plugin controls and saved settings are unchanged.
+
+### [1.0.9]
+
+- Copy now gives you the command without the mixer label in Toggle and Gain.
+- **Multiple parameters** shows a two-input example. Mode 1 enables A2 on both inputs.
+- The updated Stream Pad editor ends each Toggle command with a semicolon. Older editors still accept these commands.
+
+### [1.0.8]
+
+- Moved instructions below the Toggle and Gain animations. Examples now have a separate copy row.
+- Added step titles, instructions and field labels in English, Arabic, Russian and Simplified Chinese. Use the updated Stream Pad build to display them.
+
+### [1.0.7]
+
+- VoiceMeeter Toggle and Gain now use the StreamPadKit SDK. Existing pads keep their action IDs and settings.
 
 ### [1.0.6]
 

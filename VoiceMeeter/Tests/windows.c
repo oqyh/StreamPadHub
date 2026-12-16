@@ -1,4 +1,3 @@
-// Run only against this project's own trusted VoiceMeeter build.
 #define WIN32_LEAN_AND_MEAN
 #define SP_HOST
 #include <windows.h>
