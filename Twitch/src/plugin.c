@@ -1,6 +1,8 @@
-// One Twitch integration for broadcast, chat, clips, giveaways and EventSub.
 #define IMMEDIATE_ACTIONS
 #include "../../Shared/Runtime.h"
+
+SP_PLUGIN_ALL(serviceEvent)
+
 #define KEY L"StreamPad/GoldKingZ/Twitch"
 typedef struct {char access[SECRET_CAP],client[129],user[24];} Session;
 static int login(Job *j,Session *s){
@@ -87,7 +89,6 @@ done:
 static void clips(Job *j,Session *s){
     char path[512],id[181]={0},link[240];cJSON *r=NULL;
     if(IS("latest")){
-        // Twitch orders by views. Select the newest timestamp in the recent window.
         FILETIME ft;SYSTEMTIME t;ULARGE_INTEGER val;
         GetSystemTimeAsFileTime(&ft);val.LowPart=ft.dwLowDateTime;val.HighPart=ft.dwHighDateTime;
         val.QuadPart-=864000000000ULL;ft.dwLowDateTime=val.LowPart;ft.dwHighDateTime=val.HighPart;

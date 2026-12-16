@@ -1,6 +1,4 @@
 #pragma once
-// EventSub uses its own connection and lifetime. Only user-initiated listening
-// creates subscriptions. No chat history is saved to profiles or disk.
 static SRWLOCK eventsLock=SRWLOCK_INIT;
 static struct {
     unsigned generation;

@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] Twitch (1.0.2)
+# [Stream Pad] Twitch (1.0.5)
 
 One plugin for stream management, chat, clips, alerts, giveaways and live channel monitoring.
 
@@ -89,9 +89,26 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 
 ## Troubleshooting
 
-Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
+Open **Help** in **Edit pad** for instructions in the selected Stream Pad language. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
+
+## 🛠️ For developers
+
+Start with an action ID in [plugin.json](plugin.json) and follow it into [src/plugin.c](src/plugin.c). The [SDK header](../Shared/SDK/StreamPadKit.h) provides `SP_PLUGIN_ALL(serviceEvent)`. The [shared runtime](../Shared/Runtime.h) calls `check()` to validate each job and `run()` for background work.
 
 ## 📜 Changelog
+
+### [1.0.5]
+
+- Clarified which SDK files you can reuse and how the software license covers official GoldKingZ plugins. Plugin controls and saved settings are unchanged.
+
+### [1.0.4]
+
+- Added short Help instructions in English, Arabic, Russian and Simplified Chinese for all 28 actions.
+- Clarified which actions send messages or clear chat immediately, how to grant permissions and when a timeout becomes a permanent ban.
+
+### [1.0.3]
+
+- Twitch chat, stream and giveaway controls now use the StreamPadKit SDK. Existing pads keep their action IDs and settings.
 
 ### [1.0.2]
 

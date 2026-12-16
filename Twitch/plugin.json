@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.twitch",
   "name": "Twitch",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Twitch",
   "restartOnInstall": false,
@@ -55,7 +55,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Stream Controls",
-        "text": "See the current viewer count, choose a clip action, drop a marker or open your dashboard. Pick an ad length before confirming. Clip to chat shares the clip when it is ready."
+        "text": "Check viewers or open your dashboard.\nAdd a marker or create a clip.\nClip to Chat posts the link when ready.\nChoose an ad length before confirming.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالبث",
+            "text": "تابع عدد المشاهدين أو افتح لوحة التحكم.\nأضف علامة أو أنشئ مقطعًا.\nينشر خيار مشاركة المقطع رابطه في الدردشة عند جاهزيته.\nاختر مدة الإعلان قبل التأكيد."
+          },
+          "ru": {
+            "title": "Управление трансляцией",
+            "text": "Проверьте число зрителей или откройте панель управления.\nПоставьте метку или создайте клип.\n«Клип в чат» отправит ссылку, когда клип будет готов.\nПеред подтверждением выберите длину рекламы."
+          },
+          "zh-Hans": {
+            "title": "直播控制",
+            "text": "查看观众人数或打开创作者仪表板。\n添加标记或创建剪辑。\n选择“分享剪辑到聊天”，剪辑就绪后会自动发送链接。\n确认前请先选择广告时长。"
+          }
+        }
       },
       "controls": [
         {
@@ -166,7 +180,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Chat Modes",
-        "text": "Tap a mode to toggle it. Highlights show the settings returned by Twitch. Set durations once in the editor. Clear chat requires confirmation."
+        "text": "Set durations in Edit pad.\nTap a mode to switch it on or off.\nHighlights show active Twitch settings.\nConfirm before clearing chat.",
+        "translations": {
+          "ar": {
+            "title": "أوضاع الدردشة",
+            "text": "حدّد المدد في «تعديل الزر».\nاضغط على الوضع لتشغيله أو إيقافه.\nتظهر الأوضاع المفعّلة على Twitch بلون مميز.\nأكّد طلب مسح الدردشة."
+          },
+          "ru": {
+            "title": "Режимы чата",
+            "text": "Задайте интервалы в настройках кнопки.\nНажмите на режим, чтобы включить или выключить его.\nПодсветка показывает активные режимы Twitch.\nОчистку чата нужно подтвердить."
+          },
+          "zh-Hans": {
+            "title": "聊天模式",
+            "text": "在“编辑按键”中设置时长。\n点按可开启或关闭模式。\n高亮显示 Twitch 上已开启的模式。\n清空聊天前需要确认。"
+          }
+        }
       },
       "controls": [
         {
@@ -264,7 +292,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Giveaway & Alerts",
-        "text": "Start alerts before opening a giveaway. Viewers enter with !join. Close entries and draw a winner. Drawing posts the result in chat. The live count stays on this panel."
+        "text": "Start alerts, then open entries.\nViewers type !join in chat.\nCheck the live count here.\nClose entries before drawing.\nThe draw announces the winner in chat.",
+        "translations": {
+          "ar": {
+            "title": "السحب والتنبيهات",
+            "text": "شغّل التنبيهات ثم افتح باب المشاركة.\nيكتب المشاهدون !join في الدردشة.\nتابع عدد المشاركين هنا.\nأغلق باب المشاركة قبل السحب.\nيُعلَن الفائز في الدردشة."
+          },
+          "ru": {
+            "title": "Розыгрыш и оповещения",
+            "text": "Запустите оповещения и откройте набор участников.\nДля участия зрители пишут !join в чате.\nЧисло участников обновляется здесь.\nЗакройте набор перед розыгрышем.\nИмя победителя появится в чате."
+          },
+          "zh-Hans": {
+            "title": "抽奖与提醒",
+            "text": "先开启提醒，再开放报名。\n观众在聊天中输入 !join 即可报名。\n在此查看实时报名人数。\n截止报名后再抽奖。\n中奖者将在聊天中公布。"
+          }
+        }
       },
       "controls": [
         {
@@ -335,7 +377,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Moderation",
-        "text": "Choose the account in the desktop editor. Use preset timeouts or ban and unban the selected user. Confirm every change on this panel."
+        "text": "Enter the login in Edit pad on your PC.\nChoose a timeout, ban or unban.\nConfirm each change.",
+        "translations": {
+          "ar": {
+            "title": "الإشراف",
+            "text": "أدخل اسم المستخدم في «تعديل الزر» على الكمبيوتر.\nاختر مدة الكتم المؤقت أو الحظر أو رفع الحظر.\nأكّد كل تغيير."
+          },
+          "ru": {
+            "title": "Модерация",
+            "text": "Введите логин в настройках кнопки на ПК.\nВыберите тайм-аут, блокировку или разблокировку.\nПодтвердите каждое действие."
+          },
+          "zh-Hans": {
+            "title": "聊天管理",
+            "text": "在电脑的“编辑按键”中输入用户名。\n选择禁言时长、封禁或解封。\n每次操作都需要确认。"
+          }
+        }
       },
       "controls": [
         {
@@ -416,7 +472,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Quick Replies",
-        "text": "Save up to three messages on the PC. Tap a label to post its message. Empty replies are unavailable. The phone receives the labels only."
+        "text": "Save up to three messages on your PC.\nTap a label to send its message immediately.\nEmpty replies are disabled.\nOnly labels appear on your phone.",
+        "translations": {
+          "ar": {
+            "title": "الردود السريعة",
+            "text": "احفظ حتى ثلاث رسائل على الكمبيوتر.\nاضغط على اسم الرد لإرساله فورًا.\nالردود الفارغة معطّلة.\nلا يظهر على الهاتف سوى أسماء الردود."
+          },
+          "ru": {
+            "title": "Быстрые ответы",
+            "text": "Сохраните до трёх сообщений на ПК.\nНажмите на название для мгновенной отправки.\nПустые ответы недоступны.\nНа телефоне видны только названия."
+          },
+          "zh-Hans": {
+            "title": "快捷回复",
+            "text": "在电脑上保存最多三条消息。\n点按标签即可立即发送对应消息。\n空白回复不可用。\n手机上只显示标签。"
+          }
+        }
       },
       "controls": [
         {
@@ -465,7 +535,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Connect Twitch",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Run this pad on your PC.\nPaste your broadcaster access token without Bearer.\nGrant only the permissions you need from README.md.\nReconnect when the token expires.",
+        "translations": {
+          "ar": {
+            "title": "ربط Twitch",
+            "text": "شغّل هذا الزر على الكمبيوتر.\nالصق رمز وصول حساب البث دون كلمة Bearer.\nامنح الصلاحيات اللازمة فقط من قائمة README.md.\nأعد الاتصال عند انتهاء صلاحية الرمز."
+          },
+          "ru": {
+            "title": "Подключить Twitch",
+            "text": "Запустите эту кнопку на компьютере.\nВставьте токен владельца канала без префикса Bearer.\nВыберите только нужные разрешения из README.md.\nКогда срок токена истечёт, подключитесь снова."
+          },
+          "zh-Hans": {
+            "title": "连接 Twitch",
+            "text": "在电脑上点按此按键。\n粘贴主播账号的用户访问令牌，去掉 Bearer 前缀。\n仅授予 README.md 中列出的必要权限。\n令牌过期后请重新连接。"
+          }
+        }
       },
       "singleAction": false,
       "setup": true
@@ -481,7 +565,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Creator Dashboard",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Tap to open the Twitch dashboard in your browser.\nSign in to your broadcaster account if prompted.",
+        "translations": {
+          "ar": {
+            "title": "لوحة تحكم منشئ المحتوى",
+            "text": "اضغط لفتح لوحة تحكم Twitch في المتصفح.\nسجّل الدخول بحساب البث إذا طُلب منك ذلك."
+          },
+          "ru": {
+            "title": "Панель управления автора",
+            "text": "Нажмите, чтобы открыть панель Twitch в браузере.\nПри запросе войдите в аккаунт владельца канала."
+          },
+          "zh-Hans": {
+            "title": "创作者仪表板",
+            "text": "点按即可在浏览器中打开 Twitch 仪表板。\n如有提示，请登录主播账号。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -496,7 +594,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Live Viewers",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your Twitch broadcaster account on this PC.\nThe viewer count updates every 30 seconds.",
+        "translations": {
+          "ar": {
+            "title": "المشاهدون الآن",
+            "text": "اربط حساب البث على Twitch بهذا الكمبيوتر.\nيتحدّث عدد المشاهدين كل 30 ثانية."
+          },
+          "ru": {
+            "title": "Зрители в эфире",
+            "text": "Подключите аккаунт владельца канала Twitch на ПК.\nЧисло зрителей обновляется каждые 30 секунд."
+          },
+          "zh-Hans": {
+            "title": "实时观众人数",
+            "text": "在这台电脑上连接 Twitch 主播账号。\n观众人数每 30 秒刷新一次。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -519,7 +631,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Channel Monitor",
-        "text": "Shows the live viewer count every 30 seconds. Tap to open this channel. Use one pad per streamer."
+        "text": "Enter one channel login per pad without @.\nThe viewer count updates every 30 seconds.\nTap to open the channel.",
+        "translations": {
+          "ar": {
+            "title": "متابعة قناة",
+            "text": "أدخل اسم مستخدم قناة واحدة لكل زر دون علامة @.\nيتحدّث عدد المشاهدين كل 30 ثانية.\nاضغط لفتح القناة."
+          },
+          "ru": {
+            "title": "Мониторинг канала",
+            "text": "Укажите один логин без @ для каждой кнопки.\nЧисло зрителей обновляется каждые 30 секунд.\nНажмите, чтобы открыть канал."
+          },
+          "zh-Hans": {
+            "title": "频道监控",
+            "text": "每个按键填写一个频道用户名，去掉 @。\n观众人数每 30 秒刷新一次。\n点按可打开频道。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -542,7 +668,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Send Chat",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your broadcaster account on this PC.\nSave a chat message.\nTap to send it to your channel.\nRequired permission\nuser:write:chat",
+        "translations": {
+          "ar": {
+            "title": "إرسال رسالة في الدردشة",
+            "text": "اربط حساب البث بهذا الكمبيوتر.\nاحفظ رسالة للدردشة.\nاضغط لإرسالها إلى قناتك.\nالصلاحية المطلوبة\nuser:write:chat"
+          },
+          "ru": {
+            "title": "Отправить в чат",
+            "text": "Подключите аккаунт владельца канала на ПК.\nСохраните сообщение.\nНажмите, чтобы отправить его в чат канала.\nНужное разрешение\nuser:write:chat"
+          },
+          "zh-Hans": {
+            "title": "发送聊天消息",
+            "text": "在电脑上连接主播账号。\n保存聊天消息。\n点按即可发送到你的频道。\n所需权限\nuser:write:chat"
+          }
+        }
       },
       "singleAction": true
     },
@@ -557,7 +697,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Clear Chat",
-        "text": "Immediately removes the channel’s chat messages. Requires moderator:manage:chat_messages."
+        "text": "Tapping this pad immediately clears your channel’s chat.\nRequired permission\nmoderator:manage:chat_messages",
+        "translations": {
+          "ar": {
+            "title": "مسح الدردشة",
+            "text": "الضغط على هذا الزر يمسح رسائل دردشة قناتك فورًا.\nالصلاحية المطلوبة\nmoderator:manage:chat_messages"
+          },
+          "ru": {
+            "title": "Очистить чат",
+            "text": "Нажатие сразу удалит сообщения в чате канала.\nНужное разрешение\nmoderator:manage:chat_messages"
+          },
+          "zh-Hans": {
+            "title": "清空聊天",
+            "text": "点按此按键会立即清空频道聊天记录。\n所需权限\nmoderator:manage:chat_messages"
+          }
+        }
       },
       "singleAction": true
     },
@@ -584,7 +738,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Emote Only",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Allow only emotes in your chat.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "الرموز التعبيرية فقط",
+            "text": "اسمح بالرموز التعبيرية فقط في دردشة قناتك.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Только смайлики",
+            "text": "Разрешите только смайлики в чате своего канала.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "仅限表情",
+            "text": "将你的频道聊天设为仅允许发送表情。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -621,7 +789,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Followers Only",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Set how long viewers must follow your channel to chat.\nEnter the time in minutes.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "المتابعون فقط",
+            "text": "حدّد مدة المتابعة المطلوبة للدردشة في قناتك.\nأدخل المدة بالدقائق.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Только фолловеры",
+            "text": "Задайте минимальный срок отслеживания канала для чата.\nУкажите время в минутах.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "仅限关注者",
+            "text": "设置观众在你的频道发言前需要关注的时长。\n以分钟为单位输入。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -648,7 +830,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Subscribers Only",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Limit your channel’s chat to subscribers.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "المشتركون فقط",
+            "text": "اقصر الدردشة في قناتك على المشتركين.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Только подписчики",
+            "text": "Ограничьте чат своего канала платными подписчиками.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "仅限订阅者",
+            "text": "仅允许订阅者在你的频道中发言。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -685,7 +881,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Slow Mode",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Set a wait of 3 to 120 seconds between chat messages on your channel.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "الوضع البطيء",
+            "text": "حدّد مهلة من 3 إلى 120 ثانية بين رسائل المستخدم في قناتك.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Медленный режим",
+            "text": "Задайте паузу от 3 до 120 секунд между сообщениями зрителя в чате канала.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "慢速模式",
+            "text": "将频道内每位观众的发言间隔设为 3 至 120 秒。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -712,7 +922,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Unique Messages",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Restrict repeated messages in your channel’s chat.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "الرسائل الفريدة",
+            "text": "حدّ من تكرار الرسائل في دردشة قناتك.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Уникальные сообщения",
+            "text": "Ограничьте повторы в чате своего канала.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "仅限不重复消息",
+            "text": "限制在你的频道聊天中重复发送消息。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -750,7 +974,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Chat Delay",
-        "text": "Applies to your own channel. Toggle reads the current chat setting before changing it. Grant moderator:manage:chat_settings."
+        "text": "Delay chat for non-moderators in your channel.\nChoose 2, 4 or 6 seconds.\nToggle checks the current setting before switching.\nRequired permission\nmoderator:manage:chat_settings",
+        "translations": {
+          "ar": {
+            "title": "تأخير الدردشة",
+            "text": "أخّر عرض رسائل الدردشة لغير المشرفين في قناتك.\nاختر ثانيتين أو 4 أو 6 ثوانٍ.\nيتحقق خيار «تبديل» من الحالة الحالية قبل تغييرها.\nالصلاحية المطلوبة\nmoderator:manage:chat_settings"
+          },
+          "ru": {
+            "title": "Задержка чата",
+            "text": "Задержите показ сообщений для зрителей без прав модератора.\nВыберите 2, 4 или 6 секунд.\n«Переключить» сначала проверяет текущий режим.\nНужное разрешение\nmoderator:manage:chat_settings"
+          },
+          "zh-Hans": {
+            "title": "聊天延迟",
+            "text": "为频道内的非管理员设置聊天显示延迟。\n可选 2、4 或 6 秒。\n“切换”会先检查当前设置再更改。\n所需权限\nmoderator:manage:chat_settings"
+          }
+        }
       },
       "singleAction": true
     },
@@ -780,7 +1018,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Run Commercial",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your broadcaster account on this PC.\nChoose 30 to 180 seconds in 30-second steps.\nTap to request the ad immediately.\nRequired permission\nchannel:edit:commercial",
+        "translations": {
+          "ar": {
+            "title": "تشغيل إعلان",
+            "text": "اربط حساب البث بهذا الكمبيوتر.\nاختر مدة من 30 إلى 180 ثانية بفواصل 30 ثانية.\nاضغط لطلب تشغيل الإعلان فورًا.\nالصلاحية المطلوبة\nchannel:edit:commercial"
+          },
+          "ru": {
+            "title": "Запуск рекламы",
+            "text": "Подключите аккаунт владельца канала на ПК.\nВыберите от 30 до 180 секунд с шагом 30 секунд.\nНажатие сразу отправляет запрос на запуск.\nНужное разрешение\nchannel:edit:commercial"
+          },
+          "zh-Hans": {
+            "title": "播放广告",
+            "text": "在电脑上连接主播账号。\n选择 30 至 180 秒的时长，每档相差 30 秒。\n点按后会立即请求播放广告。\n所需权限\nchannel:edit:commercial"
+          }
+        }
       },
       "singleAction": true
     },
@@ -817,7 +1069,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Stream Details",
-        "text": "Fill at least one field. Leave others blank to preserve them. Use the exact game name and up to ten tags without spaces."
+        "text": "Fill in at least one field.\nBlank fields keep their current values.\nUse the exact game name.\nEnter up to 10 comma-separated tags without spaces.",
+        "translations": {
+          "ar": {
+            "title": "تفاصيل البث",
+            "text": "املأ حقلًا واحدًا على الأقل.\nتحتفظ الحقول الفارغة بقيمها الحالية.\nاكتب اسم اللعبة بدقة.\nأدخل حتى 10 وسوم بلا مسافات وافصل بينها بفاصلة إنجليزية."
+          },
+          "ru": {
+            "title": "Параметры трансляции",
+            "text": "Заполните хотя бы одно поле.\nПустые поля сохранят прежние значения.\nУкажите точное название игры.\nВведите до 10 тегов без пробелов через запятую."
+          },
+          "zh-Hans": {
+            "title": "直播详情",
+            "text": "至少填写一项。\n留空的字段将保留原值。\n请输入准确的游戏名称。\n最多填写 10 个标签，用英文逗号分隔，不要加空格。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -840,7 +1106,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Stream Marker",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your broadcaster account on this PC.\nAdd a short description if needed.\nTap during a stream to place a marker.\nRequired permission\nchannel:manage:broadcast",
+        "translations": {
+          "ar": {
+            "title": "علامة في البث",
+            "text": "اربط حساب البث بهذا الكمبيوتر.\nأضف وصفًا قصيرًا إذا أردت.\nاضغط أثناء البث لوضع علامة.\nالصلاحية المطلوبة\nchannel:manage:broadcast"
+          },
+          "ru": {
+            "title": "Метка трансляции",
+            "text": "Подключите аккаунт владельца канала на ПК.\nПри желании добавьте краткое описание.\nНажмите во время эфира, чтобы поставить метку.\nНужное разрешение\nchannel:manage:broadcast"
+          },
+          "zh-Hans": {
+            "title": "直播标记",
+            "text": "在电脑上连接主播账号。\n可按需添加简短说明。\n直播时点按可添加标记。\n所需权限\nchannel:manage:broadcast"
+          }
+        }
       },
       "singleAction": true
     },
@@ -855,7 +1135,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Create Clip",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your broadcaster account on this PC.\nTap to request a clip.\nCheck Twitch for the finished clip.\nRequired permission\nclips:edit",
+        "translations": {
+          "ar": {
+            "title": "إنشاء مقطع",
+            "text": "اربط حساب البث بهذا الكمبيوتر.\nاضغط لطلب إنشاء مقطع.\nستجد المقطع في Twitch عند اكتماله.\nالصلاحية المطلوبة\nclips:edit"
+          },
+          "ru": {
+            "title": "Создать клип",
+            "text": "Подключите аккаунт владельца канала на ПК.\nНажмите, чтобы запросить создание клипа.\nГотовый клип ищите на Twitch.\nНужное разрешение\nclips:edit"
+          },
+          "zh-Hans": {
+            "title": "创建剪辑",
+            "text": "在电脑上连接主播账号。\n点按可请求创建剪辑。\n剪辑就绪后可在 Twitch 中查看。\n所需权限\nclips:edit"
+          }
+        }
       },
       "singleAction": true
     },
@@ -870,7 +1164,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Clip to Chat",
-        "text": "Requests a clip and shares its public URL once Twitch confirms it. If the request is pending after nine seconds, check Twitch."
+        "text": "Allow clip creation and chat posting.\nTap to create a clip.\nWhen Twitch confirms, the public link goes to chat.\nStill pending after 9 seconds? Check Twitch.",
+        "translations": {
+          "ar": {
+            "title": "مشاركة المقطع في الدردشة",
+            "text": "اسمح بإنشاء المقاطع والنشر في الدردشة.\nاضغط لإنشاء مقطع.\nيُنشر الرابط العام في الدردشة عند تأكيد Twitch.\nإن استمر الانتظار بعد 9 ثوانٍ، تحقّق من Twitch."
+          },
+          "ru": {
+            "title": "Клип в чат",
+            "text": "Разрешите создание клипов и отправку сообщений.\nНажмите, чтобы создать клип.\nПосле подтверждения Twitch в чат уйдёт публичная ссылка.\nЕсли через 9 секунд клип не готов, проверьте Twitch."
+          },
+          "zh-Hans": {
+            "title": "分享剪辑到聊天",
+            "text": "允许创建剪辑和发送聊天消息。\n点按可创建剪辑。\nTwitch 确认后会将公开链接发送到聊天。\n如果 9 秒后仍在等待，请到 Twitch 查看。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -885,7 +1193,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Open Recent Clip",
-        "text": "Opens the newest clip among up to 100 clips returned for the past day."
+        "text": "Tap to open the newest clip found.\nTwitch returns up to 100 clips from the last 24 hours.",
+        "translations": {
+          "ar": {
+            "title": "فتح أحدث مقطع",
+            "text": "اضغط لفتح أحدث مقطع ضمن النتائج.\nيعرض Twitch حتى 100 مقطع من آخر 24 ساعة."
+          },
+          "ru": {
+            "title": "Открыть последний клип",
+            "text": "Нажмите, чтобы открыть самый новый клип из найденных.\nПоиск охватывает до 100 клипов за последние 24 часа."
+          },
+          "zh-Hans": {
+            "title": "打开最近的剪辑",
+            "text": "点按可打开查询结果中最新的剪辑。\n最多查询过去 24 小时内的 100 个剪辑。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -925,7 +1247,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Timeout / Ban",
-        "text": "Use the exact login. The default timeout is one minute. Setting zero immediately bans this user when pressed."
+        "text": "Enter the exact login without @.\nThe default timeout is 60 seconds.\nWith 0 seconds, tapping immediately bans the user permanently.\nRequired permission\nmoderator:manage:banned_users",
+        "translations": {
+          "ar": {
+            "title": "كتم مؤقت أو حظر",
+            "text": "أدخل اسم المستخدم بدقة دون علامة @.\nمدة الكتم الافتراضية 60 ثانية.\nعند اختيار 0 ثانية، يُحظر المستخدم نهائيًا فور الضغط.\nالصلاحية المطلوبة\nmoderator:manage:banned_users"
+          },
+          "ru": {
+            "title": "Тайм-аут или блокировка",
+            "text": "Укажите точный логин без @.\nТайм-аут по умолчанию длится 60 секунд.\nПри значении 0 нажатие сразу заблокирует пользователя бессрочно.\nНужное разрешение\nmoderator:manage:banned_users"
+          },
+          "zh-Hans": {
+            "title": "禁言或封禁",
+            "text": "输入准确的用户名，去掉 @。\n默认禁言 60 秒。\n若设为 0 秒，点按会立即永久封禁该用户。\n所需权限\nmoderator:manage:banned_users"
+          }
+        }
       },
       "singleAction": true
     },
@@ -948,7 +1284,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Unban User",
-        "text": "Use Connect Twitch on this PC with a broadcaster user token. See the plugin README for action permissions."
+        "text": "Connect your broadcaster account on this PC.\nEnter the exact login without @.\nTap to lift the ban.\nRequired permission\nmoderator:manage:banned_users",
+        "translations": {
+          "ar": {
+            "title": "رفع الحظر",
+            "text": "اربط حساب البث بهذا الكمبيوتر.\nأدخل اسم المستخدم بدقة دون علامة @.\nاضغط لرفع الحظر.\nالصلاحية المطلوبة\nmoderator:manage:banned_users"
+          },
+          "ru": {
+            "title": "Разблокировка пользователя",
+            "text": "Подключите аккаунт владельца канала на ПК.\nУкажите точный логин без @.\nНажмите для снятия блокировки.\nНужное разрешение\nmoderator:manage:banned_users"
+          },
+          "zh-Hans": {
+            "title": "解除封禁",
+            "text": "在电脑上连接主播账号。\n输入准确的用户名，去掉 @。\n点按可解除封禁。\n所需权限\nmoderator:manage:banned_users"
+          }
+        }
       },
       "singleAction": true
     },
@@ -974,7 +1324,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Stream Alerts",
-        "text": "Tap to start or stop. Chat listens for !page and !join. All adds follows, subscriptions, cheers and rewards. The badge shows how many subscriptions succeeded."
+        "text": "Tap to start or stop alerts.\nChat only listens for !page and !join.\nAll adds follows, subscriptions, cheers and rewards.\nThe badge counts active event subscriptions.",
+        "translations": {
+          "ar": {
+            "title": "تنبيهات البث",
+            "text": "اضغط لتشغيل التنبيهات أو إيقافها.\nيرصد خيار الدردشة فقط الأمرين !page و!join.\nيشمل خيار الكل المتابعات والاشتراكات والتشجيعات والمكافآت.\nتُظهر الشارة عدد اشتراكات الأحداث المفعّلة."
+          },
+          "ru": {
+            "title": "Оповещения о трансляции",
+            "text": "Нажмите для запуска или остановки.\nВ режиме «Только чат» отслеживаются !page и !join.\nРежим «Все» добавляет фолловеров, подписки, Bits и награды.\nЗначок показывает число активных подписок на события."
+          },
+          "zh-Hans": {
+            "title": "直播提醒",
+            "text": "点按可开启或关闭提醒。\n“仅聊天”监听 !page 和 !join。\n“全部”还包括关注、订阅、加油和奖励兑换。\n角标显示已成功订阅的事件数量。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -1001,7 +1365,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Giveaway",
-        "text": "Start Stream Alerts with chat access. Open invites entries via !join. Close stops entries. Draw picks a random winner without replacement and posts it in chat."
+        "text": "Start Stream Alerts with chat access.\nOpening entries clears the previous list.\nViewers type !join to enter.\nClose entries and draw a random winner.\nThe winner is announced in chat and removed from the pool.",
+        "translations": {
+          "ar": {
+            "title": "السحب",
+            "text": "شغّل تنبيهات البث مع السماح بالوصول للدردشة.\nفتح باب المشاركة يمسح القائمة السابقة.\nيكتب المشاهدون !join للمشاركة.\nأغلق باب المشاركة واسحب فائزًا عشوائيًا.\nيُعلَن الفائز في الدردشة ويُستبعد من السحوبات التالية."
+          },
+          "ru": {
+            "title": "Розыгрыш",
+            "text": "Запустите оповещения с доступом к чату.\nНовый набор участников очистит старый список.\nДля участия зрители пишут !join в чате.\nЗакройте набор и выберите случайного победителя.\nИмя победителя появится в чате и исчезнет из списка."
+          },
+          "zh-Hans": {
+            "title": "抽奖",
+            "text": "开启直播提醒并允许访问聊天。\n开放报名将清空上一轮名单。\n观众输入 !join 即可参加。\n截止报名后，随机抽取一名中奖者。\n中奖者将在聊天中公布，并从候选名单中移除。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -1016,7 +1394,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Entry Count",
-        "text": "Shows unique !join entries still eligible for this giveaway. Entries stay in memory only."
+        "text": "Shows eligible viewers who entered with !join.\nEach login counts once.\nEntries are kept in memory only.",
+        "translations": {
+          "ar": {
+            "title": "عدد المشاركين",
+            "text": "يعرض عدد المؤهلين للسحب ممن كتبوا !join في الدردشة.\nيُحتسب كل حساب مرة واحدة.\nتُحفظ المشاركات في الذاكرة المؤقتة فقط."
+          },
+          "ru": {
+            "title": "Число участников",
+            "text": "Показаны участники, подавшие заявку через !join и ещё не выигравшие.\nКаждый логин учитывается один раз.\nСписок хранится только в оперативной памяти."
+          },
+          "zh-Hans": {
+            "title": "报名人数",
+            "text": "显示通过 !join 报名且仍有抽奖资格的人数。\n每个账号只计一次。\n报名记录仅保存在内存中。"
+          }
+        }
       },
       "singleAction": true
     }
