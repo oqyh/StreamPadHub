@@ -2,14 +2,15 @@
   "abi": 1,
   "id": "gkz.discord",
   "name": "Discord",
-  "version": "1.0.2",
+  "version": "1.0.17",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Discord",
   "restartOnInstall": false,
   "restartOnUpdate": false,
-  "description": "See your current room, adjust individual volume and mute, or disconnect a member with permission. Voice controls support desktop shortcuts and Windows playback.",
+  "description": "Connect Discord once. Control voice, calls and named channels with live status images or use individual pads.",
   "categoryImage": "images/headset.png",
   "packageFiles": [
+    "images/room-guide.gif",
     "images/camera.png",
     "images/chat.png",
     "images/headset.png",
@@ -21,18 +22,234 @@
     "README.md",
     "LICENSE.md",
     "PLUGIN-LICENSE.md",
-    "Third-party.txt"
-  ],
-  "footer": [
-    {
-      "label": "Setup",
-      "value": "In Hotkeys, use + Add to match Discord desktop → User Settings → Keybinds. Leave the Keybinds page before testing."
-    }
+    "Third-party.txt",
+    "images/room-step-1.gif",
+    "images/room-step-2.gif",
+    "images/room-step-3.gif",
+    "images/room-step-4.gif",
+    "images/room-step-5.gif",
+    "images/room-step-6.gif",
+    "images/room-step-7.gif",
+    "images/room-step-8.gif",
+    "images/connect.png",
+    "images/mic-on.png",
+    "images/mic-off.png",
+    "images/deafen-on.png",
+    "images/deafen-off.png",
+    "images/camera-on.png",
+    "images/camera-off.png",
+    "images/camera-na.png",
+    "images/share-on.png",
+    "images/share-off.png",
+    "images/share-na.png",
+    "images/disconnect-on.png",
+    "images/disconnect-off.png",
+    "images/disconnect-na.png"
   ],
   "actions": [
     {
+      "id": "desk-connect",
+      "name": "Connect Discord",
+      "image": "images/connect.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "holdHotkey": false,
+      "liveStatus": true,
+      "discordAccess": true,
+      "connectSetup": true,
+      "help": {
+        "title": "Connect Discord",
+        "image": "images/room-guide.gif",
+        "portal": true,
+        "text": "Open Discord on this PC.\nFollow the steps to connect all your Discord pads.",
+        "steps": [
+          {
+            "image": "images/room-step-1.gif",
+            "title": "Choose an application",
+            "note": "Open the Discord Developer Portal.\nSelect your app or click New Application.",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "اختيار تطبيق",
+                "note": "افتح بوابة مطوّري Discord.\nاختر تطبيقك أو اضغط على New Application."
+              },
+              "ru": {
+                "title": "Выбор приложения",
+                "note": "Откройте портал разработчиков Discord.\nВыберите приложение или нажмите New Application."
+              },
+              "zh-Hans": {
+                "title": "选择应用",
+                "note": "打开 Discord 开发者门户。\n选择已有应用，或点击 New Application。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-2.gif",
+            "title": "Create an application",
+            "note": "Skip this step if you already have an app.\nEnter a name.\nReview the terms and accept them if you agree.\nClick Create.",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "إنشاء تطبيق",
+                "note": "تخطَّ هذه الخطوة إذا كان لديك تطبيق.\nأدخل اسمًا.\nراجع الشروط واقبلها إن كنت موافقًا.\nاضغط على Create."
+              },
+              "ru": {
+                "title": "Создание приложения",
+                "note": "Есть приложение? Пропустите этот шаг.\nВведите название.\nПрочитайте условия и примите их, если согласны.\nНажмите Create."
+              },
+              "zh-Hans": {
+                "title": "创建应用",
+                "note": "如已有应用，请跳过此步。\n输入名称。\n阅读条款，如同意请勾选。\n点击 Create。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-3.gif",
+            "title": "OAuth2 settings",
+            "note": "Select OAuth2 in the sidebar.\nKeep your client secret private.",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "إعدادات OAuth2",
+                "note": "اختر OAuth2 من القائمة الجانبية.\nلا تشارك المفتاح السري للتطبيق مع أحد."
+              },
+              "ru": {
+                "title": "Настройки OAuth2",
+                "note": "Выберите OAuth2 в боковом меню.\nНикому не сообщайте секретный ключ приложения."
+              },
+              "zh-Hans": {
+                "title": "OAuth2 设置",
+                "note": "在侧栏中选择 OAuth2。\n请勿泄露应用密钥。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-4.gif",
+            "title": "Add a redirect",
+            "note": "Under Redirects, click Add Redirect.\nCopy the address below.",
+            "copy": "http://localhost",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "إضافة عنوان إعادة التوجيه",
+                "note": "في قسم Redirects، اضغط على Add Redirect.\nانسخ العنوان أدناه."
+              },
+              "ru": {
+                "title": "Добавление адреса перенаправления",
+                "note": "В разделе Redirects нажмите Add Redirect.\nСкопируйте адрес ниже."
+              },
+              "zh-Hans": {
+                "title": "添加重定向地址",
+                "note": "在 Redirects 下点击 Add Redirect。\n复制下方地址。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-5.gif",
+            "title": "Save the redirect",
+            "note": "Paste the address exactly as shown.\nClick Save Changes.",
+            "copy": "http://localhost",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "حفظ عنوان إعادة التوجيه",
+                "note": "الصق العنوان كما هو.\nاضغط على Save Changes."
+              },
+              "ru": {
+                "title": "Сохранение адреса",
+                "note": "Вставьте адрес без изменений.\nНажмите Save Changes."
+              },
+              "zh-Hans": {
+                "title": "保存重定向地址",
+                "note": "原样粘贴地址。\n点击 Save Changes。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-6.gif",
+            "title": "Copy your Application ID",
+            "note": "Open General Information.\nClick Copy under Application ID.",
+            "portal": true,
+            "translations": {
+              "ar": {
+                "title": "نسخ معرّف التطبيق",
+                "note": "افتح صفحة General Information.\nاضغط على Copy تحت Application ID."
+              },
+              "ru": {
+                "title": "Копирование ID приложения",
+                "note": "Откройте General Information.\nНажмите Copy под полем Application ID."
+              },
+              "zh-Hans": {
+                "title": "复制应用程序 ID",
+                "note": "打开 General Information。\n点击 Application ID 下方的 Copy。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-7.gif",
+            "title": "Connect in Stream Pad",
+            "note": "In Edit pad, open Connect Discord.\nPaste the Application ID.\nChoose Connect now or Save ID for later.",
+            "translations": {
+              "ar": {
+                "title": "الاتصال من Stream Pad",
+                "note": "في «تعديل الزر»، اختر «ربط Discord».\nالصق معرّف التطبيق.\nاختر «اتصال» الآن أو «حفظ المعرّف» للاتصال لاحقًا."
+              },
+              "ru": {
+                "title": "Подключение в Stream Pad",
+                "note": "В настройках кнопки нажмите «Подключить Discord».\nВставьте ID приложения.\nВыберите «Подключиться» или «Сохранить ID»."
+              },
+              "zh-Hans": {
+                "title": "在 Stream Pad 中连接",
+                "note": "在“编辑按键”中选择“连接 Discord”。\n粘贴应用程序 ID。\n点击“连接”，或选择“保存 ID”以便稍后连接。"
+              }
+            }
+          },
+          {
+            "image": "images/room-step-8.gif",
+            "title": "Allow access",
+            "note": "If Discord asks, select Authorize.\nAll Discord pads now share this connection.",
+            "translations": {
+              "ar": {
+                "title": "السماح بالوصول",
+                "note": "إذا ظهر طلب في Discord، اختر «تفويض».\nتستخدم جميع أزرار Discord الآن الاتصال نفسه."
+              },
+              "ru": {
+                "title": "Разрешение доступа",
+                "note": "При запросе в Discord нажмите «Авторизовать».\nДоступ общий для всех кнопок Discord."
+              },
+              "zh-Hans": {
+                "title": "允许访问",
+                "note": "如果 Discord 提示授权，请点击“授权”。\n现在所有 Discord 按键都共用此连接。"
+              }
+            }
+          }
+        ],
+        "translations": {
+          "ar": {
+            "title": "ربط Discord",
+            "text": "افتح Discord على هذا الكمبيوتر.\nاتبع الخطوات لربط جميع أزرار Discord."
+          },
+          "ru": {
+            "title": "Подключить Discord",
+            "text": "Откройте Discord на этом ПК.\nОдного подключения хватит для всех кнопок Discord."
+          },
+          "zh-Hans": {
+            "title": "连接 Discord",
+            "text": "在这台电脑上打开 Discord。\n按步骤完成连接，所有 Discord 按键即可共用。"
+          }
+        }
+      },
+      "footer": [
+        {
+          "label": "Developer Portal",
+          "url": "https://discord.com/developers/applications"
+        }
+      ]
+    },
+    {
       "id": "desk-voice",
-      "name": "Voice Controls",
+      "name": "Voice Control",
       "image": "images/mic.png",
       "useImageOnPad": true,
       "icon": "extension",
@@ -46,6 +263,16 @@
             "Vertical"
           ],
           "default": "Horizontal"
+        },
+        {
+          "key": "leave_mode",
+          "type": "select",
+          "label": "When pressing Disconnect",
+          "choices": [
+            "One press to leave",
+            "Ask before leaving"
+          ],
+          "default": "One press to leave"
         },
         {
           "key": "mute",
@@ -64,59 +291,120 @@
           "focused": "Ctrl+Shift+D"
         },
         {
-          "key": "talk",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        },
-        {
-          "key": "silence",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        },
-        {
           "key": "camera",
           "label": "Discord keybind",
           "type": "text",
           "default": "",
-          "shortcut": true
+          "shortcut": true,
+          "direct": true
         },
         {
           "key": "share",
           "label": "Discord keybind",
           "type": "text",
           "default": "",
-          "shortcut": true
+          "shortcut": true,
+          "direct": true
         },
         {
           "key": "disconnect",
           "label": "Discord keybind",
           "type": "text",
           "default": "",
-          "shortcut": true
+          "shortcut": true,
+          "direct": true
+        },
+        {
+          "key": "hold_action",
+          "label": "Hold pad to",
+          "type": "select",
+          "choices": [
+            "Off",
+            "Mute or unmute mic",
+            "Deafen or undeafen",
+            "Toggle camera",
+            "Toggle screen sharing"
+          ],
+          "default": "Off"
+        },
+        {
+          "key": "mic_indicator",
+          "label": "Microphone",
+          "type": "select",
+          "choices": [
+            "Always",
+            "On",
+            "Off",
+            "Hidden"
+          ],
+          "default": "Always"
+        },
+        {
+          "key": "share_indicator",
+          "label": "Screen share",
+          "type": "select",
+          "choices": [
+            "Always",
+            "On",
+            "Off",
+            "Hidden"
+          ],
+          "default": "On"
+        },
+        {
+          "key": "deafen_indicator",
+          "label": "Deafen",
+          "type": "select",
+          "choices": [
+            "Always",
+            "On",
+            "Off",
+            "Hidden"
+          ],
+          "default": "On"
+        },
+        {
+          "key": "indicator_order",
+          "label": "Indicator order",
+          "type": "select",
+          "choices": [
+            "mic,share,deafen",
+            "mic,deafen,share",
+            "share,mic,deafen",
+            "share,deafen,mic",
+            "deafen,mic,share",
+            "deafen,share,mic"
+          ],
+          "default": "mic,share,deafen"
         }
       ],
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Voice Controls",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. Speaker mute and playback volume use Windows audio. Hold to talk or mute, then release."
+        "title": "Voice Control",
+        "text": "Tap the pad to open call controls.\nUse the slider to adjust Discord volume.\nSet indicators and hold actions in Edit pad.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالصوت",
+            "text": "اضغط على الزر لعرض عناصر التحكم بالمكالمة.\nحرّك شريط التمرير لضبط مستوى صوت Discord.\nاضبط المؤشرات وإجراء الضغط المطوّل في «تعديل الزر»."
+          },
+          "ru": {
+            "title": "Управление звуком",
+            "text": "Нажмите кнопку, чтобы открыть панель звонка.\nНастройте громкость Discord ползунком.\nВ настройках кнопки выберите индикаторы.\nЗадайте действие при удержании."
+          },
+          "zh-Hans": {
+            "title": "语音控制",
+            "text": "点按按键，打开通话控制面板。\n拖动滑块调节 Discord 音量。\n在“编辑按键”中设置指示器和长按操作。"
+          }
+        }
       },
       "controls": [
         {
           "kind": "appVolume",
           "label": "Discord volume",
           "icon": "volume",
-          "hotkeyId": "playback"
-        },
-        {
-          "kind": "appMute",
-          "label": "Speaker mute",
-          "icon": "volume",
-          "hotkeyId": "speaker"
+          "hotkeyId": "playback",
+          "voiceAccess": true
         },
         {
           "action": "mute",
@@ -127,7 +415,9 @@
             "mode": "$mute"
           },
           "hotkeyId": "mute",
-          "keyField": "mute"
+          "keyField": "mute",
+          "statusIcon": "mic",
+          "holdChoice": "Mute or unmute mic"
         },
         {
           "action": "deafen",
@@ -138,29 +428,9 @@
             "mode": "$deafen"
           },
           "hotkeyId": "deafen",
-          "keyField": "deafen"
-        },
-        {
-          "action": "talk",
-          "kind": "hold",
-          "label": "Hold to talk",
-          "icon": "broadcast",
-          "map": {
-            "mode": "$talk"
-          },
-          "hotkeyId": "talk",
-          "keyField": "talk"
-        },
-        {
-          "action": "silence",
-          "kind": "hold",
-          "label": "Hold to mute",
-          "icon": "mute",
-          "map": {
-            "mode": "$silence"
-          },
-          "hotkeyId": "silence",
-          "keyField": "silence"
+          "keyField": "deafen",
+          "statusIcon": "headset",
+          "holdChoice": "Deafen or undeafen"
         },
         {
           "action": "camera",
@@ -171,7 +441,8 @@
             "mode": "$camera"
           },
           "hotkeyId": "camera",
-          "keyField": "camera"
+          "keyField": "camera",
+          "holdChoice": "Toggle camera"
         },
         {
           "action": "share",
@@ -182,31 +453,76 @@
             "mode": "$share"
           },
           "hotkeyId": "share",
-          "keyField": "share"
+          "keyField": "share",
+          "shareScreen": true,
+          "holdChoice": "Toggle screen sharing"
         },
         {
           "action": "disconnect",
-          "kind": "confirm",
+          "kind": "button",
           "label": "Disconnect",
           "icon": "leave",
           "map": {
             "mode": "$disconnect"
           },
           "hotkeyId": "disconnect",
-          "keyField": "disconnect"
+          "keyField": "disconnect",
+          "leaveCall": true,
+          "confirmFrom": "leave_mode"
         }
       ],
-      "mixerApp": "Discord.exe"
+      "mixerApp": "Discord.exe",
+      "statusIcon": "mic",
+      "voiceIndicators": true,
+      "connectionAction": "desk-connect",
+      "discordAccess": true
     },
     {
       "id": "desk-room",
       "name": "Room Control",
       "icon": "extension",
       "image": "images/headset.png",
-      "fields": [],
+      "fields": [
+        {
+          "key": "hold_to_mute",
+          "type": "checkbox",
+          "label": "Hold a member to mute or unmute them",
+          "default": "true"
+        },
+        {
+          "key": "show_speakers",
+          "type": "checkbox",
+          "label": "Show who’s speaking",
+          "default": "true"
+        },
+        {
+          "key": "hold_action",
+          "label": "Hold pad to",
+          "type": "select",
+          "choices": [
+            "Off",
+            "Mute or unmute everyone for me"
+          ],
+          "default": "Off"
+        }
+      ],
       "help": {
         "title": "Room Control",
-        "text": "Connect Discord on this PC using an authorized Discord RPC application. Join a voice room, select a member, then adjust personal volume or mute. Disconnect removes someone from voice only. It needs moderator access and confirmation."
+        "text": "Join a Discord voice channel.\nTap a name to adjust volume.\nHold to mute or unmute that person for yourself.\nYou can turn this gesture off in Edit pad.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالغرفة",
+            "text": "انضم إلى قناة صوتية في Discord.\nاضغط على اسم العضو لضبط مستوى صوته.\nاضغط مطوّلًا لكتم صوته لديك أو إعادته.\nيمكنك تعطيل الضغط المطوّل في «تعديل الزر»."
+          },
+          "ru": {
+            "title": "Управление комнатой",
+            "text": "Войдите в голосовой канал Discord.\nНажмите на имя, чтобы настроить громкость.\nУдерживайте имя, чтобы отключить или вернуть звук у себя.\nЭту функцию можно отключить в настройках кнопки."
+          },
+          "zh-Hans": {
+            "title": "房间控制",
+            "text": "加入 Discord 语音频道。\n点按成员姓名可调节音量。\n长按可将该成员静音或取消静音，仅对你生效。\n可在“编辑按键”中关闭长按功能。"
+          }
+        }
       },
       "useImageOnPad": true,
       "liveStatus": true,
@@ -215,12 +531,15 @@
         {
           "kind": "memberVolume",
           "label": "Volume",
-          "icon": "volume"
+          "icon": "volume",
+          "roomAccess": true
         },
         {
           "kind": "memberMute",
           "label": "Mute for me",
-          "icon": "mute"
+          "holdFrom": "hold_to_mute",
+          "icon": "mute",
+          "holdChoice": "Mute or unmute everyone for me"
         },
         {
           "kind": "memberDisconnect",
@@ -228,37 +547,10 @@
           "icon": "leave",
           "confirm": true
         }
-      ]
-    },
-    {
-      "id": "connect",
-      "name": "Connect Discord",
-      "icon": "extension",
-      "image": "images/live.png",
-      "fields": [],
-      "help": {
-        "title": "Connect Discord",
-        "text": "On the PC, save an authorized Discord application ID and RPC OAuth access token. See the README for Discord access and required scopes."
-      },
-      "useImageOnPad": true,
-      "liveStatus": true,
-      "holdHotkey": false,
-      "setup": true
-    },
-    {
-      "id": "moderator",
-      "name": "Connect moderation",
-      "icon": "extension",
-      "image": "images/stop.png",
-      "fields": [],
-      "help": {
-        "title": "Connect moderation",
-        "text": "Optional. Use a dedicated bot installed in the server, with Move Members. Only its operator should configure the bot token on this PC. Never distribute a bot token."
-      },
-      "useImageOnPad": true,
-      "liveStatus": true,
-      "holdHotkey": false,
-      "setup": true
+      ],
+      "liveSpeakers": true,
+      "connectionAction": "desk-connect",
+      "discordAccess": true
     },
     {
       "id": "desk-channels",
@@ -269,23 +561,194 @@
       "fields": [
         {
           "key": "target",
-          "label": "Server ID",
+          "label": "Legacy server ID",
           "type": "text",
-          "required": true,
           "default": ""
         },
         {
           "key": "value",
-          "label": "Text channel ID",
+          "label": "Channel 1",
           "type": "text",
-          "required": true,
+          "default": ""
+        },
+        {
+          "key": "name1",
+          "label": "Name 1",
+          "type": "text",
           "default": ""
         },
         {
           "key": "extra",
-          "label": "Voice channel ID",
+          "label": "Channel 2",
           "type": "text",
-          "required": true,
+          "default": ""
+        },
+        {
+          "key": "name2",
+          "label": "Name 2",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room3",
+          "label": "Channel 3",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name3",
+          "label": "Name 3",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room4",
+          "label": "Channel 4",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name4",
+          "label": "Name 4",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room5",
+          "label": "Channel 5",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name5",
+          "label": "Name 5",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room6",
+          "label": "Channel 6",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name6",
+          "label": "Name 6",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room7",
+          "label": "Channel 7",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name7",
+          "label": "Name 7",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room8",
+          "label": "Channel 8",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name8",
+          "label": "Name 8",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room9",
+          "label": "Channel 9",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name9",
+          "label": "Name 9",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room10",
+          "label": "Channel 10",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name10",
+          "label": "Name 10",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room11",
+          "label": "Channel 11",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name11",
+          "label": "Name 11",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room12",
+          "label": "Channel 12",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name12",
+          "label": "Name 12",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room13",
+          "label": "Channel 13",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name13",
+          "label": "Name 13",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room14",
+          "label": "Channel 14",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name14",
+          "label": "Name 14",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "room15",
+          "label": "Channel 15",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "name15",
+          "label": "Name 15",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "ask_channels",
+          "label": "Channels that ask first",
+          "type": "text",
           "default": ""
         }
       ],
@@ -293,30 +756,248 @@
       "holdHotkey": false,
       "help": {
         "title": "Channel Switcher",
-        "text": "Copy the server, text channel and voice channel IDs using Discord Developer Mode. Discord handles the links and any join prompts."
+        "text": "Paste a text or voice channel ID in each row.\nChoose One tap or Ask first for each channel.\nDrag rows to reorder them.\nSelect Apply settings.",
+        "translations": {
+          "ar": {
+            "title": "التنقل بين القنوات",
+            "text": "الصق معرّف قناة نصية أو صوتية في كل صف.\nاختر «ضغطة واحدة» أو «تأكيد أولاً» لكل قناة.\nاسحب الصفوف لتغيير ترتيبها.\nاختر «تطبيق الإعدادات»."
+          },
+          "ru": {
+            "title": "Переключение каналов",
+            "text": "Вставьте по одному ID канала в каждую строку.\nДля каждого канала выберите «Сразу» или «Спросить».\nПоменяйте порядок, перетаскивая строки.\nНажмите «Применить настройки»."
+          },
+          "zh-Hans": {
+            "title": "切换频道",
+            "text": "每行粘贴一个文字或语音频道的 ID。\n为每个频道选择“一键切换”或“先确认”。\n拖动行调整顺序。\n点击“应用设置”。"
+          }
+        }
       },
       "controls": [
         {
           "action": "channel",
           "kind": "button",
-          "label": "Text channel",
+          "label": "Channel 1",
           "icon": "chat",
           "map": {
             "target": "$target",
             "value": "$value"
           },
-          "hotkeyId": "channel"
+          "hotkeyId": "channel",
+          "labelFrom": "name1",
+          "requires": "value",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
         },
         {
-          "action": "voice",
+          "action": "channel",
           "kind": "button",
-          "label": "Voice channel",
+          "label": "Channel 2",
           "icon": "headset",
           "map": {
             "target": "$target",
             "value": "$extra"
           },
-          "hotkeyId": "voice"
+          "hotkeyId": "voice",
+          "labelFrom": "name2",
+          "requires": "extra",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels",
+          "legacyChannelType": "voice"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 3",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room3"
+          },
+          "hotkeyId": "channel3",
+          "labelFrom": "name3",
+          "requires": "room3",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 4",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room4"
+          },
+          "hotkeyId": "channel4",
+          "labelFrom": "name4",
+          "requires": "room4",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 5",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room5"
+          },
+          "hotkeyId": "channel5",
+          "labelFrom": "name5",
+          "requires": "room5",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 6",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room6"
+          },
+          "hotkeyId": "channel6",
+          "labelFrom": "name6",
+          "requires": "room6",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 7",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room7"
+          },
+          "hotkeyId": "channel7",
+          "labelFrom": "name7",
+          "requires": "room7",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 8",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room8"
+          },
+          "hotkeyId": "channel8",
+          "labelFrom": "name8",
+          "requires": "room8",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 9",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room9"
+          },
+          "hotkeyId": "channel9",
+          "labelFrom": "name9",
+          "requires": "room9",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 10",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room10"
+          },
+          "hotkeyId": "channel10",
+          "labelFrom": "name10",
+          "requires": "room10",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 11",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room11"
+          },
+          "hotkeyId": "channel11",
+          "labelFrom": "name11",
+          "requires": "room11",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 12",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room12"
+          },
+          "hotkeyId": "channel12",
+          "labelFrom": "name12",
+          "requires": "room12",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 13",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room13"
+          },
+          "hotkeyId": "channel13",
+          "labelFrom": "name13",
+          "requires": "room13",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 14",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room14"
+          },
+          "hotkeyId": "channel14",
+          "labelFrom": "name14",
+          "requires": "room14",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
+        },
+        {
+          "action": "channel",
+          "kind": "button",
+          "label": "Channel 15",
+          "icon": "chat",
+          "map": {
+            "target": "$target",
+            "value": "$room15"
+          },
+          "hotkeyId": "channel15",
+          "labelFrom": "name15",
+          "requires": "room15",
+          "channelSlot": true,
+          "confirmFrom": "ask_channels"
         },
         {
           "action": "open",
@@ -326,7 +1007,313 @@
           "map": {},
           "hotkeyId": "open"
         }
-      ]
+      ],
+      "discordAccess": true,
+      "channelHold": true,
+      "connectionAction": "desk-connect"
+    },
+    {
+      "id": "mute",
+      "name": "Mute / unmute mic",
+      "image": "images/mic.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": false,
+      "holdHotkey": false,
+      "help": {
+        "title": "Mute / unmute mic",
+        "text": "Tap to mute your microphone.\nTap again to unmute.\nThe ON image means your mic is open.",
+        "translations": {
+          "ar": {
+            "title": "كتم الميكروفون أو تشغيله",
+            "text": "اضغط لكتم الميكروفون.\nاضغط مرة أخرى لإلغاء الكتم.\nتظهر صورة التشغيل عندما يكون الميكروفون مفتوحًا."
+          },
+          "ru": {
+            "title": "Микрофон",
+            "text": "Нажмите, чтобы выключить микрофон.\nНажмите ещё раз, чтобы включить его.\nЗначок «ВКЛ.» означает, что микрофон включён."
+          },
+          "zh-Hans": {
+            "title": "麦克风静音",
+            "text": "点按可将麦克风静音。\n再次点按可取消静音。\n显示开启图标时，麦克风未静音。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Voice",
+      "toggle": true,
+      "discordAccess": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "panelInputs": [
+        "mode"
+      ],
+      "stateImages": {
+        "label": "Mic",
+        "on": "images/mic-on.png",
+        "off": "images/mic-off.png"
+      }
+    },
+    {
+      "id": "deafen",
+      "name": "Deafen / undeafen",
+      "image": "images/headset.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": false,
+      "holdHotkey": false,
+      "help": {
+        "title": "Deafen / undeafen",
+        "text": "Tap to stop hearing the call.\nTap again to listen.\nThe ON image means call audio is muted.",
+        "translations": {
+          "ar": {
+            "title": "تعطيل السماع أو إعادته",
+            "text": "اضغط لإيقاف سماع المكالمة.\nاضغط مرة أخرى لسماعها.\nتظهر صورة التشغيل عندما يكون صوت المكالمة مكتومًا."
+          },
+          "ru": {
+            "title": "Звук звонка",
+            "text": "Нажмите, чтобы отключить звук звонка.\nНажмите ещё раз, чтобы слышать участников.\nЗначок «ВКЛ.» означает, что звук отключён."
+          },
+          "zh-Hans": {
+            "title": "耳机静音",
+            "text": "点按可将通话声音静音。\n再次点按可恢复声音。\n显示开启图标时，你听不到通话声音。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Voice",
+      "toggle": true,
+      "discordAccess": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "panelInputs": [
+        "mode"
+      ],
+      "stateImages": {
+        "label": "Deafen",
+        "on": "images/deafen-on.png",
+        "off": "images/deafen-off.png"
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Toggle camera",
+      "image": "images/camera.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": false,
+      "holdHotkey": false,
+      "help": {
+        "title": "Toggle camera",
+        "text": "Join a Discord call.\nSelect a working camera in Discord.\nTap to turn the camera on or off.",
+        "translations": {
+          "ar": {
+            "title": "تشغيل الكاميرا أو إيقافها",
+            "text": "انضم إلى مكالمة في Discord.\nاختر كاميرا تعمل في إعدادات Discord.\nاضغط لتشغيل الكاميرا أو إيقافها."
+          },
+          "ru": {
+            "title": "Включение и выключение камеры",
+            "text": "Присоединитесь к звонку в Discord.\nВыберите камеру в настройках Discord.\nНажмите, чтобы включить или выключить камеру."
+          },
+          "zh-Hans": {
+            "title": "开关摄像头",
+            "text": "加入 Discord 通话。\n在 Discord 中选择可用的摄像头。\n点按即可打开或关闭摄像头。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Call",
+      "toggle": true,
+      "discordAccess": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "panelInputs": [
+        "mode"
+      ],
+      "stateImages": {
+        "label": "Camera",
+        "on": "images/camera-on.png",
+        "off": "images/camera-off.png",
+        "unavailable": "images/camera-na.png"
+      }
+    },
+    {
+      "id": "share",
+      "name": "Share screen",
+      "image": "images/live.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [],
+      "liveStatus": false,
+      "holdHotkey": false,
+      "help": {
+        "title": "Share screen",
+        "text": "Tap during a call to start sharing.\nChoose a screen or window in Discord if prompted.\nTap again to stop sharing.",
+        "translations": {
+          "ar": {
+            "title": "مشاركة الشاشة",
+            "text": "اضغط أثناء المكالمة لبدء المشاركة.\nاختر شاشة أو نافذة إذا طلب منك Discord ذلك.\nاضغط مرة أخرى لإيقاف المشاركة."
+          },
+          "ru": {
+            "title": "Показ экрана",
+            "text": "Нажмите во время звонка, чтобы начать показ.\nЕсли Discord предложит, выберите экран или окно.\nНажмите ещё раз, чтобы завершить показ."
+          },
+          "zh-Hans": {
+            "title": "共享屏幕",
+            "text": "通话时点按可开始共享。\n如果 Discord 提示，请选择屏幕或窗口。\n再次点按可停止共享。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Call",
+      "discordAccess": true,
+      "toggle": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "panelInputs": [
+        "mode"
+      ],
+      "stateImages": {
+        "label": "Screen share",
+        "on": "images/share-on.png",
+        "off": "images/share-off.png",
+        "unavailable": "images/share-na.png"
+      }
+    },
+    {
+      "id": "disconnect",
+      "name": "Leave call",
+      "image": "images/stop.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "leave_mode",
+          "type": "select",
+          "label": "When pressing Disconnect",
+          "choices": [
+            "One press to leave",
+            "Ask before leaving"
+          ],
+          "default": "One press to leave"
+        }
+      ],
+      "liveStatus": false,
+      "holdHotkey": false,
+      "help": {
+        "title": "Leave call",
+        "text": "Tap to leave the call immediately.\nFor confirmation, choose Ask before leaving.\nSelect Apply settings to save.",
+        "translations": {
+          "ar": {
+            "title": "مغادرة المكالمة",
+            "text": "اضغط لمغادرة المكالمة الحالية.\nلطلب التأكيد، اختر «طلب التأكيد قبل المغادرة».\nاختر «تطبيق الإعدادات» للحفظ."
+          },
+          "ru": {
+            "title": "Выйти из звонка",
+            "text": "Нажмите, чтобы выйти из звонка.\nДля подтверждения выберите «С подтверждением».\nНажмите «Применить настройки»."
+          },
+          "zh-Hans": {
+            "title": "退出通话",
+            "text": "点按可退出当前通话。\n如需先确认，请选择“离开前询问”。\n点击“应用设置”保存。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Call",
+      "toggle": true,
+      "discordAccess": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "panelInputs": [
+        "mode"
+      ],
+      "stateImages": {
+        "label": "Call",
+        "on": "images/disconnect-on.png",
+        "off": "images/disconnect-off.png",
+        "unavailable": "images/disconnect-na.png"
+      },
+      "confirmAction": {
+        "field": "leave_mode",
+        "equals": "Ask before leaving",
+        "title": "Leave call?",
+        "accept": "Leave call"
+      },
+      "pressOnly": true
+    },
+    {
+      "id": "channel",
+      "name": "Open channel",
+      "image": "images/chat.png",
+      "useImageOnPad": true,
+      "icon": "extension",
+      "fields": [
+        {
+          "key": "target",
+          "label": "Server ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "Channel ID",
+          "type": "text",
+          "required": true,
+          "default": ""
+        },
+        {
+          "key": "extra",
+          "type": "text",
+          "label": "Channel name",
+          "default": ""
+        },
+        {
+          "key": "join_mode",
+          "type": "select",
+          "label": "When pressed",
+          "choices": [
+            "One tap",
+            "Ask first"
+          ],
+          "default": "One tap"
+        }
+      ],
+      "liveStatus": true,
+      "holdHotkey": false,
+      "help": {
+        "title": "Open channel",
+        "text": "Enable Developer Mode in Discord.\nRight-click the text or voice channel.\nSelect Copy Channel ID.\nPaste the ID in Stream Pad and check the name.\nSelect Apply settings.",
+        "translations": {
+          "ar": {
+            "title": "فتح قناة",
+            "text": "فعّل وضع المطوّر في Discord.\nانقر على القناة بزر الفأرة الأيمن.\nاختر «نسخ معرّف القناة».\nالصق المعرّف في Stream Pad.\nتحقق من اسم القناة واختر «تطبيق الإعدادات»."
+          },
+          "ru": {
+            "title": "Открыть канал",
+            "text": "Включите режим разработчика в Discord.\nНажмите на канал правой кнопкой мыши.\nВыберите «Копировать ID канала».\nВставьте ID в Stream Pad и проверьте название.\nНажмите «Применить настройки»."
+          },
+          "zh-Hans": {
+            "title": "打开频道",
+            "text": "在 Discord 中启用开发者模式。\n右键点击文字或语音频道。\n选择“复制频道 ID”。\n将 ID 粘贴到 Stream Pad 并确认频道名称。\n点击“应用设置”。"
+          }
+        }
+      },
+      "singleAction": true,
+      "singleGroup": "Channels",
+      "channelInput": "auto",
+      "discordAccess": true,
+      "connectionAction": "desk-connect",
+      "needsConnection": true,
+      "legacyVoiceAction": "voice",
+      "pressOnly": true,
+      "confirmAction": {
+        "field": "join_mode",
+        "equals": "Ask first",
+        "title": "Open channel?",
+        "accept": "Open channel"
+      }
     },
     {
       "id": "open",
@@ -339,265 +1326,24 @@
       "holdHotkey": false,
       "help": {
         "title": "Open Discord",
-        "text": "Opens the installed Discord desktop client using its registered link."
-      },
-      "singleAction": true
-    },
-    {
-      "id": "mute",
-      "name": "Toggle Mute",
-      "image": "images/mic.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true,
-          "focused": "Ctrl+Shift+M"
+        "text": "Tap to launch Discord on this PC.\nNo connection setup is needed.",
+        "translations": {
+          "ar": {
+            "title": "فتح Discord",
+            "text": "اضغط لفتح Discord على هذا الكمبيوتر.\nلا يلزم إعداد الاتصال."
+          },
+          "ru": {
+            "title": "Открыть Discord",
+            "text": "Нажмите, чтобы запустить Discord на этом ПК.\nНастраивать подключение не нужно."
+          },
+          "zh-Hans": {
+            "title": "打开 Discord",
+            "text": "点按即可在这台电脑上打开 Discord。\n无需设置连接。"
+          }
         }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Toggle Mute",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. The action must have a matching binding in your desktop client."
       },
       "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "deafen",
-      "name": "Toggle Deafen",
-      "image": "images/headset.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true,
-          "focused": "Ctrl+Shift+D"
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Toggle Deafen",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. With Discord focused, unassigned Mic mute and Deafen use Ctrl+Shift+M and Ctrl+Shift+D. The action must have a matching binding in your desktop client."
-      },
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "talk",
-      "name": "Push to Talk",
-      "image": "images/mic.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Push to Talk",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "momentary": true,
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "silence",
-      "name": "Push to Mute",
-      "image": "images/volume.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Push to Mute",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "momentary": true,
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "camera",
-      "name": "Camera Shortcut",
-      "image": "images/camera.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Camera Shortcut",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "share",
-      "name": "Stream Shortcut",
-      "image": "images/live.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Stream Shortcut",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "disconnect",
-      "name": "Disconnect Shortcut",
-      "image": "images/stop.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Disconnect Shortcut",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "overlay",
-      "name": "Overlay Shortcut",
-      "image": "images/studio.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "mode",
-          "label": "Discord keybind",
-          "type": "text",
-          "default": "",
-          "shortcut": true
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Overlay Shortcut",
-        "text": "Use Hotkeys → + Add → Send to Discord. Record the same shortcut in Discord desktop → User Settings → Keybinds. Close that page before testing. Use a different key for a Stream Pad trigger. The action must have a matching binding in your desktop client."
-      },
-      "singleAction": true,
-      "keyField": "mode"
-    },
-    {
-      "id": "channel",
-      "name": "Open Text Channel",
-      "image": "images/chat.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "target",
-          "label": "Server ID",
-          "type": "text",
-          "required": true,
-          "default": ""
-        },
-        {
-          "key": "value",
-          "label": "Channel ID",
-          "type": "text",
-          "required": true,
-          "default": ""
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Open Text Channel",
-        "text": "Enable Developer Mode in Discord. Copy the server ID and channel ID. Discord decides whether to join or show the channel."
-      },
-      "singleAction": true
-    },
-    {
-      "id": "voice",
-      "name": "Open Voice Channel",
-      "image": "images/headset.png",
-      "useImageOnPad": true,
-      "icon": "extension",
-      "fields": [
-        {
-          "key": "target",
-          "label": "Server ID",
-          "type": "text",
-          "required": true,
-          "default": ""
-        },
-        {
-          "key": "value",
-          "label": "Channel ID",
-          "type": "text",
-          "required": true,
-          "default": ""
-        }
-      ],
-      "liveStatus": true,
-      "holdHotkey": false,
-      "help": {
-        "title": "Open Voice Channel",
-        "text": "Enable Developer Mode in Discord. Copy the server ID and channel ID. Discord decides whether to join or show the channel."
-      },
-      "singleAction": true
+      "singleGroup": "Desktop"
     }
   ]
 }

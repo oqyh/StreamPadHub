@@ -1,4 +1,4 @@
-# GoldKingZ Software License v1.0
+# GoldKingZ Software License v1.1
 
 Copyright © 2026 GoldKingZ (oqyh). All rights reserved.
 
@@ -23,15 +23,17 @@ In this table, “your” refers to GoldKingZ (oqyh), the creator of Stream Pad.
 
 ## Scope and permission to use
 
-This license covers the original GoldKingZ material in Stream Pad, StreamPadHub and the VoiceMeeter plugin for Stream Pad. It includes the application, Hub tools, documentation, original artwork and any source GoldKingZ makes available under this license. Separate terms apply to the developer kit and third-party components.
+This license covers original work by GoldKingZ in Stream Pad, StreamPadHub and all official Stream Pad plugins that GoldKingZ releases under this license. It covers the application, Hub tools, plugin code and binaries, documentation, original icons, animations and other artwork.
+
+The Plugin Developer License governs the SDK and starter materials it lists. Independent plugins and third-party components keep their own licenses. Listing a plugin in StreamPadHub does not transfer ownership to GoldKingZ.
 
 GoldKingZ grants you a worldwide, non-exclusive, royalty-free, non-transferable license to download, install, back up and run official copies on devices you own or control. You may use them for gaming, streaming, work and monetized content. You may display the interface in videos, screenshots, reviews and tutorials. You may share links to official downloads, report issues and suggest improvements.
 
-You may read publicly shared source and make private copies for study, review and local testing. You may compile the published plugin for your own use. The permissions GitHub grants users through its service, including viewing and forking public repositories, remain in effect. Posting source publicly grants no additional permission to republish or sell it elsewhere.
+You may read publicly shared source and make private copies for study, review and local testing. You may compile the published source of official GoldKingZ plugins for your own use. The permissions GitHub grants users through its service, including viewing and forking public repositories, remain in effect. Posting source publicly grants no additional permission to republish or sell it elsewhere.
 
 ## Plugins, profiles and artwork
 
-You may create and distribute your own independent plugins. The GoldKingZ Plugin Developer License v1.0 specifies which SDK files, examples and build scripts you may reuse. All rights to your own contributions remain yours. You may describe compatibility with Stream Pad accurately.
+You may create and distribute your own independent plugins. The GoldKingZ Plugin Developer License v1.1 specifies which SDK files, examples and build scripts you may reuse. All rights to your own contributions remain yours. You may describe compatibility with Stream Pad accurately.
 
 You may customize boards, create personal backups and transfer profiles between your own devices. You may share profiles containing material you own or have permission to distribute. A profile can include plugin binaries, artwork and imported media. Check its contents before sharing. The appearance of a GoldKingZ icon in a stream is allowed. Extracting or redistributing original icons or animations, separately or bundled with a profile, is prohibited.
 

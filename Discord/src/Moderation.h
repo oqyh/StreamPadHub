@@ -1,6 +1,4 @@
 #pragma once
-// Voice disconnect only. Check both principals, the channel and both live
-// voice states immediately before sending the one allowed member edit.
 #define VOICE_MOVE (1ULL<<24)
 #define VOICE_JOIN (1ULL<<20)
 #define SEE_ROOM   (1ULL<<10)
@@ -38,6 +36,7 @@ static int moderation(Job *j,const char *guild,const char *channel,const char *t
     int allowed=0;
     if(!readSecret(BOT_KEY,bot)||!readSecret(RPC_KEY,auth))goto end;
     char *access=strchr(auth,':');if(!access)goto end;
+    char *expiry=strchr(access+1,':');if(expiry)*expiry=0;
     me=http(j,L"discord.com",L"GET","/api/v10/users/@me",access+1,"",NULL);
     if(!me||!eq(str(me,"id"),selfId))goto end;
 #define BOTGET(path) httpAuth("Bot",j,L"discord.com",L"GET",path,bot,"",NULL)

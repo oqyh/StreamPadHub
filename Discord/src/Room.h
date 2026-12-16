@@ -5,13 +5,30 @@ static SRWLOCK rosterLock=SRWLOCK_INIT,sessionLock=SRWLOCK_INIT;
 static char snapshot[SP_PANEL_CAPACITY];
 static unsigned long long validUntil,permissionCheck;
 static int canMove;
-typedef struct {char id[24];int key;} Person;
+typedef struct {char id[24];int key;char name[97],picture[36],avatarGuild[24];int defaultAvatar;} Person;
 typedef struct {Person people[128];int count;char channel[24],guild[24];} Roster;
 static Roster roster;
 static unsigned serial;
+#ifdef LIVE_SPEAKERS
+#include "Speakers.h"
+#endif
 static void clearMembers(void){
+#ifdef LIVE_SPEAKERS
+    talkers.count=0;talkers.refresh=0;publishActive(1);
+#endif
     AcquireSRWLockExclusive(&rosterLock);*snapshot=0;validUntil=0;ReleaseSRWLockExclusive(&rosterLock);
     memset(&roster,0,sizeof(roster));canMove=0;permissionCheck=0;
+}
+static void roomStatus(const char *access,const char *message){
+    clearMembers();
+    cJSON *data=cJSON_CreateObject();putS(data,"access",access);putS(data,"hint",message);
+    char *text=cJSON_PrintUnformatted(data);drop(data);
+    AcquireSRWLockExclusive(&rosterLock);
+    if(text&&strlen(text)<sizeof(snapshot)){
+        strcpy(snapshot,text);
+        validUntil=GetTickCount64()+(eq(access,"authorizing")?115000:9500);
+    }
+    ReleaseSRWLockExclusive(&rosterLock);cJSON_free(text);
 }
 static void memberSnapshot(StreamPadPanelEvent *event){
     AcquireSRWLockShared(&rosterLock);
@@ -40,12 +57,13 @@ static void shortText(cJSON *o,const char *key,const char *text){
 static void publishRoom(Job *j,cJSON *r){
     const char *channel=str(r,"id"),*guild=str(r,"guild_id");
     if(!snow(channel)||!cJSON_IsArray(get(r,"voice_states"))){
-        clearMembers();note(j,cJSON_IsNull(r)?"Join a voice room in Discord.":"Voice members unavailable.");return;
+        note(j,cJSON_IsNull(r)?"Join a voice channel in Discord.":"Voice members unavailable.");
+        roomStatus("ready",j->note);return;
     }
     if(!eq(channel,roster.channel)||!eq(guild,roster.guild))clearMembers();
     Roster next={0};strcpy(next.channel,channel);if(snow(guild))strcpy(next.guild,guild);
     cJSON *data=cJSON_CreateObject(),*members=cJSON_AddArrayToObject(data,"members"),*v;
-    shortText(data,"name",*str(r,"name")?str(r,"name"):"Voice room");
+    putS(data,"access","ready");shortText(data,"name",*str(r,"name")?str(r,"name"):"Voice room");
     int total=0;
     cJSON_ArrayForEach(v,get(r,"voice_states")){
         const char *id=memberId(v);if(!snow(id))continue;
@@ -56,8 +74,15 @@ static void publishRoom(Job *j,cJSON *r){
         cJSON *o=cJSON_CreateObject(),*state=get(v,"voice_state"),*u=get(v,"user");
         cJSON_AddItemToArray(members,o);
         const char *nick=str(v,"nick");
-        if(!*nick)nick=str(u,"global_name");if(!*nick)nick=str(u,"username");
+        if(!*nick)nick=str(u,"global_name");
+        if(!*nick)nick=str(u,"username");
         shortText(o,"name",*nick?nick:"Member");
+#ifdef LIVE_SPEAKERS
+        snprintf(member->name,sizeof(member->name),"%s",str(o,"name"));
+        readAvatar(member,v,guild);
+        avatarFields(o,member);
+        putB(o,"talking",speakingIndex(id)>=0);
+#endif
         putN(o,"key",member->key);putB(o,"self",eq(id,selfId));
         putB(o,"silent",flag(state,"self_mute")||flag(state,"mute"));
         putB(o,"deaf",flag(state,"self_deaf")||flag(state,"deaf"));
@@ -66,7 +91,13 @@ static void publishRoom(Job *j,cJSON *r){
         putN(o,"volume",n<0?0:n>200?200:n);
     }
     roster=next;
+#ifdef LIVE_SPEAKERS
+    publishActive(1);
+#endif
     putB(data,"moderate",canMove);putN(data,"count",total);
+    cJSON *limit=get(r,"user_limit");
+    if(cJSON_IsNumber(limit)&&limit->valueint>0&&limit->valuedouble==limit->valueint)
+        putN(data,"userLimit",limit->valueint);
     char *text=cJSON_PrintUnformatted(data);drop(data);
     AcquireSRWLockExclusive(&rosterLock);
     if(text&&strlen(text)<sizeof(snapshot)){strcpy(snapshot,text);validUntil=GetTickCount64()+9500;}
@@ -79,11 +110,68 @@ static void publishRoom(Job *j,cJSON *r){
         permissionCheck=GetTickCount64()+60000;
     }
 }
+static void muteRoom(Job *j,cJSON *room){
+    const char *channel=str(room,"id");
+    cJSON *states=get(room,"voice_states"),*v;
+    if(!snow(channel)||!snow(selfId)||!cJSON_IsArray(states)){
+        note(j,"Join a Discord voice channel first.");return;
+    }
+    int members=0,audible=0;
+    cJSON_ArrayForEach(v,states){
+        const char *id=memberId(v);
+        if(!snow(id)||eq(id,selfId))continue;
+        if(!cJSON_IsBool(get(v,"mute"))){note(j,"Discord did not report the local mute status.");return;}
+        members++;if(!flag(v,"mute"))audible++;
+    }
+    if(!members){note(j,"No other members to mute.");return;}
+    unsigned long long start=GetTickCount64(),checked=start;
+    if(start-j->callTime>3500){note(j,"Request expired. Hold the pad again.");return;}
+    int mute=audible>0,expected=mute?audible:members,done=0;
+    cJSON *latest=NULL;
+    cJSON_ArrayForEach(v,states){
+        const char *id=memberId(v);
+        if(!snow(id)||eq(id,selfId)||flag(v,"mute")==mute)continue;
+        if(!active(j)||GetTickCount64()-start>=8000)break;
+        if(GetTickCount64()-checked>=400){
+            drop(latest);latest=rpc(j,"GET_SELECTED_VOICE_CHANNEL",NULL);
+            if(!eq(str(latest,"id"),channel))break;
+            checked=GetTickCount64();
+        }
+        if(latest&&!findPerson(latest,id))continue;
+        cJSON *args=cJSON_CreateObject();
+        if(!args||!putS(args,"user_id",id)||!putB(args,"mute",mute)){drop(args);break;}
+        cJSON *reply=rpc(j,"SET_USER_VOICE_SETTINGS",args);
+        if(!reply)break;
+        drop(reply);done++;
+    }
+    drop(latest);
+#ifdef LIVE_SPEAKERS
+    talkers.refresh=0;
+#endif
+    if(done!=expected)snprintf(j->note,sizeof(j->note),"Updated %d of %d. Check Room Control.",done,expected);
+    else note(j,mute?"Everyone muted for you.":"Everyone unmuted for you.");
+}
 static void roomAction(Job *j){
-    if(!ensureRpc(j)){clearMembers();return;}
+    if(!ensureRpc(j)){j->flags=-20;roomStatus("retry",j->note);return;}
+#ifdef LIVE_SPEAKERS
+    if(IS("desk-room")){
+        drainSpeakers(j);
+        if(pipeHandle==INVALID_HANDLE_VALUE)return;
+        if(GetTickCount64()<talkers.refresh)return;
+    }
+#endif
     cJSON *room=rpc(j,"GET_SELECTED_VOICE_CHANNEL",NULL);
-    if(!room){clearMembers();return;}
-    if(IS("desk-room")){publishRoom(j,room);drop(room);return;}
+    if(!room){roomStatus("retry",j->note);return;}
+    if(IS("memberMuteAll")){muteRoom(j,room);drop(room);return;}
+    if(IS("desk-room")){
+        publishRoom(j,room);
+#ifdef LIVE_SPEAKERS
+        if(talkers.on||GetTickCount64()>=talkers.retry)trackChannel(j,roster.channel);
+        talkers.refresh=GetTickCount64()+1500;
+        *j->note=0;
+#endif
+        drop(room);return;
+    }
     int packed=atoi(j->value),key=packed/256,value=packed&255;
     const char *id="";
     for(int i=0;i<roster.count;i++)if(roster.people[i].key==key)id=roster.people[i].id;
@@ -105,23 +193,88 @@ static void roomAction(Job *j){
     cJSON *a=cJSON_CreateObject();putS(a,"user_id",id);
     if(IS("memberMute"))putB(a,"mute",value);else putN(a,"volume",value);
     cJSON *r=rpc(j,"SET_USER_VOICE_SETTINGS",a);
-    if(r){note(j,IS("memberMute")?(value?"Muted for you":"Unmuted for you"):"Volume updated");drop(r);}
+    if(r){
+#ifdef LIVE_SPEAKERS
+        talkers.refresh=0;
+#endif
+        note(j,IS("memberMute")?(value?"Muted for you":"Unmuted for you"):"Volume updated");drop(r);
+    }
 }
+#ifdef VOICE_FEEDBACK
+static int validAppId(const char *id){return snow(id)&&strlen(id)>=15&&strlen(id)<=20;}
+static int savedAppId(StreamPadEvent *e){
+    char saved[SECRET_CAP]={0};
+    *e->message=0;
+    if(readSecret(APP_ID_KEY,saved)&&validAppId(saved))strcpy(e->message,saved);
+    else if(readSecret(RPC_KEY,saved)){
+        char *end=strchr(saved,':');
+        if(end){
+            *end=0;
+            if(validAppId(saved))strcpy(e->message,saved);
+        }
+    }
+    SecureZeroMemory(saved,sizeof(saved));
+    return 0;
+}
+static void setupRoom(Job *j){
+    if(j->remote||!j->panel){note(j,"Use Connect Discord on the PC.");return;}
+    int forget=eq(j->value,"2");
+    int saveOnly=eq(j->value,"3");
+    if(!forget&&(!validAppId(j->target)||(!saveOnly&&!eq(j->value,"0")&&!eq(j->value,"1")))){
+        note(j,"Enter the numeric Application ID.");return;
+    }
+    if(!forget&&!writeSecret(APP_ID_KEY,j->target)){
+        note(j,"Could not save the ID. Check Windows Credential Manager.");
+        SecureZeroMemory(j->target,sizeof(j->target));return;
+    }
+    resetPipe();retryAfter=0;failures=0;
+    AcquireSRWLockExclusive(&lock);
+    resetVoice();
+    voice.access=2;
+    ReleaseSRWLockExclusive(&lock);
+    if(saveOnly){
+        note(j,"Application ID saved.");
+        SecureZeroMemory(j->target,sizeof(j->target));
+        roomStatus("missing","Use Connect Discord on the PC.");
+        return;
+    }
+    if(forget){
+        int removed=CredDeleteW(RPC_KEY,CRED_TYPE_GENERIC,0)||GetLastError()==ERROR_NOT_FOUND;
+        int erased=CredDeleteW(APP_ID_KEY,CRED_TYPE_GENERIC,0)||GetLastError()==ERROR_NOT_FOUND;
+        removed=removed&&erased;
+        note(j,removed?"Discord access and Application ID removed.":"Could not remove saved access or ID.");
+        roomStatus(removed?"missing":"retry",j->note);return;
+    }
+    roomStatus("authorizing","Choose Authorize in Discord if prompted.");
+    j->flags=eq(j->value,"1");
+    connectDiscord(j);
+    SecureZeroMemory(j->target,sizeof(j->target));
+    if(!active(j))return;
+    if(pipeHandle==INVALID_HANDLE_VALUE){
+        AcquireSRWLockExclusive(&lock);
+        voice.access=3;
+        voice.retryUntil=GetTickCount64()+20000;
+        snprintf(voice.notice,sizeof(voice.notice),"%.95s",j->note);voice.noticeUntil=voice.retryUntil;
+        ReleaseSRWLockExclusive(&lock);
+        roomStatus("retry",j->note);
+    }
+    else{
+        AcquireSRWLockExclusive(&lock);voice.access=1;ReleaseSRWLockExclusive(&lock);
+        roomStatus("ready","Connected. Checking your voice channel...");
+    }
+}
+#endif
 static void serviceJob(Job *j){
     AcquireSRWLockExclusive(&sessionLock);
     if(!active(j)){ReleaseSRWLockExclusive(&sessionLock);return;}
-    if(IS("connect")||IS("moderator")){
-        if(j->remote)note(j,"Set up on PC");
-        else{
-            clearMembers();
-            if(IS("connect")){
-                resetPipe();
-                account(j,RPC_KEY,L"GoldKingZ   |   Connect Discord",L"Application ID:OAuth access token (RPC + identify). Use a Discord-approved app or tester account. Never enter your Discord login token.");
-                if(active(j)&&eq(j->note,"Saved"))ensureRpc(j);
-            }else account(j,BOT_KEY,L"GoldKingZ   |   Voice moderation",L"Optional dedicated bot token for your server. Requires Move Members. Do not share it. Forget disables disconnect.");
-        }
-    }else if(IS("mute")||IS("deafen"))toggleVoice(j);
-    else roomAction(j);
+    if(IS("connect"))setupRoom(j);
+    else if(IS("mute")||IS("deafen")||IS("desk-voice"))voiceJob(j);
+    else if(!hasRpcAccount()){
+        j->flags=-20;
+        note(j,"Use Connect Discord on the PC.");
+        if(GetTickCount64()<voice.retryUntil)roomStatus("retry",voice.notice);
+        else roomStatus("missing",j->note);
+    }else roomAction(j);
     if(!active(j)){clearMembers();resetPipe();}
     ReleaseSRWLockExclusive(&sessionLock);
 }

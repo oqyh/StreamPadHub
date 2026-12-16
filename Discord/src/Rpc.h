@@ -1,7 +1,10 @@
 #pragma once
-// One Discord IPC session on the service worker. Never read a Discord session
-// token. Only a user-authorized application access token can be used here.
-#define RPC_KEY L"StreamPad/GoldKingZ/DiscordRPC"
+#include <time.h>
+static ULONGLONG retryAfter;
+static unsigned failures;
+static char lastFailure[128];
+static int allowShare,allowVideo;
+static long long expiresAt;
 #define BOT_KEY L"StreamPad/GoldKingZ/DiscordModerator"
 static HANDLE pipeHandle=INVALID_HANDLE_VALUE;
 static unsigned sequence;
@@ -16,11 +19,19 @@ static int discordProcess(DWORD pid){
     WCHAR *name=wcsrchr(path,L'\\');if(!name)return 0;name++;
     return !_wcsicmp(name,L"Discord.exe")||!_wcsicmp(name,L"DiscordPTB.exe")||!_wcsicmp(name,L"DiscordCanary.exe");
 }
+#ifdef LIVE_SPEAKERS
+static void forgetSpeakers(void);
+static void speakingDispatch(const cJSON *);
+#endif
 static void resetPipe(void){
+#ifdef LIVE_SPEAKERS
+    forgetSpeakers();
+#endif
     if(pipeHandle!=INVALID_HANDLE_VALUE)CloseHandle(pipeHandle);
     pipeHandle=INVALID_HANDLE_VALUE;*selfId=0;
+    allowShare=allowVideo=0;expiresAt=0;
 }
-static int transfer(void *bytes,DWORD size,int writing,ULONGLONG end){
+static int transfer(Job *j,void *bytes,DWORD size,int writing,ULONGLONG end){
     char *p=bytes;
     while(size){
         ULONGLONG now=GetTickCount64();if(now>=end)return 0;
@@ -28,7 +39,12 @@ static int transfer(void *bytes,DWORD size,int writing,ULONGLONG end){
         DWORD done=0;
         BOOL ok=writing?WriteFile(pipeHandle,p,size,&done,&ov):ReadFile(pipeHandle,p,size,&done,&ov);
         if(!ok&&GetLastError()==ERROR_IO_PENDING){
-            if(WaitForSingleObject(ov.hEvent,(DWORD)(end-now))!=WAIT_OBJECT_0){
+            DWORD wait=WAIT_TIMEOUT;
+            while(active(j)&&(now=GetTickCount64())<end){
+                wait=WaitForSingleObject(ov.hEvent,(DWORD)(end-now>150?150:end-now));
+                if(wait!=WAIT_TIMEOUT)break;
+            }
+            if(wait!=WAIT_OBJECT_0){
                 CancelIoEx(pipeHandle,&ov);GetOverlappedResult(pipeHandle,&ov,&done,TRUE);
             }else ok=GetOverlappedResult(pipeHandle,&ov,&done,FALSE);
         }
@@ -38,15 +54,19 @@ static int transfer(void *bytes,DWORD size,int writing,ULONGLONG end){
     }
     return 1;
 }
-static int frame(DWORD opcode,char *body,DWORD size,ULONGLONG end){
+static int frame(Job *j,DWORD opcode,char *body,DWORD size,ULONGLONG end){
     DWORD header[]={opcode,size};
-    return transfer(header,sizeof(header),1,end)&&transfer(body,size,1,end);
+    return transfer(j,header,sizeof(header),1,end)&&transfer(j,body,size,1,end);
 }
 static cJSON *rpc(Job *j,const char *cmd,cJSON *args){
     char nonce[24];snprintf(nonce,sizeof(nonce),"sp-%u",++sequence);
     cJSON *q=cJSON_CreateObject();
     if(cmd){
-        putS(q,"cmd",cmd);putS(q,"nonce",nonce);
+        const char *evt=strchr(cmd,'.');
+        if(evt&&(!strncmp(cmd,"SUBSCRIBE.",10)||!strncmp(cmd,"UNSUBSCRIBE.",12))){
+            putS(q,"cmd",cmd[0]=='S'?"SUBSCRIBE":"UNSUBSCRIBE");putS(q,"evt",evt+1);
+        }else putS(q,"cmd",cmd);
+        putS(q,"nonce",nonce);
         cJSON_AddItemToObject(q,"args",args?args:cJSON_CreateObject());
     }else{drop(q);q=args;}
     char *wire=cJSON_PrintUnformatted(q);
@@ -54,22 +74,34 @@ static cJSON *rpc(Job *j,const char *cmd,cJSON *args){
         char *v=cJSON_GetStringValue(get(args,"access_token"));if(v)SecureZeroMemory(v,strlen(v));
     }
     drop(q);
-    ULONGLONG deadline=GetTickCount64()+3200;
-    int ok=wire&&active(j)&&frame(cmd?1:0,wire,(DWORD)strlen(wire),deadline);
+    int approving=cmd&&eq(cmd,"AUTHORIZE");
+    ULONGLONG deadline=GetTickCount64()+(approving?90000:2400);
+    int ok=wire&&active(j)&&frame(j,cmd?1:0,wire,(DWORD)strlen(wire),deadline);
     if(wire){SecureZeroMemory(wire,strlen(wire));cJSON_free(wire);}
     while(ok&&active(j)){
         DWORD h[2];
-        if(!transfer(h,sizeof(h),0,deadline)||h[1]>2097152||h[0]==2)break;
+        if(!transfer(j,h,sizeof(h),0,deadline)||h[1]>2097152||h[0]==2)break;
         char *buf=malloc(h[1]+1);if(!buf)break;
-        if(!transfer(buf,h[1],0,deadline)){free(buf);break;}
+        if(!transfer(j,buf,h[1],0,deadline)){free(buf);break;}
         buf[h[1]]=0;
-        if(h[0]==3){ok=frame(4,buf,h[1],deadline);free(buf);continue;}
-        cJSON *r=cJSON_Parse(buf);free(buf);if(!r)break;
+        if(h[0]==3){ok=frame(j,4,buf,h[1],deadline);free(buf);continue;}
+        cJSON *r=cJSON_Parse(buf);SecureZeroMemory(buf,h[1]);free(buf);if(!r)break;
         if(!cmd&&eq(str(r,"evt"),"READY"))return r;
-        if(!cmd||!eq(str(r,"nonce"),nonce)){drop(r);continue;}
+        if(!cmd||!eq(str(r,"nonce"),nonce)){
+#ifdef LIVE_SPEAKERS
+            speakingDispatch(r);
+#endif
+            drop(r);continue;
+        }
         if(eq(str(r,"evt"),"ERROR")){
             int code=num(get(r,"data"),"code");
-            snprintf(j->note,sizeof(j->note),"Discord rejected %s (%d). Check access.",cmd,code);
+            if(code==5003&&eq(cmd,"SELECT_VOICE_CHANNEL"))j->flags=-5003;
+            if(code!=4006&&(eq(cmd,"TOGGLE_SCREENSHARE")||eq(cmd,"TOGGLE_VIDEO")))j->flags=-4002;
+            if(approving)snprintf(j->note,sizeof(j->note),"Approval declined (%d). Open Connect Discord to check app access.",code);
+            else if(eq(cmd,"AUTHENTICATE")||code==4006)note(j,"Discord authorization expired. Use Connect Discord on the PC.");
+            else if(eq(cmd,"SET_VOICE_SETTINGS")||eq(cmd,"SET_USER_VOICE_SETTINGS"))
+                snprintf(j->note,sizeof(j->note),"Voice change denied (%d). Check permissions and close other Discord controllers.",code);
+            else snprintf(j->note,sizeof(j->note),"Discord rejected %s (%d). Check access.",cmd,code);
             if(eq(cmd,"AUTHENTICATE")||code==4006)resetPipe();
             drop(r);return NULL;
         }
@@ -77,17 +109,10 @@ static cJSON *rpc(Job *j,const char *cmd,cJSON *args){
         if(d)return d;
         break;
     }
-    note(j,"Discord connection lost. Reopen the desktop app.");resetPipe();return NULL;
+    note(j,approving?"Approval timed out. Open Discord and reconnect.":"Discord stopped responding. Check Discord and try again.");resetPipe();return NULL;
 }
-static int ensureRpc(Job *j){
-    if(pipeHandle!=INVALID_HANDLE_VALUE)return 1;
-    char secret[SECRET_CAP]={0};int ok=0;
-    if(!readSecret(RPC_KEY,secret)){note(j,"Run Connect Discord on the PC.");return 0;}
-    char *token=strchr(secret,':');
-    if(token)*token++=0;
-    if(!token||!*token||!snow(secret)||!headerSafe(token)){
-        note(j,"Use application ID and OAuth token in Connect Discord.");goto done;
-    }
+static int openDiscord(Job *j,const char *app){
+    resetPipe();
     for(int i=0;i<=9;i++){
         WCHAR name[72];swprintf(name,countof(name),L"\\\\.\\pipe\\discord-ipc-%d",i);
         pipeHandle=CreateFileW(name,GENERIC_READ|GENERIC_WRITE,0,NULL,OPEN_EXISTING,
@@ -97,27 +122,9 @@ static int ensureRpc(Job *j){
         if(GetNamedPipeServerProcessId(pipeHandle,&pid)&&discordProcess(pid))break;
         resetPipe();
     }
-    if(pipeHandle==INVALID_HANDLE_VALUE){note(j,"Open Discord desktop first.");goto done;}
-    cJSON *q=cJSON_CreateObject();putN(q,"v",1);putS(q,"client_id",secret);
-    cJSON *r=rpc(j,NULL,q);if(!r)goto done;drop(r);
-    q=cJSON_CreateObject();putS(q,"access_token",token);
-    r=rpc(j,"AUTHENTICATE",q);if(!r)goto done;
-    const char *id=str(get(r,"user"),"id");
-    if(snow(id)&&eq(str(get(r,"application"),"id"),secret)){
-        strcpy(selfId,id);note(j,"Discord connected");ok=1;
-    }else note(j,"Discord identity unavailable. Check application and scopes.");
-    drop(r);
-done:
-    SecureZeroMemory(secret,sizeof(secret));if(!ok)resetPipe();return ok;
+    if(pipeHandle==INVALID_HANDLE_VALUE){note(j,"Open Discord desktop first.");return 0;}
+    cJSON *q=cJSON_CreateObject();putN(q,"v",1);putS(q,"client_id",app);
+    cJSON *r=rpc(j,NULL,q);if(!r)return 0;drop(r);
+    return 1;
 }
-static int toggleVoice(Job *j){
-    if(!ensureRpc(j))return 0;
-    cJSON *r=rpc(j,"GET_VOICE_SETTINGS",NULL);if(!r)return 0;
-    const char *field=IS("mute")?"mute":"deaf";
-    if(!cJSON_IsBool(get(r,field))){drop(r);note(j,"Voice status unavailable");return 0;}
-    int change=!flag(r,field);drop(r);cJSON *a=cJSON_CreateObject();putB(a,field,change);
-    r=rpc(j,"SET_VOICE_SETTINGS",a);if(!r)return 0;
-    int ok=cJSON_IsBool(get(r,field))&&flag(r,field)==change;
-    note(j,ok?(IS("mute")?(change?"Mic muted":"Mic unmuted"):(change?"Deafened":"Undeafened")):"Check voice settings");
-    drop(r);return ok;
-}
+#include "Authorization.h"

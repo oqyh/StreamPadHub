@@ -1,6 +1,7 @@
 {
   "category": "Community",
-  "description": "See your current room, adjust individual volume and mute, or disconnect a member with permission. Voice controls support desktop shortcuts and Windows playback. Room Control requires authorized Discord RPC access.",
+  "includeSingleActions": true,
+  "description": "Connect Discord once. Control voice, calls and named channels with live status images or use individual pads.",
   "tags": [
     "voice",
     "discord",
@@ -9,10 +10,11 @@
   ],
   "logo": "images/headset.png",
   "images": [
-    "images/camera.png",
-    "images/chat.png",
-    "images/live.png",
-    "images/mic.png",
-    "images/stop.png"
+    "images/connect.png",
+    "images/mic-on.png",
+    "images/mic-off.png",
+    "images/camera-na.png",
+    "images/share-on.png",
+    "images/disconnect-on.png"
   ]
 }

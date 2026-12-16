@@ -1,5 +1,4 @@
 #pragma once
-// Only named keys are accepted. No scripts or command lines are evaluated.
 static int keyFromName(const char *s){
     static const struct {const char *name;int key;} keys[]={
       {"Ctrl",17},{"Shift",16},{"Alt",18},{"Win",91},{"Enter",13},{"Tab",9},{"Escape",27},
