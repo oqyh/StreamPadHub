@@ -4,6 +4,13 @@ from unittest.mock import patch
 import json
 import publish
 
+actions=[dict(id='setup',name='Linked',connectSetup=True),
+         dict(id='panel',name='Panel',connectionAction='setup'),
+         dict(id='other',name='Standalone',connectSetup=True),
+         dict(id='single',name='Single',singleAction=True)]
+assert publish.catalog_actions(actions,False)==['Panel','Standalone']
+assert publish.catalog_actions(actions,True)==['Panel','Standalone','Single']
+
 projects={'a':'Audio','b':'Studio','c':'Audio','d':'Tools'}
 def sample(folder):
     return {'name':folder, 'category':folder}

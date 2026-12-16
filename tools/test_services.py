@@ -56,7 +56,10 @@ def check(folder,src,tests):
         subprocess.run(['gcc','-std=gnu11','-fsanitize=address,undefined','-no-pie','-I',str(shared),'-x','c','-','-lm','-o',out],input=code.encode(),check=True)
         subprocess.run([out],check=True)
     print(folder,'passed')
-def source(name):return (root/name/'src/plugin.c').read_text().split('Shared/Runtime.h"')[1]
+def source(name):
+    code=(root/name/'src/plugin.c').read_text().split('Shared/Runtime.h"')[1]
+    assert code.count('SP_PLUGIN_ALL(serviceEvent)')==1
+    return code.replace('SP_PLUGIN_ALL(serviceEvent)','')
 check('YouTube',source('YouTube'),r'''
 Job j={.action="chat",.target="live123",.value="quote\" & 🌟"};
 test("/videos?part=liveStreamingDetails&id=live123","{\"items\":[{\"liveStreamingDetails\":{\"activeLiveChatId\":\"C\"}}]}","GET");
@@ -178,6 +181,8 @@ for name in ('YouTube','Kick','Discord','OBSStudio','Twitch'):
     for a in m['actions']:
         assert a['image'] in m['packageFiles']
         if a.get('controls'):continue
-        assert all(f['key'] in {'target','value','extra','mode'} for f in a['fields'])
+        keys={'target','value','extra','mode'}
+        if name=='Discord':keys|={'leave_mode','join_mode'}
+        assert all(f['key'] in keys for f in a.get('fields',[]))
         if name!='Discord':assert f'IS("{a["id"]}")' in src,a
 print('Service manifests and action routes passed.')

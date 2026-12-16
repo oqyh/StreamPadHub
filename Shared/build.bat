@@ -35,6 +35,7 @@ goto parse
 pushd "." || exit /b 1
 echo Building %folder% for Stream Pad, Windows x64...
 if not exist "..\Shared\SDK\StreamPad.h" goto incomplete
+if not exist "..\Shared\SDK\StreamPadKit.h" goto incomplete
 if not exist "%source%" goto incomplete
 if not exist "%manifest%" goto incomplete
 if not exist "obj\" mkdir "obj"
@@ -71,7 +72,7 @@ if /i not "%machine%"=="x86_64-w64-mingw32" goto no_mingw
 echo Using MinGW-w64 from "%cc%".
 "%cc%" -std=c11 -O2 -static -s ..\Shared\SDK\Package.c ..\Shared\SDK\vendor\cJSON.c -o "%packer%" -lm
 if errorlevel 1 goto failed
-"%cc%" -std=c11 -O2 -shared -static -s "%source%" -o "%dll%" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32
+"%cc%" -std=c11 -O2 -shared -static -s "%source%" -o "%dll%" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32 -lole32 -loleaut32
 if errorlevel 1 goto failed
 goto publish
 :no_mingw
@@ -89,7 +90,7 @@ if not defined zig goto failed
 echo Using Zig from "%zig%".
 "%zig%" cc -target x86_64-windows-gnu -std=c11 -O2 -s ..\Shared\SDK\Package.c ..\Shared\SDK\vendor\cJSON.c -o "%packer%"
 if errorlevel 1 goto failed
-"%zig%" cc -target x86_64-windows-gnu -std=c11 -O2 -shared -s "%source%" -o "%dll%" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32
+"%zig%" cc -target x86_64-windows-gnu -std=c11 -O2 -shared -s "%source%" -o "%dll%" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32 -lole32 -loleaut32
 if errorlevel 1 goto failed
 goto publish
 
@@ -113,19 +114,17 @@ if not defined clpath exit /b 1
 echo Using Microsoft Visual C++ from "%clpath%".
 "%clpath%" /nologo /std:c11 /utf-8 /O2 /MT /Fo"%work%\\" /Fe"%packer%" ..\Shared\SDK\Package.c ..\Shared\SDK\vendor\cJSON.c
 if errorlevel 1 exit /b 1
-"%clpath%" /nologo /std:c11 /utf-8 /O2 /MT /LD /Fo"%work%\plugin.obj" /Fe"%dll%" "%source%" /link /MACHINE:X64 /IMPLIB:"%work%\plugin.lib" shlwapi.lib advapi32.lib winhttp.lib crypt32.lib bcrypt.lib gdi32.lib user32.lib shell32.lib
+"%clpath%" /nologo /std:c11 /utf-8 /O2 /MT /LD /Fo"%work%\plugin.obj" /Fe"%dll%" "%source%" /link /MACHINE:X64 /IMPLIB:"%work%\plugin.lib" shlwapi.lib advapi32.lib winhttp.lib crypt32.lib bcrypt.lib gdi32.lib user32.lib shell32.lib ole32.lib oleaut32.lib
 if errorlevel 1 exit /b 1
 exit /b 0
 
 :publish
 if not exist "%dll%" goto failed
 if not exist "%packer%" goto failed
-rem Keep compiler-generated import libraries and symbols out of the package.
 move /y "%dll%" "%stage%\StreamPadPlugin.dll" >nul || goto write_error
 echo Packaging files from plugin.json...
 "%packer%" "%stage%\plugin.json" "%stage%"
 if errorlevel 1 goto package_error
-rem Promote only a complete package. A clean rebuild removes obsolete loose icons.
 if not exist "%target%\" goto promote
 if not exist "%target%\plugin.json" goto write_error
 if not exist "%target%\StreamPadPlugin.dll" goto write_error

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Linux cross-build of the same Windows x64 packages as build.bat.
 set -euo pipefail
 folder="$(basename "$PWD")"
 source=src/plugin.c
@@ -31,7 +30,7 @@ else
     cc=("${CC:-x86_64-w64-mingw32-gcc}" -static)
     [[ $("${cc[0]}" -dumpmachine) == x86_64-w64-mingw32 ]] || { echo 'Use MinGW-w64 x64.' >&2; exit 1; }
 fi
-"${cc[@]}" -std=c11 -O2 -shared -s "$source" -o "$work/StreamPadPlugin.dll" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32
+"${cc[@]}" -std=c11 -O2 -shared -s "$source" -o "$work/StreamPadPlugin.dll" -lshlwapi -ladvapi32 -lwinhttp -lcrypt32 -lbcrypt -lgdi32 -luser32 -lshell32 -lole32 -loleaut32
 mv "$work/StreamPadPlugin.dll" "$stage/StreamPadPlugin.dll"
 "${HOSTCC:-cc}" -std=gnu11 -O2 ../Shared/SDK/Package.c ../Shared/SDK/vendor/cJSON.c -lm -o "$work/pack"
 cp "$manifest" "$stage/plugin.json"

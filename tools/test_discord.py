@@ -5,9 +5,11 @@ src=root/'Discord/src'
 plugin=(src/'plugin.c').read_text()
 room=(src/'Room.h').read_text()
 rpc=(src/'Rpc.h').read_text()
-prefix=prefix.replace('strcpy(out,"test")','strcpy(out,*key==L\'r\'?"42:test":"test")')
+prefix=prefix.replace('strcpy(out,"test")','strcpy(out,*key==L\'r\'?"42:test:4000000000:private":"test")')
+prefix="#define VOICE_FEEDBACK\n"+prefix
 code=r'''
 #define VK_F12 123
+static int cameraBlocked(void){return 0;}
 #define VK_CONTROL 17
 #define VK_MENU 18
 #define VK_LWIN 91
@@ -29,10 +31,15 @@ static unsigned long long now=20;
 #define GetTickCount64() now
 static char selfId[]="11";
 static const char *current;
-static int writes;
+static int writes,bulk[2];
 static int ensureRpc(Job *j){return hasCredential;}
 static cJSON *rpc(Job *j,const char *cmd,cJSON *arg){
     if(eq(cmd,"GET_SELECTED_VOICE_CHANNEL"))return cJSON_Parse(current);
+    if(eq(j->action,"memberMuteAll")){
+        assert(eq(cmd,"SET_USER_VOICE_SETTINGS")&&!eq(str(arg,"user_id"),selfId));
+        assert(!get(arg,"volume")&&cJSON_IsBool(get(arg,"mute")));
+        bulk[flag(arg,"mute")]++;return arg;
+    }
     assert(eq(cmd,"SET_USER_VOICE_SETTINGS")&&eq(str(arg,"user_id"),"22"));
     ++writes;
     if(writes==1)assert(num(arg,"volume")==143);
@@ -71,7 +78,7 @@ code+=rpc[rpc.index('static int snow'):rpc.index('static int discordProcess')]
 code+=(src/'Keys.h').read_text().replace('#pragma once','')
 code+=plugin[plugin.index('static int localKey'):plugin.index('static int runningDiscord')]
 code+=(src/'Moderation.h').read_text().replace('#pragma once','')
-code+=room[room.index('static SRWLOCK'):room.index('static void serviceJob')]
+code+=room[room.index('static SRWLOCK'):room.index('#ifdef VOICE_FEEDBACK')]
 code+=r'''
 #define VK_PRIOR 33
 #define VK_DOWN 40
@@ -113,10 +120,16 @@ int keys[5];
 assert(validChord("Ctrl+Alt+M",keys)==3&&keys[0]==17&&keys[2]=='M');
 assert(validChord("F13",keys)==1&&!validChord("Win+A",keys)&&!validChord("Ctrl+Ctrl+M",keys));
 assert(!validChord("M",keys)&&!validChord("Ctrl+Alt+Delete",keys));
+Job call={.action="disconnect"};
+assert(!check(&call)&&immediate(&call,SP_PRESS)==-1&&call.callTime==now&&!nkeys);
+strcpy(call.action,"share");assert(immediate(&call,SP_PRESS)==-1&&!nkeys);
+strcpy(call.action,"camera");assert(immediate(&call,SP_PRESS)==-1&&!nkeys);
 Job mic={.action="mute"};
 assert(immediate(&mic,SP_PRESS)==-1&&!nkeys);
 assert(immediate(&mic,SP_STATE)==-1&&!nkeys);
 hasCredential=0;
+assert(immediate(&mic,SP_PRESS)==-1&&!nkeys);
+mic.panel=1;
 assert(immediate(&mic,SP_PRESS)==1&&!nkeys&&strstr(mic.note,"Focus Discord"));
 focused=opened=1;assert(!immediate(&mic,SP_PRESS)&&nkeys==6);
 assert(delivered[0]==17&&delivered[1]==16&&delivered[2]=='M'&&delivered[3]==-'M'&&delivered[4]==-16&&delivered[5]==-17);
@@ -124,12 +137,10 @@ focused=0;strcpy(mic.mode,"F13");assert(!immediate(&mic,SP_PRESS)&&nkeys==8);
 assert(delivered[6]==124&&delivered[7]==-124);
 opened=0;assert(immediate(&mic,SP_PRESS)==1&&nkeys==8);
 Job hold={.action="talk",.mode="Ctrl+Alt+P",.slot=4};
-opened=1;assert(!immediate(&hold,SP_PRESS)&&heldCount==3);
-assert(!immediate(&hold,SP_PRESS)&&nkeys==11);
-assert(!immediate(&hold,SP_HOLD)&&!heldCount&&nkeys==14);
-assert(delivered[11]==-'P'&&delivered[12]==-18&&delivered[13]==-17);
-partial=2;assert(immediate(&hold,SP_PRESS)==1&&!heldCount&&nkeys==18);
-assert(delivered[16]==-18&&delivered[17]==-17);
+assert(check(&hold));strcpy(hold.action,"silence");assert(check(&hold));
+strcpy(hold.action,"overlay");assert(check(&hold));
+opened=1;partial=2;strcpy(mic.mode,"Ctrl+Alt+P");assert(immediate(&mic,SP_PRESS)==1&&!heldCount&&nkeys==12);
+assert(delivered[10]==-18&&delivered[11]==-17);
 hasCredential=1;
 Job j={.action="desk-room",.panel=1};assert(!check(&j));
 current="{\"id\":\"55\",\"name\":\"Studio\",\"guild_id\":\"33\",\"voice_states\":[{\"user\":{\"id\":\"11\"}},{\"user\":{\"id\":\"22\",\"username\":\"Guest\"},\"volume\":132}]}";
@@ -139,7 +150,23 @@ roomAction(&j);
 char data[65536]={0};StreamPadPanelEvent view={data,sizeof(data)};
 memberSnapshot(&view);
 assert(strstr(data,"Guest")&&strstr(data,"\"volume\":132")&&strstr(data,"\"moderate\":true")&&!strstr(data,"\"id\":"));
+assert(strstr(data,"\"count\":2")&&!strstr(data,"userLimit"));
 int key=roster.people[1].key;
+cJSON *channel=cJSON_Parse(current);
+putN(channel,"user_limit",5);
+publishRoom(&j,channel);memberSnapshot(&view);
+cJSON *panel=cJSON_Parse(data);
+assert(num(panel,"count")==2&&num(panel,"userLimit")==5);
+assert(flag(cJSON_GetArrayItem(get(panel,"members"),0),"self"));
+assert(roster.people[1].key==key);
+drop(panel);
+const char *invalidLimits[]={"0","-5","null","\"5\"","1.5"};
+for(unsigned i=0;i<sizeof(invalidLimits)/sizeof(*invalidLimits);++i){
+    cJSON_ReplaceItemInObjectCaseSensitive(channel,"user_limit",cJSON_Parse(invalidLimits[i]));
+    publishRoom(&j,channel);memberSnapshot(&view);
+    assert(strstr(data,"\"count\":2")&&!strstr(data,"userLimit"));
+}
+drop(channel);
 strcpy(j.action,"memberVolume");sprintf(j.value,"%d",key*256+143);assert(!check(&j));roomAction(&j);
 strcpy(j.action,"memberMute");sprintf(j.value,"%d",key*256+1);roomAction(&j);assert(writes==2);
 sprintf(j.value,"%d",roster.people[0].key*256);roomAction(&j);assert(writes==2);
@@ -152,5 +179,18 @@ strcpy(j.action,"memberMute");roomAction(&j);assert(writes==2&&strstr(j.note,"ro
 strcpy(j.action,"desk-room");auth();roomAction(&j);assert(roster.people[0].key!=key);
 now+=10000;*data=0;memberSnapshot(&view);assert(!*data);
 strcpy(j.action,"memberMute");sprintf(j.value,"%d",roster.people[0].key*256);roomAction(&j);assert(writes==2);
-hasCredential=0;roomAction(&j);assert(!roster.count&&!*snapshot);
+hasCredential=0;roomAction(&j);assert(!roster.count&&strstr(snapshot,"retry")&&!strstr(snapshot,"members"));
+hasCredential=1;
+j=(Job){.action="memberMuteAll",.panel=1};
+assert(!check(&j)&&immediate(&j,SP_PRESS)==-1&&j.callTime==now);
+current="{\"id\":\"55\",\"voice_states\":[{\"user\":{\"id\":\"11\"},\"mute\":false},{\"user\":{\"id\":\"22\"},\"mute\":true},{\"user\":{\"id\":\"33\"},\"mute\":false}]}";
+roomAction(&j);assert(bulk[1]==1&&!bulk[0]&&strstr(j.note,"muted for you"));
+current="{\"id\":\"55\",\"voice_states\":[{\"user\":{\"id\":\"11\"},\"mute\":false},{\"user\":{\"id\":\"22\"},\"mute\":true},{\"user\":{\"id\":\"33\"},\"mute\":true}]}";
+roomAction(&j);assert(bulk[1]==1&&bulk[0]==2&&strstr(j.note,"unmuted for you"));
+now+=4000;roomAction(&j);assert(strstr(j.note,"expired"));
+current="{\"id\":\"55\",\"voice_states\":[{\"user\":{\"id\":\"11\"}}]}";
+roomAction(&j);assert(strstr(j.note,"No other"));
+current="{\"id\":\"55\",\"voice_states\":[{\"user\":{\"id\":\"22\"},\"mute\":false},{\"user\":{\"id\":\"33\"}}]}";
+j.callTime=now;roomAction(&j);assert(strstr(j.note,"mute status")&&bulk[1]==1&&bulk[0]==2);
+j.panel=0;assert(check(&j));
 ''')

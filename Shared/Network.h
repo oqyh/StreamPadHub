@@ -1,6 +1,4 @@
 #pragma once
-// Hosts are constants in reviewed source. Disable redirects, system credential
-// forwarding and cookies. Never return third-party response bodies in badges.
 static HINTERNET connection(const WCHAR *host,INTERNET_PORT port,HINTERNET *session){
     *session=WinHttpOpen(L"GoldKingZ-StreamPad/1.0",WINHTTP_ACCESS_TYPE_NO_PROXY,NULL,NULL,0);
     if(!*session)return NULL;

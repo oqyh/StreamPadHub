@@ -39,10 +39,55 @@ def artwork(folder, name):
           (suffix in ('.jpg','.jpeg') and data.startswith(b'\xff\xd8\xff')) or
           (suffix=='.webp' and data[:4]==b'RIFF' and data[8:12]==b'WEBP'), name)
     return data
+def state_artwork(action,extras):
+    if 'stateImages' not in action:
+        return []
+    states=action['stateImages']
+    where=f"{action['id']}.stateImages"
+    check(action.get('toggle') is True, f'{where} needs "toggle": true')
+    if isinstance(states,list):
+        check(states, f'{where} needs at least one state')
+        used=set()
+        paths=[]
+        for index,state in enumerate(states):
+            here=f'{where}[{index}]'
+            check(isinstance(state,dict), f'{here} needs an object')
+            number=state.get('id')
+            check(type(number) in (int,float) and -1<=number<=2147483647 and number==int(number),
+                  f'{here}.id needs an integer from -1 to 2147483647')
+            check(number not in used, f'{where} has a duplicate id {number}')
+            used.add(number)
+            name=state.get('label')
+            check(isinstance(name,str) and name.strip(' ') and len(name.encode())<=160 and
+                  not re.search(r'[\x00-\x1f\x7f]',name), f'{here}.label needs 1-160 UTF-8 bytes of text')
+            path=state.get('image')
+            check(isinstance(path,str) and path.startswith('images/') and path in extras,
+                  f'{here}.image needs an images/ path listed in packageFiles')
+            paths.append(path)
+        return paths
+    check(isinstance(states,dict), f'{where} needs an array or a legacy object')
+    name=states.get('label')
+    check(isinstance(name,str) and 0<len(name.encode())<=80 and '\0' not in name, f'{where}.label needs 1-80 UTF-8 bytes')
+    paths=[]
+    for key in ('on','off','unavailable'):
+        if key=='unavailable' and key not in states:
+            continue
+        path=states.get(key)
+        check(isinstance(path,str) and path.startswith('images/') and path in extras,
+              f'{where}.{key} needs an images/ path listed in packageFiles')
+        paths.append(path)
+    return paths
 def publish(data, subdir, ext):
     name=hashlib.sha256(data).hexdigest()+ext
     (OUT/subdir/name).write_bytes(data)
     return name
+def catalog_actions(actions,include_singles):
+    # The host keeps linked setup commands for Edit pad and older boards.
+    shared={a['connectionAction'] for a in actions if a.get('connectionAction')}
+    return [label(a['name'],160) for a in actions
+            if not (a.get('connectSetup') and a['id'] in shared)
+            and (include_singles or not a.get('singleAction'))]
+
 def plugin(folder):
     check(re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,79}',folder.name),folder.name)
     raw=source(folder/'plugin.json',65535)
@@ -60,14 +105,19 @@ def plugin(folder):
     check(len(names)<=64 and len({package_path(s).lower() for s in names})==len(names),names)
     required=[m.get('categoryImage')]+[a.get('image') for a in m['actions']]
     required.extend(a['help'].get('image') for a in m['actions'] if isinstance(a.get('help'),dict))
+    for action in m['actions']:
+        required.extend(state_artwork(action,extras))
     for group in m.get('imageCategories',[]):
         label(group['name'],60)
         for item in group['images']:
             label(item['name'],120)
             required.append(item['file'])
+    checked=set()
     for img in (x for x in required if x is not None):
         check(img in extras,img)
-        artwork(folder,img)
+        if img not in checked:
+            artwork(folder,img)
+            checked.add(img)
     def gallery(name):
         return publish(artwork(folder,name),'images',Path(name).suffix.lower())
     logo=cfg.get('logo',m.get('categoryImage'))
@@ -75,7 +125,7 @@ def plugin(folder):
     with tempfile.TemporaryDirectory() as temp:
         dll=Path(temp)/'StreamPadPlugin.dll'
         source(folder/'src/plugin.c',4<<20)
-        extra_libs=['-lwinhttp','-lcrypt32','-lbcrypt','-lgdi32','-luser32','-lshell32'] if folder.name in {'OBSStudio','Discord','YouTube','Twitch','Kick'} else []
+        extra_libs=['-lwinhttp','-lcrypt32','-lbcrypt','-lgdi32','-luser32','-lshell32','-lole32','-loleaut32'] if folder.name in {'OBSStudio','Discord','YouTube','Twitch','Kick'} else []
         subprocess.run([os.environ.get('CC','x86_64-w64-mingw32-gcc-posix'),'-std=c11','-O2','-shared','-s',
                         '-static','-Wl,--no-insert-timestamp',folder/'src/plugin.c','-o',dll.name,'-lshlwapi','-ladvapi32',*extra_libs],
                        cwd=temp,check=True,timeout=180)
@@ -110,7 +160,7 @@ def plugin(folder):
                 description=label(cfg.get('description',m.get('description','')),1200),
                 tags=[label(tag,40) for tag in cfg.get('tags',[])],
                 logo=gallery(logo) if logo else '',images=[gallery(f) for f in cfg.get('images',[])],
-                actions=[label(a['name'],160) for a in m['actions'] if not a.get('singleAction')],size=len(data),sha256=bundle[:-4])
+                actions=catalog_actions(m['actions'],cfg.get('includeSingleActions')),size=len(data),sha256=bundle[:-4])
 def catalog_layout(projects, layout):
     """Order and group by stable plugin ID. A missing layout keeps hub.json categories."""
     check(isinstance(layout,dict) and not set(layout)-{'categories','allPlugins','hiddenPlugins'},
@@ -154,11 +204,14 @@ def catalog_layout(projects, layout):
     return [row for _,row in sorted(visible,key=lambda pair:pair[0])]
 
 if __name__=='__main__':
+    from check_sdk import check_source
     for path in ['packages','images']:
         (OUT/path).mkdir(parents=True,exist_ok=True)
     projects={}
     for path in sorted(ROOT.glob('*/plugin.json')):
-        pid=token(json.loads(source(path,65535))['id'])
+        manifest=json.loads(source(path,65535))
+        pid=token(manifest['id'])
+        check_source(path.parent,manifest)
         check(pid not in projects, f'Duplicate plugin: {pid}')
         projects[pid]=path.parent
     check(0<len(projects)<=512,'Empty or oversized plugin repository')

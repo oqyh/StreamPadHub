@@ -1,6 +1,4 @@
 #pragma once
-// Tokens stay on the local PC under the current Windows user. The dialog is
-// created on the private service thread, away from profile and webview data.
 #define SECRET_CAP 2561
 static int readSecret(const WCHAR *name,char *out){
     *out=0;PCREDENTIALW c=NULL;
