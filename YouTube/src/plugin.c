@@ -1,4 +1,7 @@
 #include "../../Shared/Runtime.h"
+
+SP_PLUGIN_ALL(serviceEvent)
+
 #define KEY L"StreamPad/GoldKingZ/YouTube"
 static void shutdownService(void){}
 static unsigned refreshMs(Job *j){return IS("desk-live")?30000:IS("viewers")?60000:0;}

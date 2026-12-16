@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.youtube",
   "name": "YouTube Live",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/YouTube",
   "restartOnInstall": false,
@@ -49,7 +49,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Broadcast Controls",
-        "text": "Enter an existing broadcast ID. Start the encoder first. Check the live count, open Studio or pick an ad duration. Starting, ending and ad requests need a second tap. Ending the broadcast is final."
+        "text": "Enter an existing broadcast ID. Start your encoder first.\nCheck the viewer count, open Studio or choose an ad duration.\nTap again to confirm going live, ending the broadcast or requesting an ad.\nEnding a broadcast is permanent.",
+        "translations": {
+          "ar": {
+            "title": "عناصر التحكم بالبث",
+            "text": "أدخل معرّف بث موجود وشغّل برنامج الترميز أولًا.\nتحقّق من عدد المشاهدين أو افتح الاستوديو أو اختر مدة الإعلان.\nاضغط مرة أخرى لتأكيد بدء البث أو إنهائه أو طلب إعلان.\nلا يمكن التراجع عن إنهاء البث."
+          },
+          "ru": {
+            "title": "Управление трансляцией",
+            "text": "Введите ID существующей трансляции. Заранее запустите видеокодер.\nПроверьте число зрителей, откройте Студию или выберите длительность рекламы.\nПодтвердите запуск, завершение или запрос рекламы вторым нажатием.\nЗавершённую трансляцию нельзя возобновить."
+          },
+          "zh-Hans": {
+            "title": "直播控制",
+            "text": "输入已有的直播 ID，先启动编码器。\n查看观众人数、打开工作室或选择广告时长。\n开始直播、结束直播或请求插播广告时，请再次点按以确认。\n结束直播后无法恢复。"
+          }
+        }
       },
       "controls": [
         {
@@ -144,7 +158,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Quick Replies",
-        "text": "Save up to three messages on the PC. Tap a label to post its message. Empty replies are unavailable. The phone receives the labels only."
+        "text": "Save up to three replies on your PC.\nYour phone shows only the labels. Empty replies are disabled.\nTap a label to send its message to live chat immediately.",
+        "translations": {
+          "ar": {
+            "title": "الردود السريعة",
+            "text": "احفظ ما يصل إلى ثلاثة ردود على الكمبيوتر.\nيعرض الهاتف أسماء الردود فقط. الردود الفارغة معطّلة.\nاضغط على اسم الرد لإرساله فورًا إلى دردشة البث."
+          },
+          "ru": {
+            "title": "Быстрые ответы",
+            "text": "Сохраните на компьютере до трёх ответов.\nНа телефоне видны только названия. Пустые ответы недоступны.\nНажмите на название, чтобы сразу отправить ответ в чат трансляции."
+          },
+          "zh-Hans": {
+            "title": "快捷回复",
+            "text": "在电脑上最多可保存三条回复。\n手机只显示回复标签。内容为空的回复不可用。\n点按标签即可立即将对应内容发送到直播聊天室。"
+          }
+        }
       },
       "controls": [
         {
@@ -196,7 +224,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Connect YouTube",
-        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+        "text": "Open Connect YouTube on your PC.\nPaste your channel’s YouTube Data API access token with the youtube.force-ssl scope.\nReplace expired tokens here. Never enter credentials in pad fields.",
+        "translations": {
+          "ar": {
+            "title": "ربط YouTube",
+            "text": "افتح «ربط YouTube» على الكمبيوتر.\nألصق رمز وصول قناتك إلى YouTube Data API بصلاحية youtube.force-ssl.\nاستبدل الرمز هنا عند انتهاء صلاحيته. لا تُدخل بيانات الدخول في حقول الزر."
+          },
+          "ru": {
+            "title": "Подключение YouTube",
+            "text": "Откройте подключение YouTube на компьютере.\nВставьте токен доступа канала к YouTube Data API с правом youtube.force-ssl.\nЗамените токен здесь, когда срок его действия истечёт.\nНе вводите учётные данные в поля кнопки."
+          },
+          "zh-Hans": {
+            "title": "连接 YouTube",
+            "text": "在电脑上打开“连接 YouTube”。\n粘贴频道的 YouTube Data API 访问令牌，需授予 youtube.force-ssl 权限。\n令牌过期后在此更换。请勿在按键字段中输入凭据。"
+          }
+        }
       },
       "singleAction": false,
       "setup": true
@@ -220,7 +262,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Live Viewers",
-        "text": "Updates once per minute. Supply an ID to reduce API usage. Counts can be hidden."
+        "text": "The viewer count updates once a minute. YouTube may hide it.\nEnter the video ID to use less API quota.\nLeave it blank only if one broadcast is live.",
+        "translations": {
+          "ar": {
+            "title": "عدد المشاهدين الآن",
+            "text": "يتحدّث عدد المشاهدين كل دقيقة. قد يخفيه YouTube.\nأدخل معرّف الفيديو لتقليل استهلاك حصة واجهة البرمجة.\nاتركه فارغًا فقط عند وجود بث مباشر واحد."
+          },
+          "ru": {
+            "title": "Зрители в прямом эфире",
+            "text": "Число зрителей обновляется раз в минуту. YouTube может его скрывать.\nУкажите ID видео, чтобы экономить квоту API.\nОставьте поле пустым, только если идёт один эфир."
+          },
+          "zh-Hans": {
+            "title": "实时观看人数",
+            "text": "观看人数每分钟更新一次。YouTube 可能会隐藏人数。\n输入视频 ID 可节省 API 配额。\n仅在只有一场直播时才可留空。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -250,7 +306,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Send Live Chat",
-        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+        "text": "Use Connect YouTube on your PC. Keep credentials out of pad fields.\nEnter the video ID or leave it blank for a single live broadcast.\nWrite up to 200 characters. Tap to send immediately to live chat.",
+        "translations": {
+          "ar": {
+            "title": "إرسال رسالة إلى دردشة البث",
+            "text": "اربط YouTube على الكمبيوتر. لا تُدخل بيانات الدخول في حقول الزر.\nأدخل معرّف الفيديو أو اتركه فارغًا إذا كان هناك بث مباشر واحد فقط.\nاكتب رسالة من 200 حرف كحد أقصى واضغط لإرسالها فورًا إلى الدردشة."
+          },
+          "ru": {
+            "title": "Сообщение в чат трансляции",
+            "text": "Подключите YouTube на компьютере. Не вводите учётные данные в поля кнопки.\nУкажите ID видео. Если идёт только один эфир, поле можно оставить пустым.\nВведите до 200 символов. Нажмите, чтобы сразу отправить сообщение в чат."
+          },
+          "zh-Hans": {
+            "title": "发送直播聊天消息",
+            "text": "在电脑上连接 YouTube。请勿在按键字段中输入凭据。\n输入视频 ID。若只有一场直播，可留空。\n输入不超过 200 个字符的消息，点按后立即发送到直播聊天室。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -283,7 +353,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Insert Ad Cue",
-        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+        "text": "Use Connect YouTube on your PC. Keep credentials out of pad fields.\nEnter the video ID or leave it blank for a single live broadcast.\nChoose 1 to 360 seconds. Tap to request an ad.\nDelivery depends on channel eligibility.",
+        "translations": {
+          "ar": {
+            "title": "طلب فاصل إعلاني",
+            "text": "اربط YouTube على الكمبيوتر. لا تُدخل بيانات الدخول في حقول الزر.\nأدخل معرّف الفيديو أو اتركه فارغًا إذا كان هناك بث مباشر واحد فقط.\nاختر مدة من ثانية واحدة إلى 360 ثانية واضغط لطلب إعلان.\nيعتمد عرض الإعلان على أهلية القناة."
+          },
+          "ru": {
+            "title": "Запрос рекламы",
+            "text": "Подключите YouTube на компьютере. Не вводите учётные данные в поля кнопки.\nУкажите ID видео. Если идёт только один эфир, поле можно оставить пустым.\nВыберите от 1 до 360 секунд и нажмите, чтобы запросить рекламу.\nПоказ зависит от права канала размещать рекламу."
+          },
+          "zh-Hans": {
+            "title": "请求插播广告",
+            "text": "在电脑上连接 YouTube。请勿在按键字段中输入凭据。\n输入视频 ID。若只有一场直播，可留空。\n选择 1 至 360 秒的广告时长，点按即可请求插播广告。\n能否展示广告取决于频道资格。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -306,7 +390,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Open YouTube Studio",
-        "text": "Use Connect YouTube on the PC to save a YouTube Data API user access token. Keep credentials out of pad fields."
+        "text": "Enter a video ID to open its live control room in YouTube Studio.\nLeave it blank to open the Studio home page.\nSign in through your browser. Keep credentials out of pad fields.",
+        "translations": {
+          "ar": {
+            "title": "فتح استوديو YouTube",
+            "text": "أدخل معرّف الفيديو لفتح غرفة التحكّم بالبث في استوديو YouTube.\nاترك الحقل فارغًا لفتح الصفحة الرئيسية للاستوديو.\nسجّل الدخول في المتصفح. لا تُدخل بيانات الدخول في حقول الزر."
+          },
+          "ru": {
+            "title": "Открыть Творческую студию YouTube",
+            "text": "Введите ID видео, чтобы открыть панель управления трансляцией.\nОставьте поле пустым, чтобы открыть главную страницу Творческой студии YouTube.\nВойдите в браузере. Не вводите учётные данные в поля кнопки."
+          },
+          "zh-Hans": {
+            "title": "打开 YouTube 工作室",
+            "text": "输入视频 ID 即可打开该直播在 YouTube 工作室中的直播控制室。\n留空可打开工作室首页。\n请在浏览器中登录。请勿在按键字段中输入凭据。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -329,7 +427,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Go Live",
-        "text": "This changes your broadcast immediately. Check the ID first. Your encoder must already be sending video to go live."
+        "text": "Check the broadcast ID before tapping.\nYour encoder must already be sending video.\nOne tap starts the broadcast immediately.",
+        "translations": {
+          "ar": {
+            "title": "بدء البث المباشر",
+            "text": "تحقّق من معرّف البث قبل الضغط.\nتأكّد من أن برنامج الترميز يرسل الفيديو بالفعل.\nيبدأ البث فورًا بضغطة واحدة."
+          },
+          "ru": {
+            "title": "Начать трансляцию",
+            "text": "Проверьте ID трансляции перед нажатием.\nВидеокодер уже должен передавать видео.\nОдно нажатие сразу запускает эфир."
+          },
+          "zh-Hans": {
+            "title": "开始直播",
+            "text": "点按前请核对直播 ID。\n确保编码器已在发送视频。\n点按一次即开始直播。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -352,7 +464,21 @@
       "holdHotkey": false,
       "help": {
         "title": "End Broadcast",
-        "text": "This changes your broadcast immediately. Check the ID first. Your encoder must already be sending video to go live."
+        "text": "Check the broadcast ID before tapping.\nOne tap ends the broadcast immediately.\nYou cannot resume an ended broadcast.",
+        "translations": {
+          "ar": {
+            "title": "إنهاء البث",
+            "text": "تحقّق من معرّف البث قبل الضغط.\nينتهي البث فورًا بضغطة واحدة.\nلا يمكنك استئناف البث بعد إنهائه."
+          },
+          "ru": {
+            "title": "Завершить трансляцию",
+            "text": "Проверьте ID трансляции перед нажатием.\nОдно нажатие сразу завершает эфир.\nЗавершённую трансляцию нельзя возобновить."
+          },
+          "zh-Hans": {
+            "title": "结束直播",
+            "text": "点按前请核对直播 ID。\n点按一次即结束直播。\n直播结束后无法恢复。"
+          }
+        }
       },
       "singleAction": true
     }
