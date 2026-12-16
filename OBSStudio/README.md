@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] OBS Studio (1.0.2)
+# [Stream Pad] OBS Studio (1.0.5)
 
 Run scenes, recording, streaming, replay, source, media and studio controls with OBS WebSocket v5.
 
@@ -74,7 +74,25 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 
 Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
 
+## 🛠️ For developers
+
+Start with an action ID in [plugin.json](plugin.json) and follow it into [src/plugin.c](src/plugin.c). The [SDK header](../Shared/SDK/StreamPadKit.h) provides `SP_PLUGIN_ALL(serviceEvent)`. The [shared runtime](../Shared/Runtime.h) calls `check()` to validate each job and `run()` for background work.
+
 ## 📜 Changelog
+
+### [1.0.5]
+
+- Clarified which SDK files you can reuse and how the software license covers official GoldKingZ plugins. Plugin controls and saved settings are unchanged.
+
+### [1.0.4]
+
+- All 24 Help guides now use short, separate lines in English, Arabic, Russian and Simplified Chinese.
+- Clarified when OBS changes go live immediately and when a second tap confirms the action.
+- Added specific setup instructions for sources, filters and media. Removed unrelated preview advice from other actions.
+
+### [1.0.3]
+
+- OBS scene, recording and mixer controls now use the StreamPadKit SDK. Existing pads keep their action IDs and settings.
 
 ### [1.0.2]
 

@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.kickbot",
   "name": "Kick",
-  "version": "1.0.3",
+  "version": "1.0.6",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/Kick",
   "restartOnInstall": false,
@@ -54,7 +54,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Speech Mixer",
-        "text": "Connect Speech on the PC. Adjust speech volume, toggle speech, skip the current message or clear waiting messages. Clearing the queue needs a second tap."
+        "text": "Use Connect Speech on your PC.\nDrag the slider to adjust speech volume.\nTurn speech on or off, or skip the current message.\nTap Clear queue twice to remove waiting messages.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالقراءة الصوتية",
+            "text": "استخدم «Connect Speech» على الكمبيوتر.\nحرّك شريط التمرير لضبط مستوى صوت القراءة.\nشغّل القراءة أو أوقفها أو تخطَّ الرسالة الحالية.\nاضغط مرتين على «Clear queue» لحذف الرسائل المنتظرة."
+          },
+          "ru": {
+            "title": "Микшер озвучивания",
+            "text": "На компьютере нажмите «Connect Speech».\nНастройте громкость озвучивания ползунком.\nВключите или выключите озвучивание либо пропустите сообщение.\nНажмите «Clear queue» дважды, чтобы очистить очередь."
+          },
+          "zh-Hans": {
+            "title": "朗读混音器",
+            "text": "在电脑上使用“Connect Speech”连接。\n拖动滑块调节朗读音量。\n可以开启或关闭朗读，也可以跳过当前消息。\n点按两次“Clear queue”可清空待朗读的消息。"
+          }
+        }
       },
       "controls": [
         {
@@ -114,7 +128,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Clip Controls",
-        "text": "Connect Kick and enter your numeric broadcaster ID. Pick a duration and tap Request clip to post !clip. KickBot must have the clip command enabled."
+        "text": "Use Connect Kick and enter the numeric broadcaster ID.\nEnable !clip in KickBot and go live.\nPick a duration and tap Request clip.\nThe pad posts !clip and the duration in chat.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالمقاطع",
+            "text": "استخدم «Connect Kick» وأدخل معرّف صاحب البث الرقمي.\nفعّل أمر ⁦!clip⁩ في KickBot وابدأ البث المباشر.\nحدّد المدة واضغط على «Request clip».\nيرسل الزر أمر ⁦!clip⁩ مع المدة في الدردشة."
+          },
+          "ru": {
+            "title": "Управление клипами",
+            "text": "Нажмите «Connect Kick» и введите числовой ID стримера.\nВключите команду !clip в KickBot и начните трансляцию.\nВыберите длительность и нажмите «Request clip».\nКнопка отправит в чат команду !clip с длительностью."
+          },
+          "zh-Hans": {
+            "title": "剪辑控制",
+            "text": "使用“Connect Kick”连接并输入主播的数字 ID。\n在 KickBot 中启用 !clip 命令，然后开播。\n选择时长并点按“Request clip”。\n按键会将 !clip 命令和时长发送到聊天中。"
+          }
+        }
       },
       "controls": [
         {
@@ -181,7 +209,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Chat Modes",
-        "text": "Enable shortcuts and focus the Kick chat box on your PC. Use the phone or Virtual pad. These buttons type commands and cannot read your chat mode state."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nButtons send commands but cannot read the current mode.\nCheck the result in chat.",
+        "translations": {
+          "ar": {
+            "title": "أوضاع الدردشة",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nترسل الأزرار الأوامر ولا تقرأ الوضع الحالي.\nتحقق من النتيجة في الدردشة."
+          },
+          "ru": {
+            "title": "Режимы чата",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопки отправляют команды, но не считывают режим.\nПроверьте результат в чате."
+          },
+          "zh-Hans": {
+            "title": "聊天模式",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键只能发送命令，无法读取当前模式。\n请在聊天中确认结果。"
+          }
+        }
       },
       "controls": [
         {
@@ -336,7 +378,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Quick Replies",
-        "text": "Save up to three messages on the PC. Tap a label to post its message. Empty replies are unavailable. The phone receives the labels only."
+        "text": "Use Connect Kick and enter the numeric broadcaster ID.\nSave up to three replies on your PC.\nYour phone shows only the labels. Empty replies are disabled.\nTap a label to send the message immediately.",
+        "translations": {
+          "ar": {
+            "title": "الردود السريعة",
+            "text": "استخدم «Connect Kick» وأدخل معرّف صاحب البث الرقمي.\nاحفظ حتى ثلاثة ردود على الكمبيوتر.\nيظهر على الهاتف اسم كل رد فقط، وتُعطّل الردود الفارغة.\nاضغط على اسم الرد لإرساله فورًا."
+          },
+          "ru": {
+            "title": "Быстрые ответы",
+            "text": "Нажмите «Connect Kick» и введите числовой ID стримера.\nСохраните до трёх ответов на компьютере.\nТелефон покажет только названия. Пустые ответы недоступны.\nНажмите на название, чтобы сразу отправить ответ."
+          },
+          "zh-Hans": {
+            "title": "快捷回复",
+            "text": "使用“Connect Kick”连接并输入主播的数字 ID。\n在电脑上最多可保存三条回复。\n手机上只显示标签，空白回复不可用。\n点按标签即可立即发送对应的消息。"
+          }
+        }
       },
       "controls": [
         {
@@ -388,7 +444,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Connect Speech",
-        "text": "Use a read and write API key from KickBot for speech controls."
+        "text": "Create a KickBot API key with read and write access.\nTap this pad on your PC and paste the key.\nThis key controls speech. Chat and clips use Connect Kick.",
+        "translations": {
+          "ar": {
+            "title": "ربط خدمة القراءة الصوتية",
+            "text": "أنشئ مفتاح API في KickBot بصلاحيتَي القراءة والكتابة.\nاضغط على هذا الزر على الكمبيوتر والصق المفتاح.\nهذا المفتاح للقراءة الصوتية. للدردشة والمقاطع استخدم «Connect Kick»."
+          },
+          "ru": {
+            "title": "Подключение озвучивания",
+            "text": "Создайте ключ API KickBot с правами чтения и записи.\nНажмите эту кнопку на компьютере и вставьте ключ.\nКлюч нужен для озвучивания. Для чата и клипов есть «Connect Kick»."
+          },
+          "zh-Hans": {
+            "title": "连接朗读服务",
+            "text": "创建具有读写权限的 KickBot API 密钥。\n在电脑上点按此按键并粘贴密钥。\n这个密钥用于朗读。聊天和剪辑请使用“Connect Kick”。"
+          }
+        }
       },
       "singleAction": false,
       "setup": true
@@ -404,7 +474,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Connect Kick",
-        "text": "Use a Kick OAuth user token with chat:write for chat and clips."
+        "text": "Get a Kick user OAuth token with chat:write access.\nTap this pad on your PC and paste the token.\nChat and clips use this token. Replace it here when it expires.",
+        "translations": {
+          "ar": {
+            "title": "ربط حساب Kick",
+            "text": "احصل على رمز OAuth لمستخدم Kick بصلاحية ⁦chat:write⁩.\nاضغط على هذا الزر على الكمبيوتر والصق الرمز.\nيُستخدم الرمز للدردشة والمقاطع. استبدله هنا عند انتهاء صلاحيته."
+          },
+          "ru": {
+            "title": "Подключение Kick",
+            "text": "Получите токен OAuth пользователя Kick с правом chat:write.\nНажмите эту кнопку на компьютере и вставьте токен.\nТокен нужен для чата и клипов. Замените его здесь, когда срок истечёт."
+          },
+          "zh-Hans": {
+            "title": "连接 Kick",
+            "text": "获取具有 chat:write 权限的 Kick 用户 OAuth 令牌。\n在电脑上点按此按键并粘贴令牌。\n聊天和剪辑共用此令牌。过期后请在这里更换。"
+          }
+        }
       },
       "singleAction": false,
       "setup": true
@@ -420,7 +504,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Bot Dashboard",
-        "text": "Open the KickBot dashboard in your browser to manage speech and clip settings."
+        "text": "Tap the pad to open KickBot in your browser.\nManage speech and clip settings in the dashboard.",
+        "translations": {
+          "ar": {
+            "title": "لوحة تحكم البوت",
+            "text": "اضغط على الزر لفتح KickBot في المتصفح.\nاضبط إعدادات القراءة الصوتية والمقاطع في لوحة التحكم."
+          },
+          "ru": {
+            "title": "Панель управления ботом",
+            "text": "Нажмите кнопку, чтобы открыть KickBot в браузере.\nНа панели управления настройте озвучивание и клипы."
+          },
+          "zh-Hans": {
+            "title": "机器人控制面板",
+            "text": "点按按键，在浏览器中打开 KickBot。\n在控制面板中管理朗读和剪辑设置。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -450,7 +548,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Send Kick Chat",
-        "text": "Use Connect Kick for chat and clips. Use Connect Speech for text-to-speech. Moderation shortcuts require the Kick chat input to have focus."
+        "text": "Use Connect Kick and enter the numeric broadcaster ID.\nEnter a message without a leading slash.\nTap the pad to send it to chat.",
+        "translations": {
+          "ar": {
+            "title": "إرسال رسالة في دردشة Kick",
+            "text": "استخدم «Connect Kick» وأدخل معرّف صاحب البث الرقمي.\nاكتب رسالة لا تبدأ بعلامة «/».\nاضغط على الزر لإرسالها في الدردشة."
+          },
+          "ru": {
+            "title": "Отправка сообщения в чат Kick",
+            "text": "Нажмите «Connect Kick» и введите числовой ID стримера.\nВведите сообщение без символа «/» в начале.\nНажмите кнопку, чтобы отправить его в чат."
+          },
+          "zh-Hans": {
+            "title": "发送 Kick 聊天消息",
+            "text": "使用“Connect Kick”连接并输入主播的数字 ID。\n输入消息，开头不要使用“/”。\n点按按键将消息发送到聊天中。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -483,7 +595,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Request Clip",
-        "text": "Enable the !clip command in KickBot. This pad posts !clip with the chosen length in your channel."
+        "text": "Use Connect Kick and enter the numeric broadcaster ID.\nEnable !clip in KickBot and go live.\nSet the duration to 1–120 seconds.\nTap to post !clip with the duration in chat.",
+        "translations": {
+          "ar": {
+            "title": "طلب مقطع",
+            "text": "استخدم «Connect Kick» وأدخل معرّف صاحب البث الرقمي.\nفعّل أمر ⁦!clip⁩ في KickBot وابدأ البث المباشر.\nحدّد مدة من ثانية واحدة إلى 120 ثانية.\nاضغط لإرسال أمر ⁦!clip⁩ مع المدة في الدردشة."
+          },
+          "ru": {
+            "title": "Запрос клипа",
+            "text": "Нажмите «Connect Kick» и введите числовой ID стримера.\nВключите команду !clip в KickBot и начните трансляцию.\nУкажите длительность от 1 до 120 секунд.\nНажмите кнопку, чтобы отправить в чат !clip с длительностью."
+          },
+          "zh-Hans": {
+            "title": "请求剪辑",
+            "text": "使用“Connect Kick”连接并输入主播的数字 ID。\n在 KickBot 中启用 !clip 命令，然后开播。\n将时长设为 1 至 120 秒。\n点按按键，将 !clip 命令和时长发送到聊天中。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -510,7 +636,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Text to Speech",
-        "text": "Use Connect Kick for chat and clips. Use Connect Speech for text-to-speech. Moderation shortcuts require the Kick chat input to have focus."
+        "text": "Use Connect Speech on your PC.\nChoose Toggle to switch speech on or off with each tap.\nIf the current state is unavailable, choose On or Off.",
+        "translations": {
+          "ar": {
+            "title": "تحويل النص إلى كلام",
+            "text": "استخدم «Connect Speech» على الكمبيوتر.\nاختر «تبديل» لتشغيل القراءة وإيقافها بالتناوب مع كل ضغطة.\nإذا تعذّرت معرفة الحالة الحالية، فاختر «تشغيل» أو «إيقاف»."
+          },
+          "ru": {
+            "title": "Озвучивание текста",
+            "text": "На компьютере нажмите «Connect Speech».\nВ режиме «Переключить» кнопка включает и выключает озвучивание.\nЕсли текущее состояние неизвестно, выберите «Вкл.» или «Выкл.»."
+          },
+          "zh-Hans": {
+            "title": "文字转语音",
+            "text": "在电脑上使用“Connect Speech”连接。\n选择“切换”后，每次点按都会切换朗读状态。\n如果无法读取当前状态，请选择“开启”或“关闭”。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -525,7 +665,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Skip Current Speech",
-        "text": "Use Connect Kick for chat and clips. Use Connect Speech for text-to-speech. Moderation shortcuts require the Kick chat input to have focus."
+        "text": "Use Connect Speech on your PC.\nTap to skip the message playing now.\nWaiting messages stay in the queue.",
+        "translations": {
+          "ar": {
+            "title": "تخطي الرسالة الحالية",
+            "text": "استخدم «Connect Speech» على الكمبيوتر.\nاضغط لتخطي الرسالة التي تُقرأ الآن.\nتبقى الرسائل المنتظرة في القائمة."
+          },
+          "ru": {
+            "title": "Пропуск текущего сообщения",
+            "text": "На компьютере нажмите «Connect Speech».\nНажмите кнопку, чтобы пропустить текущее сообщение.\nОстальные сообщения сохранятся в очереди."
+          },
+          "zh-Hans": {
+            "title": "跳过当前朗读",
+            "text": "在电脑上使用“Connect Speech”连接。\n点按可跳过正在朗读的消息。\n其余待朗读的消息会保留在队列中。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -540,7 +694,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Clear Speech Queue",
-        "text": "Use Connect Kick for chat and clips. Use Connect Speech for text-to-speech. Moderation shortcuts require the Kick chat input to have focus."
+        "text": "Use Connect Speech on your PC.\nOne tap clears all waiting messages.\nUse Skip Current Speech to stop the current message.",
+        "translations": {
+          "ar": {
+            "title": "مسح قائمة انتظار القراءة",
+            "text": "استخدم «Connect Speech» على الكمبيوتر.\nضغطة واحدة تحذف كل الرسائل المنتظرة.\nلإيقاف الرسالة الحالية استخدم «Skip Current Speech»."
+          },
+          "ru": {
+            "title": "Очистка очереди озвучивания",
+            "text": "На компьютере нажмите «Connect Speech».\nОдно нажатие удаляет все сообщения из очереди.\nЧтобы прервать текущее сообщение, нажмите «Skip Current Speech»."
+          },
+          "zh-Hans": {
+            "title": "清空朗读队列",
+            "text": "在电脑上使用“Connect Speech”连接。\n点按一次即会清空所有待朗读的消息。\n要停止当前朗读，请使用“Skip Current Speech”。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -566,7 +734,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Speech Volume",
-        "text": "Use Connect Kick for chat and clips. Use Connect Speech for text-to-speech. Moderation shortcuts require the Kick chat input to have focus."
+        "text": "Use Connect Speech on your PC.\nSet speech volume from 0% to 100%.\nTap the pad to apply that volume in KickBot.",
+        "translations": {
+          "ar": {
+            "title": "مستوى صوت القراءة",
+            "text": "استخدم «Connect Speech» على الكمبيوتر.\nحدّد مستوى صوت القراءة من 0% إلى 100%.\nاضغط على الزر لتطبيق المستوى في KickBot."
+          },
+          "ru": {
+            "title": "Громкость озвучивания",
+            "text": "На компьютере нажмите «Connect Speech».\nЗадайте громкость озвучивания от 0 до 100 %.\nНажмите кнопку, чтобы применить громкость в KickBot."
+          },
+          "zh-Hans": {
+            "title": "朗读音量",
+            "text": "在电脑上使用“Connect Speech”连接。\n将朗读音量设为 0% 至 100%。\n点按按键，在 KickBot 中应用这个音量。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -612,7 +794,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Slow Mode",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nChoose On or Off and set an interval of 1–120 seconds.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad types the /slow command and presses Enter.",
+        "translations": {
+          "ar": {
+            "title": "الوضع البطيء",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nاختر «تشغيل» أو «إيقاف» وحدّد الفاصل من ثانية إلى 120 ثانية.\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيكتب الزر أمر ⁦/slow⁩ ويضغط على مفتاح Enter."
+          },
+          "ru": {
+            "title": "Медленный режим",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nВыберите «Вкл.» или «Выкл.» и интервал от 1 до 120 секунд.\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит команду /slow и нажимает Enter."
+          },
+          "zh-Hans": {
+            "title": "慢速模式",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n选择“开启”或“关闭”，并将间隔设为 1 至 120 秒。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入 /slow 命令并按下回车键。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -648,7 +844,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Subscribers Only",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nChoose On or Off.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad types the /subonly command and presses Enter.",
+        "translations": {
+          "ar": {
+            "title": "للمشتركين فقط",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nاختر «تشغيل» أو «إيقاف».\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيكتب الزر أمر ⁦/subonly⁩ ويضغط على مفتاح Enter."
+          },
+          "ru": {
+            "title": "Только для платных подписчиков",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nВыберите «Вкл.» или «Выкл.».\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит команду /subonly и нажимает Enter."
+          },
+          "zh-Hans": {
+            "title": "仅限订阅者",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n选择“开启”或“关闭”。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入 /subonly 命令并按下回车键。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -684,7 +894,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Followers Only",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nChoose On or Off.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad types the /followonly command and presses Enter.",
+        "translations": {
+          "ar": {
+            "title": "للمتابعين فقط",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nاختر «تشغيل» أو «إيقاف».\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيكتب الزر أمر ⁦/followonly⁩ ويضغط على مفتاح Enter."
+          },
+          "ru": {
+            "title": "Только для фолловеров",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nВыберите «Вкл.» или «Выкл.».\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит команду /followonly и нажимает Enter."
+          },
+          "zh-Hans": {
+            "title": "仅限关注者",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n选择“开启”或“关闭”。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入 /followonly 命令并按下回车键。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -720,7 +944,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Emote Only",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nChoose On or Off.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad types the /emoteonly command and presses Enter.",
+        "translations": {
+          "ar": {
+            "title": "الرموز التعبيرية فقط",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nاختر «تشغيل» أو «إيقاف».\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيكتب الزر أمر ⁦/emoteonly⁩ ويضغط على مفتاح Enter."
+          },
+          "ru": {
+            "title": "Только смайлы",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nВыберите «Вкл.» или «Выкл.».\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит команду /emoteonly и нажимает Enter."
+          },
+          "zh-Hans": {
+            "title": "仅限表情",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n选择“开启”或“关闭”。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入 /emoteonly 命令并按下回车键。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -746,7 +984,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Clear Chat",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad types the /clear command and presses Enter.",
+        "translations": {
+          "ar": {
+            "title": "مسح الدردشة",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيكتب الزر أمر ⁦/clear⁩ ويضغط على مفتاح Enter."
+          },
+          "ru": {
+            "title": "Очистка чата",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит команду /clear и нажимает Enter."
+          },
+          "zh-Hans": {
+            "title": "清空聊天",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入 /clear 命令并按下回车键。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -772,7 +1024,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Reset Chat Modes",
-        "text": "Opt in, focus the chat box in a Kick browser tab, then press on a phone or virtual pad. This types a fixed slash command and presses Enter. The browser title cannot verify the focused text box."
+        "text": "Enable the shortcut. You need Kick moderator rights.\nClick the empty Kick chat box in your browser.\nThe window title cannot confirm which field is active.\nTap the button on your phone or Virtual pad.\nThe pad turns off four modes with slash commands and Enter.\nDo not type or switch windows until it finishes.",
+        "translations": {
+          "ar": {
+            "title": "إعادة ضبط أوضاع الدردشة",
+            "text": "فعّل الاختصار. تحتاج إلى صلاحيات الإشراف في Kick.\nانقر داخل حقل دردشة Kick الفارغ في المتصفح.\nلا يمكن تحديد الحقل النشط من عنوان النافذة.\nاضغط على الزر في الهاتف أو اللوحة الافتراضية.\nيرسل الزر أربعة أوامر تبدأ بعلامة «/» مع Enter لإيقاف الأوضاع.\nلا تكتب ولا تبدّل النوافذ حتى ينتهي الإرسال."
+          },
+          "ru": {
+            "title": "Сброс режимов чата",
+            "text": "Включите сочетание клавиш. Нужны права модератора Kick.\nЩёлкните пустое поле чата Kick в браузере.\nПо заголовку окна нельзя определить активное поле.\nНажмите кнопку на телефоне или виртуальной панели.\nКнопка вводит четыре команды с «/» и нажимает Enter после каждой.\nПока идёт сброс режимов, не печатайте и не меняйте окно."
+          },
+          "zh-Hans": {
+            "title": "重置聊天模式",
+            "text": "确保拥有 Kick 聊天管理权限，再启用快捷键。\n在浏览器中点击空白的 Kick 聊天输入框。\n无法根据窗口标题判断当前输入框。\n在手机或虚拟面板上点按按键。\n按键会输入四条斜杠命令，每条后按回车以关闭各模式。\n发送结束前，请勿打字或切换窗口。"
+          }
+        }
       },
       "singleAction": true
     }

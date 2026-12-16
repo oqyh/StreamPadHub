@@ -1,4 +1,7 @@
 #include "../../Shared/Runtime.h"
+
+SP_PLUGIN_ALL(serviceEvent)
+
 #define KB_KEY L"StreamPad/GoldKingZ/KickBot"
 #define KICK_KEY L"StreamPad/GoldKingZ/Kick"
 static unsigned refreshMs(Job *j){return IS("desk-speech")?4500:0;}
@@ -15,8 +18,6 @@ static const char *check(Job *j){
     if(IS("slow")&&!range(j->value,1,120))return "Choose 1 to 120 seconds.";
     return NULL;
 }
-// Moderation slash commands are desktop shortcuts. Only type fixed commands
-// into the user's foreground Kick browser window after an explicit opt-in.
 static int sendCommand(HWND fg,const char *command){
     if(fg!=GetForegroundWindow())return 0;
     INPUT keys[96]={0};int n=0;

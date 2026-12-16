@@ -1,6 +1,8 @@
-// OBS WebSocket v5 on loopback. No remote address is accepted from a profile.
 #define OBS_SCENE_PANEL
 #include "../../Shared/Runtime.h"
+
+SP_PLUGIN_ALL(serviceEvent)
+
 #include <shlobj.h>
 #define KEY L"StreamPad/GoldKingZ/OBS"
 static void shutdownService(void){}
@@ -40,7 +42,6 @@ static int identify(Job *j,HINTERNET ws){
     if(!ok&&!*j->note)note(j,"Check OBS login");
     drop(o);drop(reply);return ok;
 }
-// Consumes request data and returns owned response data, including empty successes.
 static cJSON *call(Job *j,HINTERNET ws,const char *type,cJSON *data){
     cJSON *o=cJSON_CreateObject(),*d=cJSON_AddObjectToObject(o,"d");
     putN(o,"op",6);putS(d,"requestId","pad");putS(d,"requestType",type);

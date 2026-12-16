@@ -2,7 +2,7 @@
   "abi": 1,
   "id": "gkz.obsstudio",
   "name": "OBS Studio",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/OBSStudio",
   "restartOnInstall": false,
@@ -48,8 +48,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Production Controls",
-        "text": "Control the stream, recording and replay from one pad. Live highlights follow OBS. Confirm a stream or recording change with a second tap. A chapter requires a supported recording format."
+        "title": "Production controls",
+        "text": "Control streaming, recording and replays.\nHighlights show what’s active in OBS.\nTap again to confirm starting or stopping a stream or recording.\nChapters require a compatible OBS version and recording format.",
+        "translations": {
+          "ar": {
+            "title": "التحكم في البث والتسجيل",
+            "text": "تحكّم في البث والتسجيل والإعادة.\nتُظهر الأزرار المضيئة ما يعمل في OBS.\nاضغط مجددًا لتأكيد بدء البث أو التسجيل أو إيقافه.\nتتطلب الفصول إصدارًا من OBS وتنسيق تسجيل يدعمانها."
+          },
+          "ru": {
+            "title": "Управление эфиром",
+            "text": "Управляйте трансляцией, записью и повторами.\nПодсветка показывает активные функции OBS.\nПовторным нажатием подтвердите запуск или остановку эфира или записи.\nВерсия OBS и формат записи должны поддерживать главы."
+          },
+          "zh-Hans": {
+            "title": "制作控制",
+            "text": "控制直播、录制和回放。\n高亮按钮表示 OBS 中已启用的功能。\n再次轻点，确认开始或停止直播或录制。\nOBS 版本和录制格式都需要支持章节标记。"
+          }
+        }
       },
       "controls": [
         {
@@ -146,8 +160,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Input Mixer",
-        "text": "Enter an OBS audio input name exactly. Drag the slider to adjust its volume or tap Mute. The readout follows OBS. Values above unity are shown at the top of the slider."
+        "title": "Input mixer",
+        "text": "Enter the exact audio input name from OBS.\nDrag to change the volume or tap to mute.\nThe slider follows OBS and tops out at 100%.",
+        "translations": {
+          "ar": {
+            "title": "مزج صوت المدخل",
+            "text": "أدخل اسم مدخل الصوت كما يظهر في OBS.\nاسحب المنزلق لتعديل الصوت أو اضغط زر الكتم.\nيعرض المنزلق مستوى OBS حتى 100٪."
+          },
+          "ru": {
+            "title": "Микшер входа",
+            "text": "Введите точное имя аудиовхода из OBS.\nПеретащите ползунок громкости или выключите звук кнопкой.\nПолзунок показывает уровень из OBS до 100%."
+          },
+          "zh-Hans": {
+            "title": "输入混音器",
+            "text": "准确输入 OBS 中的音频输入名称。\n拖动滑块调节音量，或轻点静音按钮。\n滑块跟随 OBS 的音量，最高显示 100%。"
+          }
+        }
       },
       "controls": [
         {
@@ -222,8 +250,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Scene Switcher",
-        "text": "Enter one to four scene names. Tap to put a scene on air. Select Preview in settings to stage scenes in Studio Mode, then tap Take live. The highlight follows the selected destination in OBS."
+        "title": "Scene switcher",
+        "text": "Enter up to four exact scene names from OBS.\nProgram switches the live scene immediately.\nFor Preview, enable Studio Mode and select a scene.\nTap Take live to send the preview to the output.\nThe highlight follows the selected OBS view.",
+        "translations": {
+          "ar": {
+            "title": "تبديل المشاهد",
+            "text": "أدخل أسماء أربعة مشاهد كحد أقصى كما تظهر في OBS.\nيبدّل خيار Program المشهد المعروض فورًا.\nللمعاينة، فعّل وضع الاستوديو واختر Preview ثم حدّد مشهدًا.\nاضغط Take live لعرض المشهد على البث.\nيُميّز الزر المضيء المشهد الحالي في العرض المختار."
+          },
+          "ru": {
+            "title": "Переключение сцен",
+            "text": "Введите до четырёх точных названий сцен из OBS.\nРежим Program сразу выводит сцену в эфир.\nДля предпросмотра включите режим студии, выберите Preview и сцену.\nНажмите Take live для вывода сцены в эфир.\nПодсветка отмечает текущую сцену выбранного режима."
+          },
+          "zh-Hans": {
+            "title": "场景切换",
+            "text": "准确输入 OBS 中的场景名称，最多四个。\n选择 Program 会立即切换输出场景。\n如需预览，启用工作室模式，选择 Preview 和要预览的场景。\n轻点 Take live，将预览场景切换到输出。\n高亮表示所选模式下的当前场景。"
+          }
+        }
       },
       "controls": [
         {
@@ -307,8 +349,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Media Player",
-        "text": "Control playback of one OBS media input or playlist. Previous and Next require a playlist."
+        "title": "Media player",
+        "text": "Enter the exact media source name from OBS.\nTap a playback control for that source.\nPrevious and Next need a playlist.",
+        "translations": {
+          "ar": {
+            "title": "مشغّل الوسائط",
+            "text": "أدخل اسم مصدر الوسائط كما يظهر في OBS.\nاضغط زر التشغيل المطلوب لهذا المصدر.\nيتطلب التنقل بين المقاطع قائمة تشغيل."
+          },
+          "ru": {
+            "title": "Медиаплеер",
+            "text": "Введите точное имя медиаисточника из OBS.\nНажимайте кнопки для управления воспроизведением.\nДля перехода между треками нужен плейлист."
+          },
+          "zh-Hans": {
+            "title": "媒体播放器",
+            "text": "准确输入 OBS 中的媒体源名称。\n轻点播放控件来控制该媒体源。\n上一项和下一项需要播放列表。"
+          }
+        }
       },
       "controls": [
         {
@@ -389,8 +445,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Connect OBS",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Connect to OBS",
+        "text": "Enable the OBS WebSocket server on port 4455.\nKeep authentication enabled.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "الاتصال ببرنامج OBS",
+            "text": "فعّل خادم WebSocket في OBS على المنفذ 4455.\nاترك المصادقة مفعّلة.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Подключение к OBS",
+            "text": "Включите сервер WebSocket в OBS на порту 4455.\nОставьте аутентификацию включённой.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "连接 OBS",
+            "text": "在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n保持身份验证开启。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": false,
       "setup": true
@@ -417,8 +487,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "OBS Status",
-        "text": "Updates every five seconds while Stream Pad requests live pad states."
+        "title": "OBS status",
+        "text": "Choose streaming, recording or replay to monitor.\nStatus refreshes every 5 seconds while live checks are active.",
+        "translations": {
+          "ar": {
+            "title": "حالة OBS",
+            "text": "اختر متابعة حالة البث أو التسجيل أو الإعادة.\nتتحدّث الحالة كل 5 ثوانٍ أثناء المتابعة المباشرة."
+          },
+          "ru": {
+            "title": "Состояние OBS",
+            "text": "Выберите трансляцию, запись или повторы для отслеживания.\nПри активном опросе статус обновляется каждые 5 секунд."
+          },
+          "zh-Hans": {
+            "title": "OBS 状态",
+            "text": "选择监测直播、录制或回放状态。\n实时检测期间，状态每 5 秒刷新一次。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -432,8 +516,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Start / Stop Stream",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Start or stop streaming",
+        "text": "One tap starts or stops your stream immediately.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "بدء البث أو إيقافه",
+            "text": "ضغطة واحدة تبدأ البث أو توقفه فورًا.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Запуск и остановка трансляции",
+            "text": "Одно нажатие сразу запускает или останавливает трансляцию.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "开始或停止直播",
+            "text": "轻点一次会立即开始或停止直播。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -447,8 +545,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Record",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Start or stop recording",
+        "text": "One tap starts or stops recording immediately.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "بدء التسجيل أو إيقافه",
+            "text": "ضغطة واحدة تبدأ التسجيل أو توقفه فورًا.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Запуск и остановка записи",
+            "text": "Одно нажатие сразу запускает или останавливает запись.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "开始或停止录制",
+            "text": "轻点一次会立即开始或停止录制。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -462,8 +574,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Pause / Resume Recording",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Pause or resume recording",
+        "text": "While recording, tap to pause or resume.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "إيقاف التسجيل مؤقتًا أو استئنافه",
+            "text": "أثناء التسجيل، اضغط للإيقاف المؤقت أو الاستئناف.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Пауза и продолжение записи",
+            "text": "Во время записи нажмите для паузы или продолжения.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "暂停或继续录制",
+            "text": "录制时轻点即可暂停或继续。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -477,8 +603,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Replay Buffer",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Replay buffer",
+        "text": "Tap to start or stop the replay buffer.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "ذاكرة الإعادة المؤقتة",
+            "text": "اضغط لتشغيل ذاكرة الإعادة المؤقتة أو إيقافها.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Буфер повтора",
+            "text": "Нажмите для запуска или остановки буфера повтора.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "回放缓存",
+            "text": "轻点即可启动或停止回放缓存。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -492,8 +632,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Save Replay",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Save a replay",
+        "text": "Start the replay buffer first.\nTap to save the buffered clip.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "حفظ مقطع الإعادة",
+            "text": "شغّل ذاكرة الإعادة المؤقتة أولًا.\nاضغط لحفظ المقطع المخزّن مؤقتًا.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Сохранение повтора",
+            "text": "Сначала запустите буфер повтора.\nНажмите, чтобы сохранить фрагмент из буфера.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "保存回放",
+            "text": "先启动回放缓存。\n轻点即可保存缓存中的片段。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -508,7 +662,21 @@
       "holdHotkey": false,
       "help": {
         "title": "Studio Mode",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "text": "Tap to turn Studio Mode on or off.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "وضع الاستوديو",
+            "text": "اضغط لتفعيل وضع الاستوديو أو إيقافه.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Режим студии",
+            "text": "Нажмите, чтобы включить или отключить режим студии.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "工作室模式",
+            "text": "轻点即可开启或关闭工作室模式。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -522,8 +690,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Transition Preview",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Send preview to program",
+        "text": "In Studio Mode, select a preview scene.\nTap to switch to it using the active transition.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "عرض مشهد المعاينة على البث",
+            "text": "اختر مشهد المعاينة في وضع الاستوديو.\nاضغط لعرضه باستخدام الانتقال الحالي.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Вывод сцены в эфир",
+            "text": "В режиме студии выберите сцену для предпросмотра.\nНажмите для вывода сцены с текущим переходом.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "将预览切换到输出",
+            "text": "在工作室模式下选择预览场景。\n轻点即可使用当前转场切换到该场景。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -545,8 +727,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Scene Collection",
-        "text": "Enter the exact collection name shown in OBS. The preview scene needs Studio Mode."
+        "title": "Scene collection",
+        "text": "Enter the exact collection name from OBS.\nTap to load that collection.",
+        "translations": {
+          "ar": {
+            "title": "مجموعة المشاهد",
+            "text": "أدخل اسم مجموعة المشاهد كما يظهر في OBS.\nاضغط لتحميل المجموعة."
+          },
+          "ru": {
+            "title": "Коллекция сцен",
+            "text": "Введите точное название коллекции из OBS.\nНажмите, чтобы загрузить коллекцию."
+          },
+          "zh-Hans": {
+            "title": "场景集合",
+            "text": "准确输入 OBS 中的场景集合名称。\n轻点即可加载该集合。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -568,8 +764,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Program Scene",
-        "text": "Enter the exact scene name shown in OBS. The preview scene needs Studio Mode."
+        "title": "Program scene",
+        "text": "Enter the exact scene name from OBS.\nTap to switch the output to that scene immediately.",
+        "translations": {
+          "ar": {
+            "title": "المشهد المعروض",
+            "text": "أدخل اسم المشهد كما يظهر في OBS.\nاضغط لعرض المشهد فورًا."
+          },
+          "ru": {
+            "title": "Сцена в эфире",
+            "text": "Введите точное название сцены из OBS.\nНажмите, чтобы сразу вывести сцену в эфир."
+          },
+          "zh-Hans": {
+            "title": "输出场景",
+            "text": "准确输入 OBS 中的场景名称。\n轻点即可立即切换到该输出场景。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -591,8 +801,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Preview Scene",
-        "text": "Enter the exact scene name shown in OBS. The preview scene needs Studio Mode."
+        "title": "Preview scene",
+        "text": "Enable Studio Mode in OBS.\nEnter the exact scene name from OBS.\nTap to preview the scene before going live.",
+        "translations": {
+          "ar": {
+            "title": "معاينة مشهد",
+            "text": "فعّل وضع الاستوديو في OBS.\nأدخل اسم المشهد كما يظهر في OBS.\nاضغط لمعاينة المشهد قبل عرضه على البث."
+          },
+          "ru": {
+            "title": "Предпросмотр сцены",
+            "text": "Включите режим студии в OBS.\nВведите точное название сцены из OBS.\nНажмите для предпросмотра сцены до вывода в эфир."
+          },
+          "zh-Hans": {
+            "title": "预览场景",
+            "text": "在 OBS 中启用工作室模式。\n准确输入 OBS 中的场景名称。\n轻点即可在切换输出前预览该场景。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -614,8 +838,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Active Transition",
-        "text": "Enter the exact transition name shown in OBS. The preview scene needs Studio Mode."
+        "title": "Active transition",
+        "text": "Enter the exact transition name from OBS.\nTap to use it for scene changes.",
+        "translations": {
+          "ar": {
+            "title": "الانتقال الحالي",
+            "text": "أدخل اسم الانتقال كما يظهر في OBS.\nاضغط لاستخدامه عند تبديل المشاهد."
+          },
+          "ru": {
+            "title": "Текущий переход",
+            "text": "Введите точное название перехода из OBS.\nНажмите, чтобы использовать его при смене сцен."
+          },
+          "zh-Hans": {
+            "title": "当前转场",
+            "text": "准确输入 OBS 中的转场名称。\n轻点即可将其设为场景切换时的转场。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -637,8 +875,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Mute Input",
-        "text": "Enter the exact input name shown in OBS. The preview scene needs Studio Mode."
+        "title": "Mute or unmute an input",
+        "text": "Enter the exact audio input name from OBS.\nTap to mute or unmute that input.",
+        "translations": {
+          "ar": {
+            "title": "كتم صوت المدخل أو إلغاء الكتم",
+            "text": "أدخل اسم مدخل الصوت كما يظهر في OBS.\nاضغط لكتم صوت المدخل أو إلغاء الكتم."
+          },
+          "ru": {
+            "title": "Звук аудиовхода",
+            "text": "Введите точное имя аудиовхода из OBS.\nНажмите, чтобы выключить или включить звук входа."
+          },
+          "zh-Hans": {
+            "title": "输入静音",
+            "text": "准确输入 OBS 中的音频输入名称。\n轻点即可静音或取消静音。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -667,8 +919,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Show / Hide Source",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Show or hide a source",
+        "text": "Enter the exact scene and source names from OBS.\nTap to show or hide the source in that scene.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "إظهار المصدر أو إخفاؤه",
+            "text": "أدخل اسمي المشهد والمصدر كما يظهران في OBS.\nاضغط لإظهار المصدر في المشهد أو إخفائه.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Видимость источника",
+            "text": "Введите точные названия сцены и источника из OBS.\nНажмите, чтобы показать или скрыть источник в сцене.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "显示或隐藏来源",
+            "text": "准确输入 OBS 中的场景和来源名称。\n轻点即可在该场景中显示或隐藏来源。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -697,8 +963,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Toggle Filter",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Toggle a filter",
+        "text": "Enter the exact source and filter names from OBS.\nTap to enable or disable the filter.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "تفعيل الفلتر أو إيقافه",
+            "text": "أدخل اسمي المصدر والفلتر كما يظهران في OBS.\nاضغط لتفعيل الفلتر أو إيقافه.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Управление фильтром",
+            "text": "Введите точные названия источника и фильтра из OBS.\nНажмите, чтобы включить или отключить фильтр.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "切换滤镜",
+            "text": "准确输入 OBS 中的来源和滤镜名称。\n轻点即可启用或禁用滤镜。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -734,8 +1014,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Media Control",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Media control",
+        "text": "Enter the exact media source name from OBS.\nChoose a playback action.\nPrevious and Next need a playlist.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "التحكم بالوسائط",
+            "text": "أدخل اسم مصدر الوسائط كما يظهر في OBS.\nاختر أمر التشغيل.\nيتطلب التنقل بين المقاطع قائمة تشغيل.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Управление воспроизведением",
+            "text": "Введите точное имя медиаисточника из OBS.\nВыберите действие воспроизведения.\nДля перехода между треками нужен плейлист.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "媒体控制",
+            "text": "准确输入 OBS 中的媒体源名称。\n选择播放操作。\n上一项和下一项需要播放列表。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -767,8 +1061,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Input Volume",
-        "text": "Enable the OBS WebSocket server on port 4455. Run the Connect pad on your PC to save its password."
+        "title": "Input volume",
+        "text": "Enter the exact audio input name from OBS.\nSet the volume from 0% to 100%.\nEnable the OBS WebSocket server on port 4455.\nRun Connect OBS on this PC to save the password.",
+        "translations": {
+          "ar": {
+            "title": "مستوى صوت المدخل",
+            "text": "أدخل اسم مدخل الصوت كما يظهر في OBS.\nاضبط مستوى الصوت من 0٪ إلى 100٪.\nفعّل خادم WebSocket في OBS على المنفذ 4455.\nشغّل زر Connect OBS على هذا الكمبيوتر لحفظ كلمة المرور."
+          },
+          "ru": {
+            "title": "Громкость входа",
+            "text": "Введите точное имя аудиовхода из OBS.\nЗадайте громкость от 0 до 100%.\nВключите сервер WebSocket в OBS на порту 4455.\nНажмите Connect OBS на этом ПК, чтобы сохранить пароль."
+          },
+          "zh-Hans": {
+            "title": "输入音量",
+            "text": "准确输入 OBS 中的音频输入名称。\n将音量设为 0% 到 100% 之间的值。\n在 OBS 中启用 WebSocket 服务器，端口设为 4455。\n在本机运行 Connect OBS，保存服务器密码。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -790,8 +1098,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Recording Chapter",
-        "text": "Requires a recording format and OBS version that support chapter markers."
+        "title": "Recording chapter",
+        "text": "Enter a chapter name if you like.\nTap during recording to add a chapter marker.\nChapters require a compatible OBS version and recording format.",
+        "translations": {
+          "ar": {
+            "title": "فصل في التسجيل",
+            "text": "أدخل اسمًا للفصل إن أردت.\nاضغط أثناء التسجيل لإضافة علامة فصل.\nتتطلب الفصول إصدارًا من OBS وتنسيق تسجيل يدعمانها."
+          },
+          "ru": {
+            "title": "Глава записи",
+            "text": "При желании укажите название главы.\nНажмите во время записи, чтобы добавить метку главы.\nВерсия OBS и формат записи должны поддерживать главы."
+          },
+          "zh-Hans": {
+            "title": "录制章节",
+            "text": "可以输入章节名称。\n录制时轻点即可添加章节标记。\nOBS 版本和录制格式都需要支持章节标记。"
+          }
+        }
       },
       "singleAction": true
     },
@@ -813,8 +1135,22 @@
       "liveStatus": true,
       "holdHotkey": false,
       "help": {
-        "title": "Save Screenshot",
-        "text": "Leave blank to capture the current program scene. Files go to Pictures on this PC."
+        "title": "Save a screenshot",
+        "text": "Enter the exact source or scene name from OBS.\nLeave it blank to capture the current program scene.\nFind the PNG in Pictures on this PC.",
+        "translations": {
+          "ar": {
+            "title": "حفظ لقطة شاشة",
+            "text": "أدخل اسم المصدر أو المشهد كما يظهر في OBS.\nاترك الحقل فارغًا لالتقاط المشهد المعروض حاليًا.\nستجد ملف PNG في مجلد الصور على هذا الكمبيوتر."
+          },
+          "ru": {
+            "title": "Сохранение снимка",
+            "text": "Введите точное название источника или сцены из OBS.\nОставьте поле пустым для снимка текущей сцены в эфире.\nФайл PNG сохраняется в папке «Изображения» на этом ПК."
+          },
+          "zh-Hans": {
+            "title": "保存截图",
+            "text": "准确输入 OBS 中的来源或场景名称。\n留空可截取当前输出场景。\nPNG 文件保存在本机的“图片”文件夹中。"
+          }
+        }
       },
       "singleAction": true
     }

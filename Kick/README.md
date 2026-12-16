@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] Kick (1.0.3)
+# [Stream Pad] Kick (1.0.6)
 
 Send chat messages, request clips and control text-to-speech on Kick. Opt in to focused browser shortcuts for moderation.
 
@@ -69,7 +69,24 @@ Expand **Single actions** for standalone pads. Setup actions stay visible beside
 
 Open **Help** on the pad for setup instructions. A queued command is pending. Check its badge for the result. Use only profiles you trust and check imported actions before enabling them. A connected service acts as your current account. A desktop shortcut reports the key delivery only.
 
+## 🛠️ For developers
+
+Start with an action ID in [plugin.json](plugin.json) and follow it into [src/plugin.c](src/plugin.c). The [SDK header](../Shared/SDK/StreamPadKit.h) provides `SP_PLUGIN_ALL(serviceEvent)`. The [shared runtime](../Shared/Runtime.h) calls `check()` to validate each job and `run()` for background work.
+
 ## 📜 Changelog
+
+### [1.0.6]
+
+- Clarified which SDK files you can reuse and how the software license covers official GoldKingZ plugins. Plugin controls and saved settings are unchanged.
+
+### [1.0.5]
+
+- Updated all 19 Help guides with short instructions in English, Arabic, Russian and Simplified Chinese.
+- Added specific steps for each speech and chat action, including reminders to check the active chat box before using moderation shortcuts.
+
+### [1.0.4]
+
+- Kick chat, speech and clip controls now use the StreamPadKit SDK. Existing pads keep their action IDs and settings.
 
 ### [1.0.3]
 
