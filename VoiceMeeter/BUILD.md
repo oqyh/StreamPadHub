@@ -8,14 +8,14 @@ This is a standalone plugin project. You can move the entire folder to its own r
 
 ## Install from Plugin Hub
 
-Choose **Plugins → Plugin Hub → VoiceMeeter**. Review the source and choose **Install**, or **Update** if an earlier version is installed. Version 1.0.6 ships three static icons and the six original Audio On-Off GIFs. Open **Choose Image → Animated → VoiceMeeter** to assign them. Existing Toggle pads keep their settings. The plugin requires VoiceMeeter on this PC.
+Choose **Plugins → Plugin Hub → VoiceMeeter**. Review the source and choose **Install**, or **Update** if an earlier version is installed. Version 1.0.12 ships 14 static icons and 14 matching animations. Open **Choose Image → Animated → VoiceMeeter** to assign them. Existing Toggle pads keep their settings. The plugin requires VoiceMeeter on this PC.
 
 ## Install the ready-made plugin
 
 In **Plugins → Plugin Hub**, select **Import local plugin**. Choose a compiled ZIP or `release\VoiceMeeter\plugin.json`. If the installed copy differs, you can install alongside it, replace with a backup, or cancel. To install by hand, follow the steps below.
 
 1. Extract the plugin package. If the ZIP contains the DLL directly, extract it into a folder named `VoiceMeeter`. In Stream Pad, go to **Action library → Plugins → Plugin Hub → Open Plugins folder**.
-2. Copy the **VoiceMeeter** folder there. The final folder `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter` should directly contain `StreamPadPlugin.dll` and `plugin.json` alongside the README, both license files and an `images` folder containing three PNGs, six animated icons and two complete guides and twelve individual step GIFs. Avoid an extra nested folder.
+2. Copy the **VoiceMeeter** folder there. The final folder `%LOCALAPPDATA%\StreamPad\Plugins\VoiceMeeter` should directly contain `StreamPadPlugin.dll` and `plugin.json` alongside the README, both license files and an `images` folder containing 14 PNGs, 14 animated icons, two complete guides and twelve individual step GIFs. Avoid an extra nested folder.
 3. Start VoiceMeeter. In Stream Pad, open **Plugins → VoiceMeeter** and drag **VoiceMeeter Gain** or **VoiceMeeter Toggle** onto an empty pad.
 4. Choose the mixer assignments below, select **Apply settings** and press the pad.
 
@@ -40,7 +40,7 @@ Under **Edit pad → Hotkeys**, assign **Toggle**, **ON · Mode 1** or **OFF · 
 
 ## Build from source
 
-Double-click [build.bat](build.bat). The default build writes the DLL, manifest and artwork to `release\VoiceMeeter`. The DLL and `plugin.json` stay at the top level. The nine icons and both offline API guides go in `release\VoiceMeeter\images`. The build replaces the generated folder only after packaging succeeds. It leaves Stream Pad and the installed plugin untouched.
+Double-click [build.bat](build.bat). The default build writes the DLL, manifest and artwork to `release\VoiceMeeter`. The DLL and `plugin.json` stay at the top level. The 28 icons and both offline API guides go in `release\VoiceMeeter\images`. The build replaces the generated folder only after packaging succeeds. It leaves Stream Pad and the installed plugin untouched.
 
 > [!TIP]
 > Put new artwork in [images/](images/), declare its relative path in `packageFiles` and assign it through `categoryImage`, `actions[].image`, `actions[].help.image` or `imageCategories`. See the [JSON walkthrough](CUSTOM-PLUGINS.md#image-categories-from-github). Both build scripts read the same manifest.

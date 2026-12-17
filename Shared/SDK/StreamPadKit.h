@@ -9,8 +9,8 @@
 #include <errno.h>
 #include <math.h>
 
-#define SP_KIT_VERSION 10200
-#define SP_KIT_VERSION_TEXT "1.2.0"
+#define SP_KIT_VERSION 10300
+#define SP_KIT_VERSION_TEXT "1.3.0"
 enum { SP_UNAVAILABLE=-1, SP_OFF=0, SP_ON=1 };
 
 typedef struct SpPad { StreamPadEvent *event; int error; } SpPad;

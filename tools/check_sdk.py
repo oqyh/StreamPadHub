@@ -22,7 +22,7 @@ def check_source(folder, manifest):
         raise ValueError(f'{folder.name} must use SP_PLUGIN or SP_PLUGIN_ALL in src/plugin.c')
     if not re.search(r'^\s*#\s*include\s*"[^"]*(?:StreamPadKit|Runtime)\.h"', code, re.M):
         raise ValueError(f'{folder.name} must include StreamPadKit.h or Shared/Runtime.h')
-    for name in ('StreamPad.h', 'StreamPadKit.h', 'Package.c', 'PackagePaths.h'):
+    for name in ('StreamPad.h', 'StreamPadKit.h', 'Package.c', 'Choices.js','EditFields.h','PackagePaths.h'):
         copy = folder / 'SDK' / name
         if copy.exists() and copy.read_bytes() != (ROOT/'Shared/SDK'/name).read_bytes():
             raise ValueError(f'{copy} differs from Shared/SDK. Sync SDK files before building.')

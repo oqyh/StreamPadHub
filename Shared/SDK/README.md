@@ -1,4 +1,6 @@
-# Stream Pad plugin SDK 1.2.0
+# Stream Pad plugin SDK 1.3.0
+
+[Edit Pad fields and dropdowns](EDIT-PAD.md) covers locked values, file pickers, conditions, presets and menus supplied by the PC.
 
 ## Design a touch plugin
 

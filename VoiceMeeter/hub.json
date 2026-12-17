@@ -1,7 +1,24 @@
 {
   "category": "Audio",
-  "description": "Toggle mixer settings or adjust linked strips with a vertical or horizontal dB slider. Includes six animated microphone, music and speaker icons in Animated → VoiceMeeter. Requires VoiceMeeter on this PC.",
-  "tags": ["microphone", "routing", "mixer", "toggle", "gain", "volume", "speaker", "music", "animated"],
+  "description": "Toggle routes and adjust gain with a vertical or horizontal slider. Includes 14 matching static and animated designs for the microphone, music, speakers, headphones and mixer. Requires VoiceMeeter on this PC.",
+  "tags": [
+    "microphone",
+    "routing",
+    "mixer",
+    "toggle",
+    "gain",
+    "volume",
+    "speaker",
+    "music",
+    "animated"
+  ],
   "logo": "images/mixer.png",
-  "images": ["images/active.gif", "images/muted.gif", "images/music-on.gif", "images/music-off.gif", "images/speaker-on.gif", "images/speaker-off.gif"]
+  "images": [
+    "images/studio-mic-on.gif",
+    "images/studio-music-on.gif",
+    "images/studio-speaker-on.gif",
+    "images/studio-audio-on.gif",
+    "images/mixer.gif",
+    "images/gain.gif"
+  ]
 }
