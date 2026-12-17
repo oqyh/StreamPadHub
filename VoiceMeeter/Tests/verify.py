@@ -35,17 +35,16 @@ for s in [doc.get('categoryImage'),*(a.get('image') for a in doc['actions'])]:
 for category in doc.get('imageCategories',[]):
     assert all(it['file'] in pictures for it in category['images'])
 if doc['id']=='gkz.voicemeeter':
-    assert sum(s.endswith('.png') for s in pictures)==3
+    assert sum(s.endswith('.png') for s in pictures)==14
     assert actions=={'toggle','gain'} and doc['actions'][1]['dbFader']
     assert doc['actions'][1]['useImageOnPad'] is True
     for a in doc['actions']:
         assert a['image']=='images/'+a['id']+'.png'
         icon=(folder/a['image']).read_bytes()
-        assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack_from('>II',icon,16)==(160,160)
+        assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack_from('>II',icon,16)==(144,144)
     guides={a['help']['image'] for a in doc['actions']}
     assert len(guides)==2
     # The two overview GIFs and their individual steps are help resources.
-    # The image picker should show only the icons and six pad animations.
     steps={step['image'] for a in doc['actions'] for step in a['help']['steps']}
     assert all(len(a['help']['steps'])==6 for a in doc['actions'])
     assert len(steps)==12 and guides.isdisjoint(steps)
@@ -53,8 +52,8 @@ if doc['id']=='gkz.voicemeeter':
         assert guide in pictures and (folder/guide).read_bytes().startswith(b'GIF89a')
     pad_art=pictures-guides-steps
     assert {it['file'] for cat in doc['imageCategories'] for it in cat['images']}==pad_art
-    assert sum(s.endswith('.gif') for s in pad_art)==6
-    assert len(pad_art)==9
+    assert sum(s.endswith('.gif') for s in pad_art)==14
+    assert len(pad_art)==28
 data = (folder/'StreamPadPlugin.dll').read_bytes()
 def read(fmt, start):
     return struct.unpack_from('<'+fmt, data, start)

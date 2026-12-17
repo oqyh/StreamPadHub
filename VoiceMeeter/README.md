@@ -10,7 +10,7 @@
 
 ---
 
-# [Stream Pad] VoiceMeeter (1.0.10)
+# [Stream Pad] VoiceMeeter (1.0.12)
 
 ### Adjust Gain And Switch VoiceMeeter Routes From Your Pads
 
@@ -21,15 +21,16 @@
 
 ![VoiceMeeter Toggle settings in the Stream Pad editor](https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/Previews/Toggle.png)
 
-| Audio On-Off | 🟢 On | 🔴 Off |
+| VoiceMeeter | On | Off |
 | --- | :---: | :---: |
-| **Microphone** | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/active.gif" width="100" alt="Microphone on"> | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/muted.gif" width="100" alt="Microphone off"> |
-| **Music** | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/music-on.gif" width="100" alt="Music on"> | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/music-off.gif" width="100" alt="Music off"> |
-| **Speaker** | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/speaker-on.gif" width="100" alt="Speaker on"> | <img src="https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/images/speaker-off.gif" width="100" alt="Speaker off"> |
+| Microphone | <img src="images/studio-mic-on.gif" width="100" alt="Microphone on"> | <img src="images/studio-mic-off.gif" width="100" alt="Microphone muted"> |
+| Music | <img src="images/studio-music-on.gif" width="100" alt="Music on"> | <img src="images/studio-music-off.gif" width="100" alt="Music off"> |
+| Speaker | <img src="images/studio-speaker-on.gif" width="100" alt="Speaker on"> | <img src="images/studio-speaker-off.gif" width="100" alt="Speaker off"> |
+| Audio | <img src="images/studio-audio-on.gif" width="100" alt="Audio on"> | <img src="images/studio-audio-off.gif" width="100" alt="Audio off"> |
 
 #### Image Library
 
-![All six Audio On-Off animations under Animated and VoiceMeeter](https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/Previews/Animated.png)
+![VoiceMeeter studio state pairs](https://raw.githubusercontent.com/oqyh/StreamPadHub/main/VoiceMeeter/Previews/Animated.png)
 
 </details>
 
@@ -125,7 +126,7 @@ The preview uses `1` for the Mode 1 condition and command, and `0` for the Mode 
 <summary>Audio On-Off Images (Click to expand 🔽)</summary>
 
 1. Select a **VoiceMeeter Toggle** pad. Under **Mode 1 Image**, click **Choose Image**.
-2. Open **Animated → VoiceMeeter** and double-click the green microphone, music or speaker animation.
+2. Open **Animated → VoiceMeeter** and double-click the green microphone, music, speaker or headphone animation.
 3. Open **Mode 2 Image → Choose Image** and pick its red partner. Swap the colors if Mode 1 means muted in your mixer.
 4. For a still image, open **Static → VoiceMeeter**. The artwork changes how the state looks. Your check and key press fields control the mixer.
 
@@ -218,6 +219,15 @@ Open [src/plugin.c](src/plugin.c) to see how `SP_PLUGIN_ALL(voiceMeeter)` handle
 
 <details>
 <summary>📋 View Version History (Click to expand 🔽)</summary>
+
+### [1.0.12]
+
+- Matched the green and red of the four studio pairs to the built-in Audio category in both Static and Animated.
+
+### [1.0.11]
+
+- Added 14 static and 14 animated icons through the SDK image category. The studio microphone, music, speaker and headphone pairs sit alongside Mixer, Toggle, Gain, Level meter, Balance and Routing.
+- The original microphone, music and speaker pairs are available in the built-in Audio category of the updated Stream Pad app. Existing pad assignments stay intact.
 
 ### [1.0.10]
 

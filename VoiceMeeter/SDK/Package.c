@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "PackagePaths.h"
 #include "vendor/cJSON.h"
+#include "EditFields.h"
 #ifdef _WIN32
 #include <windows.h>
 #include <direct.h>
@@ -98,7 +99,8 @@ static int validStates(const cJSON *a,const cJSON *extras,const char *id){
             image(extras,id,"stateImages.unavailable",field(images,"unavailable")));
 }
 static int validFields(const cJSON *a,const char *id){
-    const cJSON *fields=cJSON_GetObjectItemCaseSensitive(a,"fields"),*f;
+    const cJSON *fields=cJSON_GetObjectItemCaseSensitive(a,"fields");
+    cJSON *f;
     if(!fields)return 1;
     if(!cJSON_IsArray(fields)||cJSON_GetArraySize(fields)>32)
         return invalid("Action '%s' needs a fields array with at most 32 entries.",id);
@@ -106,6 +108,7 @@ static int validFields(const cJSON *a,const char *id){
         const char *key=field(f,"key"),*type=field(f,"type");
         if(!token(key)||!unique(fields,f,"key",key))
             return invalid("Action '%s' has a missing, invalid or duplicate field key '%s'.",id,key?key:"");
+        if(!spEditValid(f))return invalid("Action '%s' field '%s' has invalid editor options.",id,key);
         if(!textFits(f,"label",65535))
             return invalid("Action '%s' field '%s' needs a label.",id,key);
         if(cJSON_GetObjectItemCaseSensitive(f,"default")&&(!field(f,"default")||strlen(field(f,"default"))>4096))

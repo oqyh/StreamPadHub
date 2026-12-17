@@ -4,23 +4,14 @@
   "restartOnUpdate": false,
   "id": "gkz.voicemeeter",
   "name": "VoiceMeeter",
-  "version": "1.0.10",
+  "version": "1.0.12",
   "author": "GoldKingZ",
   "github": "https://github.com/oqyh/StreamPadHub/tree/main/VoiceMeeter",
   "description": "Toggle mixer settings or adjust gain with a vertical or horizontal slider.",
   "categoryImage": "images/mixer.png",
   "packageFiles": [
-    "images/mixer.png",
-    "images/toggle.png",
-    "images/gain.png",
     "images/api-guide.gif",
     "images/gain-guide.gif",
-    "images/active.gif",
-    "images/muted.gif",
-    "images/music-on.gif",
-    "images/music-off.gif",
-    "images/speaker-on.gif",
-    "images/speaker-off.gif",
     "LICENSE.md",
     "PLUGIN-LICENSE.md",
     "README.md",
@@ -35,12 +26,104 @@
     "images/gain-step-3.gif",
     "images/gain-step-4.gif",
     "images/gain-step-5.gif",
-    "images/gain-step-6.gif"
+    "images/gain-step-6.gif",
+    "images/mixer.png",
+    "images/toggle.png",
+    "images/gain.png",
+    "images/level-meter.png",
+    "images/balance.png",
+    "images/routing.png",
+    "images/mixer.gif",
+    "images/toggle.gif",
+    "images/gain.gif",
+    "images/level-meter.gif",
+    "images/balance.gif",
+    "images/routing.gif",
+    "images/studio-mic-on.png",
+    "images/studio-mic-off.png",
+    "images/studio-music-on.png",
+    "images/studio-music-off.png",
+    "images/studio-speaker-on.png",
+    "images/studio-speaker-off.png",
+    "images/studio-audio-on.png",
+    "images/studio-audio-off.png",
+    "images/studio-mic-on.gif",
+    "images/studio-mic-off.gif",
+    "images/studio-music-on.gif",
+    "images/studio-music-off.gif",
+    "images/studio-speaker-on.gif",
+    "images/studio-speaker-off.gif",
+    "images/studio-audio-on.gif",
+    "images/studio-audio-off.gif"
   ],
   "imageCategories": [
     {
       "name": "VoiceMeeter",
       "images": [
+        {
+          "file": "images/studio-mic-on.png",
+          "name": "Microphone on"
+        },
+        {
+          "file": "images/studio-mic-off.png",
+          "name": "Microphone muted"
+        },
+        {
+          "file": "images/studio-music-on.png",
+          "name": "Music on"
+        },
+        {
+          "file": "images/studio-music-off.png",
+          "name": "Music off"
+        },
+        {
+          "file": "images/studio-speaker-on.png",
+          "name": "Speaker on"
+        },
+        {
+          "file": "images/studio-speaker-off.png",
+          "name": "Speaker off"
+        },
+        {
+          "file": "images/studio-audio-on.png",
+          "name": "Audio on"
+        },
+        {
+          "file": "images/studio-audio-off.png",
+          "name": "Audio off"
+        },
+        {
+          "file": "images/studio-mic-on.gif",
+          "name": "Microphone on"
+        },
+        {
+          "file": "images/studio-mic-off.gif",
+          "name": "Microphone muted"
+        },
+        {
+          "file": "images/studio-music-on.gif",
+          "name": "Music on"
+        },
+        {
+          "file": "images/studio-music-off.gif",
+          "name": "Music off"
+        },
+        {
+          "file": "images/studio-speaker-on.gif",
+          "name": "Speaker on"
+        },
+        {
+          "file": "images/studio-speaker-off.gif",
+          "name": "Speaker off"
+        },
+        {
+          "file": "images/studio-audio-on.gif",
+          "name": "Audio on"
+        },
+        {
+          "file": "images/studio-audio-off.gif",
+          "name": "Audio off"
+        },
         {
           "file": "images/mixer.png",
           "name": "Mixer"
@@ -54,28 +137,40 @@
           "name": "Gain"
         },
         {
-          "file": "images/active.gif",
-          "name": "Microphone on"
+          "file": "images/level-meter.png",
+          "name": "Level meter"
         },
         {
-          "file": "images/muted.gif",
-          "name": "Microphone muted"
+          "file": "images/balance.png",
+          "name": "Balance"
         },
         {
-          "file": "images/music-on.gif",
-          "name": "Music on"
+          "file": "images/routing.png",
+          "name": "Routing"
         },
         {
-          "file": "images/music-off.gif",
-          "name": "Music off"
+          "file": "images/mixer.gif",
+          "name": "Mixer"
         },
         {
-          "file": "images/speaker-on.gif",
-          "name": "Speaker on"
+          "file": "images/toggle.gif",
+          "name": "Toggle"
         },
         {
-          "file": "images/speaker-off.gif",
-          "name": "Speaker off"
+          "file": "images/gain.gif",
+          "name": "Gain"
+        },
+        {
+          "file": "images/level-meter.gif",
+          "name": "Level meter"
+        },
+        {
+          "file": "images/balance.gif",
+          "name": "Balance"
+        },
+        {
+          "file": "images/routing.gif",
+          "name": "Routing"
         }
       ]
     }

@@ -33,7 +33,7 @@ with TemporaryDirectory(prefix='plugin package ') as directory:
     # Simulate an old release with images beside the DLL.
     for name in ('plugin.json', 'StreamPadPlugin.dll', 'active.gif', 'mixer.png'):
         (output / name).write_bytes(b'old')
-    source = work / 'images' / 'active.gif'
+    source = work / 'images' / 'mixer.gif'
     shutil.copyfile(source, work / 'images' / 'preview.gif')
     extra = 'images/Live signal.gif'
     shutil.copyfile(source, work / extra)
