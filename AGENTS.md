@@ -10,3 +10,7 @@ Use the public Stream Pad SDK for every GoldKingZ plugin change and every new pl
 ## Code style
 
 Write source and examples with clear names, short functions and no inline or standalone explanatory comments. Put explanations in README files and developer guides. Keep existing copyright notices, licenses and third-party sources intact.
+
+## Edit Pad
+
+Use the public SDK for every new or changed Edit Pad control, including dropdown choices, defaults, validation, file actions and locked fields. Extend the common renderer and manifest contract first when a capability is missing. Share it between built-in actions and plugins. Keep device access and action-specific processing in the host or plugin handler. Document each new option in EDIT-PAD.md, synchronize the SDK copies and test both editor paths. Keep saved values stable across languages and updates.
