@@ -40,3 +40,5 @@
 "HappyGamer"-"$5.00"
 "Anonymous42"-"$2.50"
 "LittleHero"-"$1.00"
+"sahmy"-"$1.00"
+"mesfer"-"$1000.00"
