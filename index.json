@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "contentSize": 3618013,
+      "contentSha256": "f72d918316dcdd46f994d62df2e431d3ca94405cf0a7bdef5f73acf9a93bd6f8",
+      "id": "gkz.voicemeeter",
+      "version": "1.0.12",
+      "name": "VoiceMeeter",
+      "author": "GoldKingZ",
+      "folder": "VoiceMeeter",
+      "category": "Audio",
+      "description": "Toggle routes and adjust gain with a vertical or horizontal slider. Includes 14 matching static and animated designs for the microphone, music, speakers, headphones and mixer. Requires VoiceMeeter on this PC.",
+      "tags": [
+        "microphone",
+        "routing",
+        "mixer",
+        "toggle",
+        "gain",
+        "volume",
+        "speaker",
+        "music",
+        "animated"
+      ],
+      "logo": "fbbf31bd573ece040f85bd0f7bc2f75f2fd336cdd80698f150f8814a46d695f1.png",
+      "images": [
+        "c6a4af97c9781ec7ec49d25770bf8c36a32a9ef4e3adbfba90e61ed8abeba6c1.gif",
+        "6ef6c71116b03ef5ae5d82e480c618c53f72f901354befefb2d84ac74371694f.gif",
+        "189cfc38982e4f3270e41c9433d8b4f4db83b8bb4862d8a3adad0ae4aca3ca53.gif",
+        "0526a9417a912312ea91ee7b812f6a901f42413af7b0c05271f75a5756b8162a.gif",
+        "db825e37f4f0f3d010c732a29b475396cf7c6383da16648fbe1d9c23143647fe.gif",
+        "e170e320fe10208a404ec457b6c4218639fab1a0a1aedd75e9098e5e1af11932.gif"
+      ],
+      "actions": [
+        "VoiceMeeter Toggle",
+        "VoiceMeeter Gain"
+      ],
+      "size": 2559487,
+      "sha256": "d0801338d5f4608a7bf03c74f081e6b2ff415f221da5b2ba37556b1c81da81d8",
+      "categoryIcon": "volume",
+      "allOrder": 0
+    },
+    {
+      "contentSize": 362218,
+      "contentSha256": "8a94369acaa53bb544868e1b24696ef6b95d7d469c9a91198e289d1d624a4789",
+      "id": "gkz.obsstudio",
+      "version": "1.0.5",
+      "name": "OBS Studio",
+      "author": "GoldKingZ",
+      "folder": "OBSStudio",
+      "category": "Production",
+      "description": "Use a live production panel, switch scenes, mix input audio and control media on screen. Requires OBS WebSocket v5.",
+      "tags": [
+        "OBS",
+        "recording",
+        "video",
+        "replay",
+        "scenes"
+      ],
+      "logo": "63a880bf199fc585c5c9a53c7ede83a3f0416a49a2a01c58a492795232203c9e.png",
+      "images": [
+        "387d048051965d39be0db2bf309257e378edea4e1ad6ce16e097888baec3a440.png",
+        "7e79960814321fb01a0f3d6d918b25600ba6f8a6b9bd23c742b819e25ce426c2.png",
+        "42426317defab5378e1949b60cebe315287ad99db74f4df2170843ce88fdcdfa.png",
+        "87812b3e6b7804785e59df80832f12a19afd02aed770fb42777c0a9c1877839b.png",
+        "e748552a220095920ae904acd1763012a6dbce99310a5c9439a5e56777dbd3fd.png"
+      ],
+      "actions": [
+        "Production Controls",
+        "Input Mixer",
+        "Scene Switcher",
+        "Media Player",
+        "Connect OBS"
+      ],
+      "size": 250405,
+      "sha256": "f926a3f76b64a8e513e7e3d597506ffd26a4a153c108590831c34d59542f9122",
+      "categoryIcon": "media",
+      "allOrder": 1
+    },
+    {
+      "contentSize": 353319,
+      "contentSha256": "63f5b2013fb54b31738be623679b6c9b23336098076c9ffa832e6b7c573d7836",
+      "id": "gkz.twitch",
+      "version": "1.0.5",
+      "name": "Twitch",
+      "author": "GoldKingZ",
+      "folder": "Twitch",
+      "category": "Streaming",
+      "description": "Mix live stream controls, Twitch chat modes, moderation, giveaways, alerts and quick replies. Includes clips, markers and timed ads.",
+      "tags": [
+        "twitch",
+        "chat",
+        "clips",
+        "giveaway",
+        "alerts",
+        "tools"
+      ],
+      "logo": "731e7ceb901ff93121dd08cfb894894840e9e2b7d350a31d447294ad3da52b13.png",
+      "images": [
+        "e41b756801369eaa1c9cd31d5c3847cca0b90a40bf2ea488477064257cd88e70.png",
+        "9e6166ce5a78c0fbc4f30daeb6014d72dd57320f93adbfc3e8cfe3f644a4f142.png",
+        "9dff37e0892a9960d681aa94f346fd8df134fbc15cf2dcc597657c5e772b195e.png",
+        "e4e901446b59ea2880eec5fa916d44974fa119cee970bc9de309bdbc912ff963.png",
+        "01e6f7293061cd43a9b8f50d4794b56c904e73142cb65dacaea15a6317c64212.png"
+      ],
+      "actions": [
+        "Stream Controls",
+        "Chat Modes",
+        "Giveaway & Alerts",
+        "Moderation",
+        "Quick Replies",
+        "Connect Twitch"
+      ],
+      "size": 232274,
+      "sha256": "2fa73820ec6319940e1acbb784538f8fbc147ad07754eaf31d86bb28be5f2011",
+      "categoryIcon": "website",
+      "allOrder": 2
+    },
+    {
+      "contentSize": 237336,
+      "contentSha256": "34b0399a370e2ecf4aa0230c2489fccaf69e9ecadf3b6c90d003f145391e978f",
+      "id": "gkz.youtube",
+      "version": "1.0.5",
+      "name": "YouTube Live",
+      "author": "GoldKingZ",
+      "folder": "YouTube",
+      "category": "Streaming",
+      "description": "See the current audience, manage an existing broadcast and choose ad duration on one pad. Save three quick replies for live chat.",
+      "tags": [
+        "youtube",
+        "video",
+        "broadcast",
+        "viewers",
+        "chat"
+      ],
+      "logo": "b09d872eee8fcd0c24c37db1287aa23b2798daba77b62e734b3cfef94303424a.png",
+      "images": [
+        "4db1a03e0688da09ac18cea8520a3378a252f455a6837ef0dd28aa74c3618aa5.png",
+        "70cb04ab3782ebad953b403caa5926e92081d46682315ffe0a9132d2ecab59d2.png",
+        "21890bd1b00e9267a89a2cc6bf711947834512a4374518c2c8e3f1918e2875a8.png",
+        "260fadd5168c7e6eadcc214637697c5806a0e3952c8275eaf270e028a0dea21d.png",
+        "dbf0fcba275e656da77e76bd4751b9bfc0361e772b992137f28bfa30d915d006.png"
+      ],
+      "actions": [
+        "Broadcast Controls",
+        "Quick Replies",
+        "Connect YouTube"
+      ],
+      "size": 151620,
+      "sha256": "8e37a58c71eb1cd56e807f68eb5c7dddb1b2e146a736e3942ac21cfa0719736e",
+      "categoryIcon": "website",
+      "allOrder": 3
+    },
+    {
+      "contentSize": 287992,
+      "contentSha256": "cb17e5be9de8ec584728309b6b9822c3b10e4fbd15678330b98715e7dca7c7eb",
+      "id": "gkz.kickbot",
+      "version": "1.0.6",
+      "name": "Kick",
+      "author": "GoldKingZ",
+      "folder": "Kick",
+      "category": "Streaming",
+      "description": "Adjust speech volume, skip messages and manage the queue. Choose clip length, post quick replies and use focused Kick chat shortcuts.",
+      "tags": [
+        "kick",
+        "kickbot",
+        "moderation",
+        "TTS",
+        "queue",
+        "chat"
+      ],
+      "logo": "51a534c85155bf249c67c11814a6a592ef0f1aba0b65eb7ff1c2a449146fb545.png",
+      "images": [
+        "0b293ede98b8e48c0724118e6e27d57620ba5a940ec5b93175dee857d5f5b238.png",
+        "c44a7bad81a53358608ba733c29de0ee1df904bfcc96fee561618de7453732e6.png",
+        "f79492acd4ff2e69e220420fdfa9f7de8c1f122e4df7a6c22cf8dfa553e9a42f.png",
+        "5394d060747ca808701415858f01120c1f24dd4849bc93e7e0f8c9275ce7a904.png",
+        "b819759a5d4f7734a10ccb42f92d215f9622375ff3914b97328e8afdf0ad03c1.png"
+      ],
+      "actions": [
+        "Speech Mixer",
+        "Clip Controls",
+        "Chat Modes",
+        "Quick Replies",
+        "Connect Speech",
+        "Connect Kick"
+      ],
+      "size": 178285,
+      "sha256": "f0e8483ac3d068db03ee36ac92d02778fe2abf3648a75b2a3c7eeb118dee08f8",
+      "categoryIcon": "website",
+      "allOrder": 4
+    },
+    {
+      "contentSize": 1994125,
+      "contentSha256": "5954bbc27ecc2d04af1ac18e86156dd52e4c751628541a0a9177b6b002e662da",
+      "id": "gkz.discord",
+      "version": "1.0.17",
+      "name": "Discord",
+      "author": "GoldKingZ",
+      "folder": "Discord",
+      "category": "Community",
+      "description": "Connect Discord once. Control voice, calls and named channels with live status images or use individual pads.",
+      "tags": [
+        "voice",
+        "discord",
+        "mute",
+        "chat"
+      ],
+      "logo": "a042da53817d953e878370d2eeca319a92b987867eb31211580f84c4b516593e.png",
+      "images": [
+        "afd2a4453d80d72ec201c031add25eb6c6c95f0851188d340793815fc82fef12.png",
+        "fdf29dd27d52da8c82ac350a598dff3c72c16e4799172c25fe94b15a2c0a93d3.png",
+        "b57522bf038922e85899f5d0a49eac69bfdea9f4a7ec3065c25df91b3fd5d161.png",
+        "391d5770610f600d50ff55b1fa589784b703e26922820504aaf281189fc5626f.png",
+        "0f2ab41f0c056dbe00270aaf6e556cb4c27262d76d5521787bd9012668a9fea8.png",
+        "89f64c04e049187343903103c4a5aac1b859b3bb9c9152f126b3156405b68922.png"
+      ],
+      "actions": [
+        "Voice Control",
+        "Room Control",
+        "Channel Switcher",
+        "Mute / unmute mic",
+        "Deafen / undeafen",
+        "Toggle camera",
+        "Share screen",
+        "Leave call",
+        "Open channel",
+        "Open Discord"
+      ],
+      "size": 1222858,
+      "sha256": "df0f8f450309269bc1809736b8b5a2d72a18e1f9847c7f4bd9585bbda0100668",
+      "categoryIcon": "text",
+      "allOrder": 5
+    }
+  ]
+}
